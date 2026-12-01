@@ -1,0 +1,22 @@
+import type { MDXComponents } from 'mdx/types'
+import Link from 'next/link'
+import type { ComponentPropsWithoutRef } from 'react'
+import { Example } from './components/example'
+
+/**
+ * Internal links, including heading anchors, go through next/link. A native
+ * hash link adds a history entry the App Router cannot restore, so Back
+ * from a later page would keep the later page's content.
+ */
+function Anchor({ href = '', ...props }: ComponentPropsWithoutRef<'a'>) {
+  if (href.startsWith('/') || href.startsWith('#')) {
+    return <Link href={href} {...props} />
+  }
+  return <a href={href} {...props} />
+}
+
+const components: MDXComponents = { a: Anchor, Example }
+
+export function useMDXComponents(): MDXComponents {
+  return components
+}

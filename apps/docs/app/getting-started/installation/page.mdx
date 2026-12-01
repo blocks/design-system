@@ -1,0 +1,31 @@
+export const metadata = { title: 'Installation' }
+
+# Installation
+
+The package is published as `@blocks/design-system`. React and React DOM 19.3 are peer dependencies.
+
+```sh
+bun add @blocks/design-system react react-dom
+```
+
+## Install a release candidate
+
+Until the first registry release, install the tarball packed from a verified revision. The file name carries the version, and the release notes record its SHA-256.
+
+```sh
+bun add ./blocks-design-system-0.1.0-rc.0.tgz react react-dom
+```
+
+## Import the styles once
+
+Import the stylesheet in your app’s root layout, before your own CSS.
+
+```tsx
+import '@blocks/design-system/styles.css'
+```
+
+## Import components from the root
+
+```tsx
+import { Box, Heading } from '@blocks/design-system'
+```

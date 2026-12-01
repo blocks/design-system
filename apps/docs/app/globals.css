@@ -77,3 +77,80 @@ code {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.site-nav h2 {
+  margin: 1rem 0 0.25rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.site-nav li {
+  margin: 0.25rem 0;
+}
+
+.site-nav-toggle {
+  display: none;
+}
+
+[data-heading-anchor] {
+  color: inherit;
+  text-decoration: none;
+}
+
+[data-heading-anchor]:hover {
+  text-decoration: underline;
+}
+
+.example {
+  margin: 1.5rem 0;
+  border: 1px solid color-mix(in srgb, CanvasText 15%, transparent);
+  border-radius: 8px;
+}
+
+.example-preview {
+  padding: 1.5rem;
+}
+
+.example-source {
+  border-top: 1px solid color-mix(in srgb, CanvasText 15%, transparent);
+  padding: 0.5rem 1rem;
+}
+
+.example-source pre {
+  margin: 0.5rem 0 0;
+}
+
+.example figcaption {
+  padding: 0 1rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid color-mix(in srgb, CanvasText 15%, transparent);
+}
+
+.pager a[rel="next"] {
+  margin-left: auto;
+  text-align: right;
+}
+
+.pager span {
+  display: block;
+  font-size: 0.75rem;
+}
+
+@media (width < 48rem) {
+  .site-nav-toggle {
+    display: inline-block;
+  }
+
+  .site-nav:not([data-open]) nav {
+    display: none;
+  }
+}

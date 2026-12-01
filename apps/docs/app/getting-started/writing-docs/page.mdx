@@ -1,0 +1,19 @@
+export const metadata = { title: 'Writing docs pages' }
+
+# Writing docs pages
+
+Each page is MDX under `apps/docs/app`, listed in `app/nav.ts` in reading order. The sidebar and the previous and next links read that manifest.
+
+## Examples
+
+An example is a file under `apps/docs/examples` that default-exports one component. `<Example>` renders it live and shows the same file’s source, so the preview and the code cannot drift apart.
+
+```mdx
+<Example src="writing-docs/release-status.tsx" title="Release status" />
+```
+
+<Example src="writing-docs/release-status.tsx" title="Release status" />
+
+- Import from `@blocks/design-system`, never from package source paths.
+- Add `"use client"` when the example uses state, effects or the dot API of a client component. Named parts work from a Server Component.
+- Keep each file to one idea, with realistic content.

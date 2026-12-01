@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
+import { Pager } from '../components/pager'
+import { SiteNav } from '../components/site-nav'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -21,15 +23,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </Link>
         </header>
         <div className="site-body">
-          <nav className="site-nav" aria-label="Documentation">
-            <ul>
-              <li>
-                <Link href="/getting-started/installation">Installation</Link>
-              </li>
-            </ul>
-          </nav>
+          <SiteNav />
           <main id="main" tabIndex={-1}>
             {children}
+            <Pager />
           </main>
         </div>
       </body>

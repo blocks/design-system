@@ -1,0 +1,25 @@
+export interface NavItem {
+  title: string
+  href: string
+}
+
+export interface NavSection {
+  title: string
+  items: NavItem[]
+}
+
+/**
+ * Every docs page, in reading order. The sidebar and the previous/next links
+ * read this; the docs journey checks each entry resolves to a page.
+ */
+export const nav: NavSection[] = [
+  {
+    title: 'Getting started',
+    items: [
+      { title: 'Installation', href: '/getting-started/installation' },
+      { title: 'Writing docs pages', href: '/getting-started/writing-docs' },
+    ],
+  },
+]
+
+export const pages: NavItem[] = nav.flatMap((section) => section.items)
