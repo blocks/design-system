@@ -2,13 +2,40 @@ export const metadata = { title: 'Select' }
 
 # Select
 
-A select on Base UI with groups, disabled options and a portal you can place.
+Choose one value from a list that opens on demand, on Base UI: grouped options, disabled options, a placeholder and a portal you can place. For a few options that should all stay visible, use RadioGroup; for a plain native select, use `Input.Select`.
+
+## Import
+
+From a Server Component, import the parts by name. In a `'use client'` file, `Select.Label`, `Select.Trigger`, `Select.Content`, `Select.Item`, `Select.Group`, `Select.GroupLabel` and `Select.Separator` are the same parts.
 
 ```tsx
 import { Select, SelectContent, SelectItem, SelectLabel, SelectTrigger } from '@blocks/design-system'
 ```
 
+Pass `items` (`{ value, label }[]`) to `Select` so the trigger can show the selected label before the list has ever opened.
+
+<Example src="select/named-parts.tsx" title="Uncontrolled, from a Server Component" />
+
+## Controlled, with a placeholder
+
+<Example src="select/controlled.tsx" title="Controlled" />
+
+## Groups, forms and themed portals
+
+`name` makes the select submit with a native form. Group options with `SelectGroup` and `SelectGroupLabel`, and divide groups with `SelectSeparator`. Disabled options are announced and can’t be chosen.
+
+The list renders in a portal at the end of `document.body`, so it escapes clipping containers. When the select sits in a subtree with its own theme (`data-ds-theme`), the body is outside that theme: pass `container` to `SelectContent` with an element inside the themed subtree.
+
 <Example src="select/home-station.tsx" title="Home station in a dark panel" />
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| <kbd>ArrowDown</kbd> / <kbd>ArrowUp</kbd> | Opens the list on the trigger; moves between options, skipping disabled ones. |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | Selects the highlighted option and closes the list. |
+| <kbd>Escape</kbd> | Closes the list without changing the value. Focus returns to the trigger. |
+| Typing | Jumps to the option whose label starts with the typed text. |
 
 ## Props
 
@@ -27,3 +54,9 @@ import { Select, SelectContent, SelectItem, SelectLabel, SelectTrigger } from '@
 <PropsTable of="SelectGroupLabel" />
 
 <PropsTable of="SelectSeparator" />
+
+## Accessibility
+
+- Always render `SelectLabel` (or label the trigger) so the combobox has a name.
+- Keep option labels short and distinct, since typing jumps by their first letters.
+- A disabled option should say why when it isn’t obvious, as “(offline)” does.
