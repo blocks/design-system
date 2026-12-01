@@ -1,3 +1,4 @@
+import { pressTab } from './keyboard'
 import { expect, test } from '@playwright/test'
 
 const actions = ['Edit item', 'Duplicate', 'Move to another board', 'Copy link', 'Archive', 'Delete']
@@ -31,10 +32,10 @@ test.describe('on a narrow phone', () => {
     // And so is keyboard order.
     await list.getByRole('link', { name: actions[0] }).focus()
     for (const name of actions.slice(1)) {
-      await page.keyboard.press('Tab')
+      await pressTab(page)
       await expect(page.locator(':focus')).toHaveText(name)
     }
-    await page.keyboard.press('Shift+Tab')
+    await pressTab(page, { shift: true })
     await page.keyboard.press('Enter')
     await expect(page).toHaveURL(/#archive$/)
   })

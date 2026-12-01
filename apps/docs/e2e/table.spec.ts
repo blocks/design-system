@@ -1,3 +1,4 @@
+import { pressTab } from './keyboard'
 import { expect, test } from '@playwright/test'
 
 test('read a holdings table and open an equity', async ({ page }) => {
@@ -14,7 +15,7 @@ test('read a holdings table and open an equity', async ({ page }) => {
 
   // The equity link works from the keyboard.
   await table.getByRole('link', { name: 'VTI' }).focus()
-  await page.keyboard.press('Tab')
+  await pressTab(page)
   const vxus = table.getByRole('link', { name: 'VXUS' })
   await expect(vxus).toBeFocused()
   await page.keyboard.press('Enter')

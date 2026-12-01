@@ -1,3 +1,4 @@
+import { pressTab } from './keyboard'
 import { expect, test } from '@playwright/test'
 
 test('cancel and confirm an edit in a dialog', async ({ page }) => {
@@ -16,7 +17,7 @@ test('cancel and confirm an edit in a dialog', async ({ page }) => {
 
   // Focus stays inside while tabbing around.
   for (let i = 0; i < 6; i++) {
-    await page.keyboard.press('Tab')
+    await pressTab(page)
     // Base UI wraps focus through a guard element, so poll for where it settles.
     await expect.poll(() => dialog.evaluate((element) => element.contains(document.activeElement))).toBe(true)
   }

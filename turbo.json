@@ -2,6 +2,9 @@
   "$schema": "https://turborepo.com/schema.json",
   "agentGuidance": false,
   "cacheDir": ".turbo/cache",
+  "globalPassThroughEnv": [
+    "PW_BROWSERS"
+  ],
   "tasks": {
     "build": {
       "dependsOn": [

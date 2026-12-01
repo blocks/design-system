@@ -1,10 +1,11 @@
+import { pressTab } from './keyboard'
 import { expect, test } from '@playwright/test'
 
 test('discover an icon action by keyboard', async ({ page }) => {
   await page.goto('/getting-started/installation')
   const source = page.getByRole('link', { name: 'Source on GitHub' })
   await page.getByRole('link', { name: 'Blocks Design System' }).focus()
-  await page.keyboard.press('Tab')
+  await pressTab(page)
   await expect(source).toBeFocused()
 
   // Focus shows the description, and the link keeps its own name. Base UI
@@ -26,7 +27,7 @@ test('neighbouring icon actions each describe themselves', async ({ page }) => {
   await copy.focus()
   const copyTip = page.locator('[data-side]').getByText('Copy the last 24 hours as CSV', { exact: true })
   await expect(copyTip).toBeVisible()
-  await page.keyboard.press('Tab')
+  await pressTab(page)
   await expect(page.getByRole('button', { name: 'Download readings' })).toBeFocused()
   await expect(page.locator('[data-side]').getByText('Download the full season', { exact: true })).toBeVisible()
   await expect(copyTip).toBeHidden()

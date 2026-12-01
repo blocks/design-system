@@ -4,7 +4,6 @@ import { expect, type Locator, type Page, test } from '@playwright/test'
 const lightBg = 'rgb(252, 252, 253)' // slate-1
 const darkBg = 'rgb(17, 17, 19)' // slate-dark-1
 const hostColor = 'rgb(120, 40, 0)'
-const hostFont = '"Courier New", monospace'
 
 const style = (locator: Locator, property: string) =>
   locator.evaluate((element, name) => getComputedStyle(element).getPropertyValue(name), property)
@@ -39,11 +38,12 @@ for (const colorScheme of ['light', 'dark'] as const) {
       // The editor follows the OS preference; the forced one stays dark.
       await expect(editor).toHaveCSS('background-color', colorScheme === 'dark' ? darkBg : lightBg)
       await expect(darkEditor).toHaveCSS('background-color', darkBg)
-      expect(await style(editor, 'font-family')).toBe('"Example Editor Serif", Georgia, serif')
+      // Engines differ on quoting family names.
+      expect((await style(editor, 'font-family')).replaceAll('"', '')).toBe('Example Editor Serif, Georgia, serif')
 
       // The host keeps its own color and font, and gains no tokens.
       await expect(hostParagraph).toHaveCSS('color', hostColor)
-      await expect(hostParagraph).toHaveCSS('font-family', hostFont)
+      await expect(hostParagraph).toHaveCSS('font-family', /^"?Courier New"?, monospace$/)
       expect(await style(host, '--ds-font-body')).not.toContain('Example Editor Serif')
     })
   })

@@ -8,18 +8,18 @@ Bun 1.4.4 (pinned in `package.json`) and Node 22.12 or newer.
 
 ```sh
 bun install --frozen-lockfile
-(cd apps/docs && bunx playwright install chromium)   # browsers for the pinned Playwright
+(cd apps/docs && bunx playwright install chromium firefox webkit)   # browsers for the pinned Playwright
 bun run dev         # docs at http://localhost:4300, rebuilding the package as it changes
 bun run lint        # Biome, plus the package's token-only CSS rule (stylelint)
 bun run typecheck   # every workspace, after building dependencies
 bun run build       # package, then docs (production)
 bun run e2e         # builds, then every Playwright journey against next start on :4310
 bunx turbo run check  # generated tokens current, dist entry points and client boundaries, reference coverage
-bun run pack:check  # pack the tarball, install it in fixtures copied outside the repo, build and browse them
+bun run pack:check  # pack the tarball, install it in the Next and Bun fixtures outside the repo, build, browse, record the footprint
 bun run verify      # lint, typecheck, build, check, docs journeys and pack:check: the shipping gate
 ```
 
-While iterating, narrow the browser run: `bun run e2e --grep "phone"`. Before a milestone push run `bun run verify` on the final SHA. Playwright refuses a server already on :4310 unless `PW_REUSE_SERVER=1` is set. `pack:check` writes the tarball and its SHA-256 to `.pack/`; `bun run pack:check --keep` keeps the temporary consumer apps.
+While iterating, narrow the browser run: `bun run e2e --grep "phone"`. Before a milestone push run `bun run verify` on the final SHA. Playwright refuses a server already on :4310 unless `PW_REUSE_SERVER=1` is set. The browser matrix runs every docs journey in Chromium and the keyboard, overlay, responsive, theme and CSS/font journeys (plus both packed consumers) in Firefox and WebKit; `PW_BROWSERS=chromium,webkit` narrows it when an engine can't launch, and that must be reported rather than called a pass. WebKit follows Safari's Tab behavior, so journeys move focus with `pressTab` from `e2e/keyboard.ts`. `pack:check` writes the tarball and its SHA-256 to `.pack/`; `bun run pack:check --keep` keeps the temporary consumer apps.
 
 ## Package contract
 

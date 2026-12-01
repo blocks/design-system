@@ -1,3 +1,4 @@
+import { pressTab } from './keyboard'
 import { expect, type Page, test } from '@playwright/test'
 
 async function catalogColumns(page: Page) {
@@ -32,7 +33,7 @@ test.describe('on a phone', () => {
 
     // Keyboard: the final link follows the last card.
     await catalog.getByRole('link', { name: 'Taos' }).focus()
-    await page.keyboard.press('Tab')
+    await pressTab(page)
     const browse = catalog.getByRole('link', { name: 'Browse all stations' })
     await expect(browse).toBeFocused()
     await expect(browse).toBeInViewport()

@@ -1,3 +1,4 @@
+import { pressTab } from './keyboard'
 import { expect, test } from '@playwright/test'
 
 test.describe('on a phone', () => {
@@ -20,7 +21,7 @@ test.describe('on a phone', () => {
     await expect(menu).toBeFocused()
 
     // Closed drawer links are out of the Tab order.
-    await page.keyboard.press('Tab')
+    await pressTab(page)
     await expect(page.getByRole('link', { name: 'Blocks Design System' })).toBeFocused()
 
     // Follow a nested link: the drawer closes and focus lands on the new page.

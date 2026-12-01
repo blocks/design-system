@@ -33,7 +33,8 @@ test('a scoped editor stylesheet themes the editor and not its host', async ({ p
   await page.evaluate(() => document.fonts.ready)
 
   await expect(editor).toHaveCSS('background-color', 'rgb(252, 252, 253)') // forced light
-  expect(await style(editor, 'font-family')).toMatch(/^"Editor Geist", "Editor Geist Fallback"/)
+  // Engines differ on quoting family names.
+  expect((await style(editor, 'font-family')).replaceAll('"', '')).toMatch(/^Editor Geist, Editor Geist Fallback/)
   // Bun inlines the copied font files into the CSS, so check the faces themselves.
   const loaded = await page.evaluate(() =>
     [...document.fonts].filter((face) => face.status === 'loaded').map((face) => face.family.replaceAll('"', '')),

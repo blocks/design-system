@@ -1,3 +1,4 @@
+import { pressTab } from './keyboard'
 import { expect, type Locator, test } from '@playwright/test'
 
 const focusRing = 'rgb(62, 99, 221)' // indigo-9
@@ -27,7 +28,7 @@ test('the opt-in page loads Geist and the reset', async ({ page, request }) => {
 
 test('keyboard focus is visible with the reset', async ({ page }) => {
   await page.goto('/demos/reset-and-fonts')
-  await page.keyboard.press('Tab')
+  await pressTab(page)
   const link = page.getByRole('link', { name: 'Back to installation' })
   await expect(link).toBeFocused()
   await expect(link).toHaveCSS('outline-style', 'solid')
@@ -46,9 +47,9 @@ test('a page without the opt-ins keeps system fonts and the browser focus ring',
   expect(await style(page.locator('html'), '--ds-font-body')).toMatch(/^\s*system-ui/)
 
   // Skip link, the Menu button, then the site title.
-  await page.keyboard.press('Tab')
-  await page.keyboard.press('Tab')
-  await page.keyboard.press('Tab')
+  await pressTab(page)
+  await pressTab(page)
+  await pressTab(page)
   const title = page.getByRole('link', { name: 'Blocks Design System' })
   await expect(title).toBeFocused()
   expect(await style(title, 'outline-style')).not.toBe('none')

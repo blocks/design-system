@@ -1,3 +1,4 @@
+import { pressTab } from '../keyboard'
 import { expect, type Locator, test } from '@playwright/test'
 
 const style = (locator: Locator, property: string) =>
@@ -41,7 +42,7 @@ test('installed Geist fonts load and their URLs resolve directly', async ({ page
 
 test('the installed reset shows keyboard focus', async ({ page }) => {
   await page.goto('/')
-  await page.keyboard.press('Tab')
+  await pressTab(page)
   const link = page.getByRole('link', { name: 'Jump to the dark card' })
   await expect(link).toBeFocused()
   await expect(link).toHaveCSS('outline-color', 'rgb(62, 99, 221)')
@@ -110,4 +111,37 @@ test('themed overlays from the tarball stay in their theme', async ({ page }) =>
   await expect(dialog).toHaveCSS('background-color', 'rgb(17, 17, 19)')
   await page.keyboard.press('Escape')
   await expect(panel.getByRole('button', { name: 'Reset station' })).toBeFocused()
+})
+
+test('record the transfer size of a static and an interactive route', async ({ browser, browserName }) => {
+  test.skip(browserName !== 'chromium' || !process.env.FOOTPRINT_OUT, 'pack-check records the footprint once, in Chromium')
+  const { writeFileSync } = await import('node:fs')
+  const routes: Record<string, { js: number; css: number }> = {}
+  for (const route of ['/', '/station']) {
+    // A fresh context per route, so neither reuses the other's cached chunks.
+    const context = await browser.newContext()
+    const page = await context.newPage()
+    const totals = { js: 0, css: 0 }
+    const sizes: Promise<void>[] = []
+    const listener = (response: import('@playwright/test').Response) => {
+      const type = response.request().resourceType()
+      if (type !== 'script' && type !== 'stylesheet') return
+      sizes.push(
+        response
+          .request()
+          .sizes()
+          .then(({ responseBodySize }) => {
+            totals[type === 'script' ? 'js' : 'css'] += responseBodySize
+          }),
+      )
+    }
+    page.on('response', listener)
+    await page.goto(route, { waitUntil: 'networkidle' })
+    await Promise.all(sizes)
+    page.off('response', listener)
+    await context.close()
+    routes[route] = totals
+  }
+  writeFileSync(process.env.FOOTPRINT_OUT as string, `${JSON.stringify(routes, null, 2)}\n`)
+  expect(routes['/station']?.js).toBeGreaterThan(routes['/']?.js ?? 0)
 })

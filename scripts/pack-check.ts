@@ -12,6 +12,7 @@
  * tarball's SHA-256 and the Git revision it was packed from.
  */
 import { $ } from "bun";
+import { gzipSync } from "node:zlib";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -51,7 +52,21 @@ for (const required of [
 ]) {
   if (!files.includes(required)) throw new Error(`The tarball is missing ${required}`);
 }
-const record = { name: manifest.name, version: manifest.version, tarball: tarballName, sha256, gitSha, dirty, files };
+// The package footprint, measured from the built files with gzip at its default level.
+const gzipped = (paths: string[]) =>
+  paths.reduce((total, path) => total + gzipSync(readFileSync(join(packageDir, path))).length, 0);
+const distJs = files.filter((file) => file.endsWith(".js")).map((file) => file.replace(/^package\//, ""));
+const footprint = {
+  tarballBytes: readFileSync(tarball).length,
+  fileCount: files.length,
+  dependencies: manifest.dependencies,
+  peerDependencies: manifest.peerDependencies,
+  stylesCssGzip: gzipped(["dist/styles.css"]),
+  tokensCssGzip: gzipped(["dist/tokens.css"]),
+  allJsGzip: gzipped(distJs),
+  routes: {} as Record<string, { js: number; css: number }>,
+};
+const record = { name: manifest.name, version: manifest.version, tarball: tarballName, sha256, gitSha, dirty, files, footprint };
 writeFileSync(join(outDir, "pack.json"), `${JSON.stringify(record, null, 2)}\n`);
 console.log(`Packed ${tarballName}\n  sha256 ${sha256}\n  from ${gitSha}${dirty ? " (uncommitted changes)" : ""}`);
 
@@ -71,12 +86,29 @@ try {
     if (installed.version !== manifest.version) throw new Error(`Installed ${installed.version}, packed ${manifest.version}`);
     await $`bun run typecheck`.cwd(dir);
     await $`bun run build`.cwd(dir);
-    await $`bunx playwright test --config playwright.packed.config.ts --project ${fixture.name}`
+    const browsers = (process.env.PW_BROWSERS ?? "chromium,firefox,webkit").split(",");
+    const projects = browsers
+      .map((browser) => (browser === "chromium" ? fixture.name : `${fixture.name}-${browser}`))
+      .flatMap((project) => ["--project", project]);
+    await $`bunx playwright test --config playwright.packed.config.ts ${projects}`
       .cwd(join(repo, "apps/docs"))
-      .env({ ...process.env, FIXTURE_DIR: dir, FIXTURE_PORT: String(fixture.port) });
+      .env({
+        ...process.env,
+        FIXTURE_DIR: dir,
+        FIXTURE_PORT: String(fixture.port),
+        FOOTPRINT_OUT: join(outDir, `routes-${fixture.name}.json`),
+      });
   }
 } finally {
   if (process.argv.includes("--keep")) console.log(`Kept fixtures in ${root}`);
   else rmSync(root, { recursive: true, force: true });
+}
+const routesFile = join(outDir, "routes-next-consumer.json");
+if (existsSync(routesFile)) footprint.routes = JSON.parse(readFileSync(routesFile, "utf8"));
+writeFileSync(join(outDir, "pack.json"), `${JSON.stringify(record, null, 2)}\n`);
+const kb = (bytes: number) => `${(bytes / 1024).toFixed(1)} kB`;
+console.log(`\nFootprint: tarball ${kb(footprint.tarballBytes)} (${footprint.fileCount} files); gzip styles.css ${kb(footprint.stylesCssGzip)}, tokens.css ${kb(footprint.tokensCssGzip)}, all JS ${kb(footprint.allJsGzip)}`);
+for (const [route, size] of Object.entries(footprint.routes)) {
+  console.log(`  Next route ${route}: JS ${kb(size.js)}, CSS ${kb(size.css)} transferred (compressed)`);
 }
 console.log(`\nPacked consumers passed with ${tarballName} (sha256 ${sha256})`);

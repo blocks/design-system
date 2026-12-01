@@ -1,3 +1,4 @@
+import { pressTab } from './keyboard'
 import { expect, test } from '@playwright/test'
 
 test('switch board views with the keyboard', async ({ page }) => {
@@ -27,6 +28,6 @@ test('switch board views with the keyboard', async ({ page }) => {
   await expectView('Calendar', 'Items placed on their due dates.')
 
   // Tab leaves the tab list for the selected panel.
-  await page.keyboard.press('Tab')
+  await pressTab(page)
   await expect(page.getByRole('tabpanel', { name: 'Calendar' })).toBeFocused()
 })
