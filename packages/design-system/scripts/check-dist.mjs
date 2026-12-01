@@ -40,13 +40,15 @@ for (const source of walk(sourceDir).filter((file) => /\.tsx?$/.test(file) && !f
   assert.equal(/^\s*["']use client["'];?/.test(read(emitted)), isClient, `${relative(root, emitted)} directive`);
 }
 
-// Every class a JS module can emit is defined in styles.css.
+// Every class (or keyframes name) a JS module can emit is defined in styles.css.
 const styles = read(join(dist, "styles.css"));
 for (const map of walk(dist).filter((file) => file.endsWith(".module.css.js"))) {
   const { default: classes } = await import(map);
   for (const name of new Set(Object.values(classes).flatMap((value) => value.split(" ")))) {
+    // CSS Modules also export scoped @keyframes names.
     const selector = `.${name.replaceAll(":", "\\:")}`;
-    assert.ok(styles.includes(selector), `${relative(root, map)}: ${name} is not in styles.css`);
+    const defined = styles.includes(selector) || styles.includes(`@keyframes ${name}`);
+    assert.ok(defined, `${relative(root, map)}: ${name} is not in styles.css`);
   }
 }
 

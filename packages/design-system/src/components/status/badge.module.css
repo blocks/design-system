@@ -1,0 +1,79 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-xs);
+  padding: var(--ds-space-xxs) var(--ds-space-md);
+  font-size: var(--ds-font-size-xs);
+  font-weight: var(--ds-font-weight-medium);
+  line-height: var(--ds-line-height-body);
+  white-space: nowrap;
+  border-radius: var(--ds-border-radius-pill);
+
+  & svg {
+    width: var(--ds-font-size-xs);
+    height: var(--ds-font-size-xs);
+  }
+}
+
+.neutral {
+  color: var(--ds-color-text-muted);
+  background-color: var(--ds-color-surface);
+}
+
+.accent {
+  color: var(--ds-color-accent-text);
+  background-color: var(--ds-color-accent-subtle);
+}
+
+.danger {
+  color: var(--ds-color-danger-text);
+  background-color: var(--ds-color-danger-subtle);
+}
+
+.warning {
+  color: var(--ds-color-warning-text);
+  background-color: var(--ds-color-warning-subtle);
+}
+
+.success {
+  color: var(--ds-color-success-text);
+  background-color: var(--ds-color-success-subtle);
+}
+
+.info {
+  color: var(--ds-color-info-text);
+  background-color: var(--ds-color-info-subtle);
+}
+
+/* Solid badges use the strong fill and its foreground */
+.solid {
+  &.neutral {
+    color: var(--ds-color-bg);
+    background-color: var(--ds-color-text);
+  }
+
+  &.accent {
+    color: var(--ds-color-accent-fg);
+    background-color: var(--ds-color-accent);
+  }
+
+  &.danger {
+    color: var(--ds-color-danger-fg);
+    background-color: var(--ds-color-danger);
+  }
+
+  &.warning {
+    color: var(--ds-color-warning-fg);
+    background-color: var(--ds-color-warning);
+  }
+
+  &.success {
+    color: var(--ds-color-success-fg);
+    background-color: var(--ds-color-success);
+  }
+
+  &.info {
+    color: var(--ds-color-info-fg);
+    background-color: var(--ds-color-info);
+  }
+}

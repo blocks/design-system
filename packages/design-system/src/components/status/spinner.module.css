@@ -1,0 +1,39 @@
+.spinner {
+  display: inline-block;
+  flex-shrink: 0;
+  color: var(--ds-color-accent);
+  border: var(--ds-border-width-md) solid var(--ds-color-border-subtle);
+  border-top-color: currentColor;
+  border-radius: var(--ds-border-radius-circle);
+  animation: spin calc(var(--ds-duration-slow) * 2) var(--ds-easing-linear)
+    infinite;
+}
+
+.sm {
+  width: var(--ds-icon-size-sm);
+  height: var(--ds-icon-size-sm);
+}
+
+.md {
+  width: var(--ds-icon-size-md);
+  height: var(--ds-icon-size-md);
+}
+
+.lg {
+  width: var(--ds-control-height-md);
+  height: var(--ds-control-height-md);
+  border-width: var(--ds-border-width-lg);
+}
+
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+/* Keep it moving so it still reads as busy, but much more slowly */
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: calc(var(--ds-duration-slow) * 10);
+  }
+}
