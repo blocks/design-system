@@ -2,16 +2,38 @@ export const metadata = { title: 'Switch' }
 
 # Switch
 
-An on/off setting on Base UI. Pass the label as children.
+An on/off setting on Base UI, for choices that take effect as a setting rather than a selection. Pass the label as children. Use Checkbox when the choice is part of a form the reader submits as a list of options.
 
 ```tsx
 import { Switch } from '@blocks/design-system'
 ```
 
+Switch is a client component. A Server Component can render it uncontrolled with `defaultChecked`; `checked` and `onCheckedChange` belong in a client-authored caller.
+
+## In a native form
+
+With a `name`, a checked switch submits its `value` (`on` unless you set one); an unchecked switch submits nothing, like a checkbox.
+
 <Example src="switch/public-station.tsx" title="Station sharing" />
 
+## Controlled
+
+Own the state when something else on the page depends on it, and say what the setting is now.
+
 <Example src="switch/digest.tsx" title="Weekly digest" />
+
+## Inside a Field
+
+Without children, Switch takes its label and description from a surrounding Field.
+
+<Example src="switch/in-field.tsx" title="Hourly sync" />
 
 ## Props
 
 <PropsTable of="Switch" />
+
+## Accessibility
+
+- Switch has the `switch` role and announces “on” or “off”. Space and Enter toggle it; clicking the label does too.
+- Label the setting, not the action: “Weekly snow digest”, not “Turn on digest”.
+- If turning a switch on has a delay or can fail, show the outcome nearby in words.
