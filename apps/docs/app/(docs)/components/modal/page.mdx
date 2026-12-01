@@ -2,13 +2,40 @@ export const metadata = { title: 'Modal' }
 
 # Modal
 
-A dialog on top of the page, on Base UI Dialog: it traps focus, closes on Escape and returns focus to its trigger.
+A dialog on top of the page, on Base UI Dialog. It is modal: while it is open, the rest of the page is hidden from assistive technology (`aria-hidden` on the content outside the portal) and focus moves into the dialog and stays there; Escape closes it, and focus returns to what opened it. The name `Modal` is kept from June; the element has the `dialog` role, named by its header.
 
 ```tsx
 import { Modal, ModalBody, ModalClose, ModalContent, ModalFooter, ModalHeader, ModalTrigger } from '@blocks/design-system'
 ```
 
+From a Server Component, import the parts by name; client-authored code can use `Modal.Trigger`, `Modal.Content` and the rest.
+
+## Parts
+
+| Part | Role |
+| --- | --- |
+| `ModalTrigger` | Opens the modal. Use `render` to make it a Button. |
+| `ModalContent` | Backdrop and dialog, in a portal. Shows a corner close button unless `showCloseButton={false}`. |
+| `ModalHeader` | The title: the dialog’s accessible name. |
+| `ModalBody` | The main text: the dialog’s accessible description. |
+| `ModalFooter` | Actions, aligned to the end. |
+| `ModalClose` | Closes the modal: an icon button, or your own element through `render`. |
+
+## Uncontrolled
+
+<Example src="modal/station-info.tsx" title="Station info" />
+
+## Controlled, with a form
+
+Own `open` with `onOpenChange` when the page reacts to the result. Focus the field people came to edit with `initialFocus`. The dialog stays mounted while it animates out, so ignore a second submit once it’s closing.
+
 <Example src="modal/rename-item.tsx" title="Rename an item" />
+
+## Themes and portals
+
+ModalContent renders at the end of `document.body`. Inside a subtree with its own `data-ds-theme`, pass `container` with an element in that subtree so the dialog inherits the theme.
+
+<Example src="modal/themed-container.tsx" title="In a dark editor" />
 
 ## Props
 
@@ -25,3 +52,9 @@ import { Modal, ModalBody, ModalClose, ModalContent, ModalFooter, ModalHeader, M
 <PropsTable of="ModalFooter" />
 
 <PropsTable of="ModalClose" />
+
+## Accessibility
+
+- Always render `ModalHeader`; it names the dialog.
+- Put the primary action last in the footer and make Cancel a `ModalClose`.
+- Use a modal for a focused task. Information that people need next to the page belongs in a Popover or on the page.
