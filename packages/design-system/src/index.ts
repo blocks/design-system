@@ -62,6 +62,10 @@ export type {
   FieldProps,
 } from "./components/field/field.js";
 
+// Choice controls ("use client" modules)
+export { Checkbox } from "./components/checkbox/checkbox.js";
+export type { CheckboxProps } from "./components/checkbox/checkbox.js";
+
 // Data
 export {
   Table,

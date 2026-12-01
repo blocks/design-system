@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 test('a reader learns Box from its reference page', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('navigation', { name: 'Documentation' }).getByRole('link', { name: 'Box' }).click()
+  await page.getByRole('navigation', { name: 'Documentation' }).getByRole('link', { name: 'Box', exact: true }).click()
   await expect(page).toHaveURL('/components/box')
   await expect(page.getByRole('heading', { level: 1, name: 'Box' })).toBeVisible()
   await expect(page.getByText("import { Box } from '@blocks/design-system'").first()).toBeVisible()
