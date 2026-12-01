@@ -2,14 +2,35 @@ export const metadata = { title: 'Card' }
 
 # Card
 
-Groups related content with a subtle border, rounded corners and padding. The caller supplies the heading and actions.
+Groups related content with a subtle border, rounded corners and `md` padding. Card is a Box, so it takes every Box prop, renders on the server and keeps `as`. The caller supplies the heading and the actions.
 
 ```tsx
 import { Card } from '@blocks/design-system'
 ```
 
+## Usage
+
+Put a heading and a native link or button inside the card. The card stays static; its link is the focus target, so keyboard and screen reader users meet one clear control per card.
+
 <Example src="card/station-results.tsx" title="Station results" />
+
+## As an article
+
+Render a self-contained item `as="article"` and name it with its heading.
+
+<Example src="card/article-card.tsx" title="Article card" />
+
+## Borders and padding
+
+`borderColor`, `borderWidth` and `borderStyle` take tokens; `borderRadius` and the Box padding props override the defaults.
+
+<Example src="card/border-options.tsx" title="Border options" />
 
 ## Props
 
 <PropsTable of="Card" />
+
+## Accessibility
+
+- Don’t make a whole card clickable with a handler on the container. Put a real link inside it, and give each card’s link a distinct name, as in “Open Alta”.
+- Lists of cards are lists: render them `as="ul"` with `as="li"` cards.
