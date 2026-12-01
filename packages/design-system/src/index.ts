@@ -124,6 +124,29 @@ export type {
 export { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./components/tooltip/tooltip.js";
 export type { TooltipProps, TooltipProviderProps, TooltipTriggerProps } from "./components/tooltip/tooltip.js";
 
+export {
+  Menu,
+  MenuCheckboxItem,
+  MenuContent,
+  MenuGroup,
+  MenuGroupLabel,
+  MenuItem,
+  MenuLinkItem,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuSeparator,
+  MenuTrigger,
+} from "./components/menu/menu.js";
+export type {
+  MenuCheckboxItemProps,
+  MenuItemProps,
+  MenuLinkItemProps,
+  MenuProps,
+  MenuRadioGroupProps,
+  MenuRadioItemProps,
+  MenuTriggerProps,
+} from "./components/menu/menu.js";
+
 // Data
 export {
   Table,
