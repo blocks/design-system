@@ -3,7 +3,7 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { Pager } from '../../components/pager'
 import { SiteNav } from '../../components/site-nav'
-import '@blocks/design-system/tokens.css'
+import '@blocks/design-system/styles.css'
 import '../globals.css'
 
 export const metadata: Metadata = {
