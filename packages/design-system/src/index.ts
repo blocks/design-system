@@ -4,6 +4,8 @@
 // Layout
 export { Box } from "./components/box/box.js";
 export type { BaseBoxProps, BoxProps } from "./components/box/box.js";
+export { Stack } from "./components/stack/stack.js";
+export type { StackProps } from "./components/stack/stack.js";
 
 // Navigation ("use client" module: import parts by name from a Server Component)
 export { Tabs, TabsList, TabsPanel, TabsTab } from "./components/tabs/tabs.js";

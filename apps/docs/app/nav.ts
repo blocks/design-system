@@ -28,6 +28,7 @@ export const nav: NavSection[] = [
     title: 'Components',
     items: [
       { title: 'Box', href: '/components/box' },
+      { title: 'Stack', href: '/components/stack' },
       { title: 'Tabs', href: '/components/tabs' },
     ],
   },
