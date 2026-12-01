@@ -1,6 +1,7 @@
 {
   "$schema": "https://turborepo.com/schema.json",
   "agentGuidance": false,
+  "cacheDir": ".turbo/cache",
   "tasks": {
     "build": {
       "dependsOn": [
@@ -8,10 +9,7 @@
       ],
       "outputs": [
         "dist/**",
-        "src/generated/**",
-        ".next/**",
-        "!.next/cache/**",
-        "!.next/dev/**"
+        "src/generated/**"
       ]
     },
     "dev": {

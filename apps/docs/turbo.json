@@ -1,0 +1,11 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      // Restoring .next over a newer build leaves both builds' files in place,
+      // and Next writes absolute paths into it. Next keeps its own cache.
+      "cache": false
+    }
+  }
+}
