@@ -30,6 +30,7 @@ export const nav: NavSection[] = [
       { title: 'Box', href: '/components/box' },
       { title: 'Stack', href: '/components/stack' },
       { title: 'Grid', href: '/components/grid' },
+      { title: 'Measure', href: '/components/measure' },
       { title: 'Tabs', href: '/components/tabs' },
     ],
   },
