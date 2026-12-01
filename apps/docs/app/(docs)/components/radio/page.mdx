@@ -2,16 +2,40 @@ export const metadata = { title: 'RadioGroup and Radio' }
 
 # RadioGroup and Radio
 
-One choice from a short list, on Base UI. The group holds the value and the form name; each Radio is an option with its label as children.
+One choice from a short, visible list, on Base UI. `RadioGroup` holds the value and the form `name`; each `Radio` is an option whose children are its label. For a long list, use Select.
 
 ```tsx
 import { Radio, RadioGroup } from '@blocks/design-system'
 ```
 
+Both are client components. A Server Component can render an uncontrolled group with `defaultValue`; `value` and `onValueChange` belong in a client-authored caller.
+
+## In a native form
+
+Give the group a `name` and it submits the selected value. Label the group with `aria-labelledby` pointing at visible text, `aria-label`, or a surrounding Field.
+
 <Example src="radio/alert-delivery.tsx" title="Alert delivery" />
+
+## Controlled
+
+<Example src="radio/controlled-units.tsx" title="Units" />
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| <kbd>Tab</kbd> | Moves into the group at the selected option, then out of it. |
+| <kbd>ArrowDown</kbd> / <kbd>ArrowRight</kbd> | Selects the next option, skipping disabled ones and wrapping. |
+| <kbd>ArrowUp</kbd> / <kbd>ArrowLeft</kbd> | Selects the previous option. |
 
 ## Props
 
 <PropsTable of="RadioGroup" />
 
 <PropsTable of="Radio" />
+
+## Accessibility
+
+- The group needs a name; each option’s label is its children.
+- Arrow keys change the selection immediately, so don’t trigger expensive work on every change; save on submit instead.
+- Keep at least one option selected by default when the question needs an answer.
