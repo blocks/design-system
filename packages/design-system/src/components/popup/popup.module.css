@@ -1,0 +1,133 @@
+/* Shared by Popover, Menu and Tooltip */
+.positioner {
+  z-index: var(--ds-z-dropdown);
+  outline: none;
+}
+
+.popup {
+  box-sizing: border-box;
+  max-width: var(--available-width);
+  max-height: var(--available-height);
+  overflow-y: auto;
+  color: var(--ds-color-text);
+  background-color: var(--ds-color-bg);
+  border: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-border-radius-md);
+  box-shadow: var(--ds-shadow-md);
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--ds-duration-fast) var(--ds-easing-standard),
+    scale var(--ds-duration-fast) var(--ds-easing-standard);
+
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+    scale: 0.96;
+  }
+
+  &:focus-visible {
+    outline: var(--ds-border-width-md) solid var(--ds-color-focus-ring);
+  }
+}
+
+.popover {
+  width: var(--ds-measure-sm);
+  padding: var(--ds-space-lg);
+}
+
+.title {
+  margin: 0 0 var(--ds-space-xs);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-semibold);
+  line-height: var(--ds-line-height-heading);
+}
+
+.description {
+  margin: 0;
+  font-size: var(--ds-font-size-sm);
+  line-height: var(--ds-line-height-body);
+  color: var(--ds-color-text-muted);
+}
+
+/* Tooltips invert the surface so they stand apart from the page in both themes */
+.tooltip {
+  padding: var(--ds-space-xs) var(--ds-space-md);
+  font-size: var(--ds-font-size-xs);
+  line-height: var(--ds-line-height-body);
+  color: var(--ds-color-bg);
+  background-color: var(--ds-color-text);
+  border-color: var(--ds-color-text);
+  border-radius: var(--ds-border-radius-sm);
+  box-shadow: var(--ds-shadow-sm);
+}
+
+.menu {
+  min-width: var(--ds-measure-sm);
+  max-width: none;
+  padding: var(--ds-space-xs);
+  outline: none;
+
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.menuItem {
+  display: grid;
+  grid-template-columns: var(--ds-icon-size-sm) 1fr;
+  align-items: center;
+  gap: var(--ds-space-sm);
+  padding: var(--ds-space-sm) var(--ds-space-md) var(--ds-space-sm) var(--ds-space-sm);
+  font-size: var(--ds-font-size-sm);
+  line-height: var(--ds-line-height-body);
+  color: var(--ds-color-text);
+  text-decoration: none;
+  border-radius: var(--ds-border-radius-sm);
+  cursor: default;
+  user-select: none;
+  outline: none;
+
+  &[data-highlighted] {
+    background-color: var(--ds-color-surface-hover);
+  }
+
+  &[data-disabled] {
+    color: var(--ds-color-text-muted);
+  }
+}
+
+.menuIndicator {
+  grid-column: 1;
+  display: inline-flex;
+  color: var(--ds-color-accent-text);
+
+  & svg {
+    width: var(--ds-icon-size-sm);
+    height: var(--ds-icon-size-sm);
+  }
+}
+
+/* Every item's text sits after the indicator gutter, so items line up */
+.menuLabel {
+  grid-column: 2;
+}
+
+.menuGroupLabel {
+  padding: var(--ds-space-sm) var(--ds-space-md) var(--ds-space-sm)
+    calc(var(--ds-space-sm) * 2 + var(--ds-icon-size-sm));
+  font-size: var(--ds-font-size-xs);
+  font-weight: var(--ds-font-weight-semibold);
+  color: var(--ds-color-text-muted);
+}
+
+.menuSeparator {
+  height: var(--ds-border-width-sm);
+  margin: var(--ds-space-xs) 0;
+  background-color: var(--ds-color-border-subtle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .popup {
+    transition: none;
+  }
+}

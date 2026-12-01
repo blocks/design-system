@@ -105,6 +105,22 @@ export type {
   ModalTriggerProps,
 } from "./components/modal/modal.js";
 
+export {
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverDescription,
+  PopoverTitle,
+  PopoverTrigger,
+} from "./components/popover/popover.js";
+export type {
+  PopoverCloseProps,
+  PopoverDescriptionProps,
+  PopoverProps,
+  PopoverTitleProps,
+  PopoverTriggerProps,
+} from "./components/popover/popover.js";
+
 // Data
 export {
   Table,
@@ -159,4 +175,4 @@ export type { FontFamilyProps } from "./shared/useFontFamily.js";
 export type { FontWeightProps } from "./shared/useFontWeight.js";
 export type { MarginProps, MarginSpaceValue } from "./shared/useMargin.js";
 export type { PaddingProps } from "./shared/usePadding.js";
-export type { Unstyled } from "./shared/unstyled.js";
+export type { PortalContainer, Unstyled } from "./shared/unstyled.js";

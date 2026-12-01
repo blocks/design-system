@@ -70,7 +70,10 @@ export const nav: NavSection[] = [
       },
       {
         title: 'Overlays',
-        items: [{ title: 'Modal', href: '/components/modal' }],
+        items: [
+          { title: 'Modal', href: '/components/modal' },
+          { title: 'Popover', href: '/components/popover' },
+        ],
       },
       {
         title: 'Navigation',
