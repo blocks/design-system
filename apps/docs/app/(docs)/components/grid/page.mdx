@@ -2,14 +2,35 @@ export const metadata = { title: 'Grid' }
 
 # Grid
 
-A CSS grid of equal columns. The column count is responsive, so the same markup can be one readable list on a phone and columns on a wider screen.
+A CSS grid of equal columns, or a custom column template. Grid is a Box, so it takes every Box prop and renders on the server.
 
 ```tsx
 import { Grid } from '@blocks/design-system'
 ```
 
+## Usage
+
+`columns` takes a count from 1 to 12. Columns share the width equally and never grow past it because of long content.
+
+<Example src="grid/fixed-columns.tsx" title="Four equal columns" />
+
+## Responsive columns
+
+Pass a breakpoint object to change the count with the screen width. The station catalog is a single readable list below `md` (48rem) and three columns from `md` up, with the same markup and reading order.
+
 <Example src="grid/station-catalog.tsx" title="Station catalog" />
+
+## Custom templates
+
+A string becomes `grid-template-columns`. Custom templates are not responsive; reach for a count when the layout should change with the width.
+
+<Example src="grid/custom-template.tsx" title="Sidebar and results" />
 
 ## Props
 
 <PropsTable of="Grid" />
+
+## Accessibility
+
+- Render lists of cards `as="ul"` with `as="li"` children so screen readers announce the count.
+- A grid places items in source order, row by row. Keep that order meaningful rather than positioning items out of order.
