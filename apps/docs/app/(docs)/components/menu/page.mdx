@@ -2,13 +2,37 @@ export const metadata = { title: 'Menu' }
 
 # Menu
 
-A menu of actions and options opened from a trigger, on Base UI Menu.
+A menu of actions and options opened from a trigger, on Base UI Menu: arrow keys move between items, typing jumps to an item, and Escape closes it and returns focus to the trigger. Use it for commands; use Select to choose a value in a form, and links for navigation that should be visible.
 
 ```tsx
 import { Menu, MenuContent, MenuItem, MenuTrigger } from '@blocks/design-system'
 ```
 
+From a Server Component, import the parts by name. Client-authored code can use `Menu.Trigger`, `Menu.Content`, `Menu.Item` and the rest.
+
+## Actions and options
+
+`MenuItem` runs its `onClick` and closes the menu. `MenuRadioGroup` with `MenuRadioItem`s holds one choice, and `MenuCheckboxItem` toggles; both show and announce their state. Group items under a `MenuGroupLabel` and divide groups with `MenuSeparator`.
+
 <Example src="menu/item-actions.tsx" title="Item actions" />
+
+A disabled item stays in the menu and can be reached with the arrow keys, so people learn it exists, but it can’t be activated. Base UI follows the WAI-ARIA menu pattern here; it has no option to skip disabled items.
+
+## Links
+
+`MenuLinkItem` is a real link styled as an item. A menu of links needs no handlers, so it can live in a Server Component.
+
+<Example src="menu/named-parts.tsx" title="Export links" />
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> / <kbd>ArrowDown</kbd> | On the trigger, opens the menu. |
+| <kbd>ArrowDown</kbd> / <kbd>ArrowUp</kbd> | Moves between items. |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | Runs, checks or chooses the focused item. |
+| <kbd>Escape</kbd> | Closes the menu and returns focus to the trigger. |
+| Typing | Jumps to the item whose label starts with the typed text. |
 
 ## Props
 
@@ -33,3 +57,9 @@ import { Menu, MenuContent, MenuItem, MenuTrigger } from '@blocks/design-system'
 <PropsTable of="MenuRadioGroup" />
 
 <PropsTable of="MenuRadioItem" />
+
+## Accessibility
+
+- Name the trigger by what the menu holds (“Item actions”, “Export”).
+- Show the result of an option outside the menu as well, since the menu closes.
+- Keep destructive actions out of menus or confirm them in a Modal.
