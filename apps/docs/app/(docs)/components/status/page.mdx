@@ -2,16 +2,38 @@ export const metadata = { title: 'Badge and Spinner' }
 
 # Badge and Spinner
 
-`Badge` is a short status label in a semantic tone. `Spinner` is an indeterminate loading indicator with a status role and a name.
+Status feedback. `Badge` labels a state in a word or two; `Spinner` says something is in progress. Both render plain spans on the server.
 
 ```tsx
 import { Badge, Spinner } from '@blocks/design-system'
 ```
 
+## A pending task
+
+Pair a named Spinner with words. When the work finishes, replace both with a Badge that states the result, inside a `role="status"` region so screen readers announce the change.
+
 <Example src="status/sync-station.tsx" title="Sync a station" />
+
+## Badge tones
+
+`tone` picks a semantic color: `neutral` (the default), `accent`, `info`, `success`, `warning` or `danger`. `variant="solid"` fills the badge for more emphasis.
+
+<Example src="status/badge-tones.tsx" title="Tones" />
+
+## Spinner sizes
+
+`sm` and `md` match the icon sizes; `lg` matches a medium control. `label` names the status (“Loading” by default). Under reduced motion the spinner keeps turning, ten times slower, so it still reads as busy.
+
+<Example src="status/spinner-sizes.tsx" title="Sizes" />
 
 ## Props
 
 <PropsTable of="Badge" />
 
 <PropsTable of="Spinner" />
+
+## Accessibility
+
+- Color is never the only signal: a badge’s words carry the state, so “Synced” reads the same in grayscale.
+- Spinner is a `role="status"` region. Give it a specific `label` (“Syncing Mount Hood”) and remove it when the work ends.
+- Don’t put a Spinner inside a button’s label; disable the button and show the Spinner beside it.
