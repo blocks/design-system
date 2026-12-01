@@ -1,0 +1,31 @@
+# Blocks Design System
+
+This repository builds `@blocks/design-system`, one installable React component library with a CSS-only token distribution, and the Next.js reference site that documents it. `SOURCES.md` records where each port comes from and which notices travel with it.
+
+## Package contract
+
+| Import | What it provides |
+| --- | --- |
+| `@blocks/design-system` | The only public React entry. Explicit named ESM exports and types. The root module has no client directive; each interactive module carries its own `"use client"`. |
+| `@blocks/design-system/tokens` | Typed token data, `cssVarName` and build-time CSS renderers. No React, no CSS loader. |
+| `@blocks/design-system/tokens.css` | CSS-only consumers: `--ds-*` custom properties, light/dark semantic colors, system fonts. |
+| `@blocks/design-system/styles.css` | Tokens plus every component stylesheet. Import once in the app root. |
+| `@blocks/design-system/reset.css` | Opt-in global reset with visible focus and reduced motion. |
+| `@blocks/design-system/fonts/geist.css` | Optional Geist and Geist Mono with the OFL notice. |
+| `@blocks/design-system/props.json` | Prop metadata generated from the public declarations. |
+
+## Composition rules
+
+- Server-authored pages import client compound parts by name (`TabsList`, `TabsTab`). Client-authored code may use the dot API (`Tabs.List`).
+- Keep `as` for native and polymorphic primitives and Base UI's `render` for composition. Forward refs, IDs and ARIA attributes.
+- Interactive callbacks belong in a client-authored caller. Generic native components stay usable from either environment.
+- Source directories under `src/components/<family>/` hold a family's implementation, CSS Module and types together. Package source never imports through the root index.
+- Docs examples import from `@blocks/design-system` only, and a displayed snippet is read from the same file that renders the live example.
+
+## Testing
+
+Playwright is the only test runner. Journeys run against production builds and describe what a reader or user does: use roles, labels, keyboard input and URL assertions. Do not add unit runners, component mounting, snapshots of private class names or mocked browser APIs.
+
+## Shipping loop
+
+Work on one local stack based on the latest `origin/main`. Each runbook row is one commit (component families take three: implementation with a live example, browser journey, reference docs). Put the row ID and the donor SHA/path in the commit body. Keep commits local until the milestone is complete, review the range with the review skill, run the full verification on the final SHA, then push the stack with `git push origin HEAD:refs/heads/main` as described in `.agents/skills/ship/SKILL.md`. Keep `README.md` to one line.
