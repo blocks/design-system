@@ -48,9 +48,14 @@ export const MenuItem = unstyled(
   label,
 );
 
-/** A link styled as a menu item. */
+// Base UI leaves the menu open after a link item by default, assuming the
+// navigation unmounts it. A menu in a persistent layout, or a hash link,
+// would stay open over the new page, so links close it unless told not to.
+const ClosingLinkItem = (props: BaseMenu.LinkItem.Props) => <BaseMenu.LinkItem closeOnClick {...props} />;
+
+/** A link styled as a menu item. Following it closes the menu (`closeOnClick`). */
 export const MenuLinkItem = unstyled(
-  BaseMenu.LinkItem,
+  ClosingLinkItem,
   styles.menuItem,
   "MenuLinkItem",
   label,

@@ -16,6 +16,8 @@ test('a reader learns Menu from its reference page', async ({ page }) => {
   await expect(menu.getByRole('menuitem', { name: 'All stations…' })).toBeFocused()
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/#export-all$/)
+  // Following a link closes the menu, even when the page stays.
+  await expect(menu).toBeHidden()
 
   // Checkbox item toggles and reports its state.
   await page.getByRole('button', { name: 'Item actions' }).click()
