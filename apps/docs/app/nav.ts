@@ -73,6 +73,7 @@ export const nav: NavSection[] = [
         items: [
           { title: 'Modal', href: '/components/modal' },
           { title: 'Popover', href: '/components/popover' },
+          { title: 'Tooltip', href: '/components/tooltip' },
         ],
       },
       {

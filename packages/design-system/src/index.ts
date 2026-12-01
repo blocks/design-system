@@ -121,6 +121,9 @@ export type {
   PopoverTriggerProps,
 } from "./components/popover/popover.js";
 
+export { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./components/tooltip/tooltip.js";
+export type { TooltipProps, TooltipProviderProps, TooltipTriggerProps } from "./components/tooltip/tooltip.js";
+
 // Data
 export {
   Table,

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { Pager } from '../../components/pager'
 import { SiteNav } from '../../components/site-nav'
+import { SourceLink } from '../../components/source-link'
 import '@blocks/design-system/styles.css'
 import '../globals.css'
 
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Link className="site-title" href="/">
             Blocks Design System
           </Link>
+          <SourceLink />
         </header>
         <div className="site-body">
           <SiteNav />
