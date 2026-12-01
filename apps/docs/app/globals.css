@@ -154,3 +154,27 @@ code {
     display: none;
   }
 }
+
+.props-table {
+  overflow-x: auto;
+}
+
+.props-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.props-table caption {
+  text-align: left;
+  font-weight: 600;
+  padding-bottom: 0.5rem;
+}
+
+.props-table th,
+.props-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.5rem;
+  border-bottom: 1px solid color-mix(in srgb, CanvasText 12%, transparent);
+}

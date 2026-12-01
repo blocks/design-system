@@ -10,10 +10,11 @@ Bun 1.4.4 (pinned in `package.json`) and Node 22.12 or newer.
 bun install --frozen-lockfile
 (cd apps/docs && bunx playwright install chromium)   # browsers for the pinned Playwright
 bun run dev         # docs at http://localhost:4300, rebuilding the package as it changes
-bun run lint        # Biome
+bun run lint        # Biome, plus the package's token-only CSS rule (stylelint)
 bun run typecheck   # every workspace, after building dependencies
 bun run build       # package, then docs (production)
 bun run e2e         # builds, then every Playwright journey against next start on :4310
+bunx turbo run check  # generated tokens current, dist entry points and client boundaries, reference coverage
 bun run pack:check  # pack the tarball, install it in fixtures copied outside the repo, build and browse them
 bun run verify      # lint, typecheck, build, check, docs journeys and pack:check: the shipping gate
 ```
@@ -31,6 +32,10 @@ While iterating, narrow the browser run: `bun run e2e --grep "phone"`. Before a 
 | `@blocks/design-system/reset.css` | Opt-in global reset with visible focus and reduced motion. |
 | `@blocks/design-system/fonts/geist.css` | Optional Geist and Geist Mono with the OFL notice. |
 | `@blocks/design-system/props.json` | Prop metadata generated from the public declarations. |
+
+## Adding a component
+
+Follow `.agents/skills/component/SKILL.md`: implementation with a live example, a browser journey, then reference docs, as three commits.
 
 ## Composition rules
 

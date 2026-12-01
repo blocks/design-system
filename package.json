@@ -11,7 +11,7 @@
   },
   "scripts": {
     "dev": "turbo run dev",
-    "lint": "biome lint --error-on-warnings",
+    "lint": "biome lint --error-on-warnings && turbo run lint",
     "typecheck": "turbo run typecheck",
     "build": "turbo run build",
     "e2e": "turbo run build --output-logs=errors-only && cd apps/docs && bunx playwright test",

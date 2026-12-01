@@ -32,11 +32,14 @@
     "./reset.css": "./dist/reset.css",
     "./fonts/geist.css": "./dist/fonts/geist.css",
     "./fonts/*": "./dist/fonts/*",
+    "./props.json": "./dist/props.json",
     "./package.json": "./package.json"
   },
   "scripts": {
     "build": "bun scripts/build.ts",
+    "dev": "bun scripts/build.ts --watch",
     "check": "bun scripts/generate-tokens.ts --check && node scripts/check-dist.mjs && bun scripts/check-dist.mjs",
+    "lint": "stylelint \"src/**/*.css\"",
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
@@ -49,7 +52,11 @@
     "@types/react-dom": "19.3.0",
     "esbuild": "0.28.2",
     "lightningcss": "1.30.2",
+    "postcss-value-parser": "4.2.0",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-docgen-typescript": "2.4.0",
+    "react-dom": "19.3.0",
+    "stylelint": "17.16.0",
+    "typescript": "5.9.3"
   }
 }
