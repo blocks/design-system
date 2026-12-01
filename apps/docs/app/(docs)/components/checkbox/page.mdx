@@ -2,14 +2,32 @@ export const metadata = { title: 'Checkbox' }
 
 # Checkbox
 
-A checkbox on Base UI, with an indeterminate (mixed) state. Pass the label as children.
+A checkbox on Base UI with checked, unchecked and mixed (indeterminate) states. Pass the label as children and Checkbox renders a native `<label>` around the control.
 
 ```tsx
 import { Checkbox } from '@blocks/design-system'
 ```
 
+Checkbox is a client component. A Server Component can render it uncontrolled with `defaultChecked`; state and `onCheckedChange` belong in a client-authored caller.
+
+## A group with a parent
+
+Control the children and derive the parent: `checked` when every child is, `indeterminate` when only some are. `name` and `value` make each checkbox submit with a native form; disabled checkboxes are skipped by Tab and left out of the submission.
+
 <Example src="checkbox/alert-stations.tsx" title="Storm alerts" />
+
+## Inside a Field
+
+Without children, Checkbox takes its label from a surrounding `Field`, which also links a description.
+
+<Example src="checkbox/in-field.tsx" title="Public map" />
 
 ## Props
 
 <PropsTable of="Checkbox" />
+
+## Accessibility
+
+- Space toggles the focused checkbox. A mixed parent announces “mixed”, or “partially checked”.
+- Group related checkboxes in a `<fieldset>` with a `<legend>`, which can be visually hidden when a visible heading already names the group.
+- A checkbox without children or a Field needs an `aria-label`.
