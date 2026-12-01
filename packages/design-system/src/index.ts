@@ -19,6 +19,13 @@ export type { HeadingProps } from "./components/typography/heading.js";
 export { Body, BodySmall } from "./components/typography/body.js";
 export type { BodyProps } from "./components/typography/body.js";
 
+export { Prose } from "./components/prose/prose.js";
+export type { ProseProps } from "./components/prose/prose.js";
+export { Code } from "./components/prose/code.js";
+export type { CodeProps } from "./components/prose/code.js";
+export { Pre } from "./components/prose/pre.js";
+export type { PreProps } from "./components/prose/pre.js";
+
 // Navigation ("use client" module: import parts by name from a Server Component)
 export { Tabs, TabsList, TabsPanel, TabsTab } from "./components/tabs/tabs.js";
 export type { TabsListProps, TabsPanelProps, TabsProps, TabsTabProps } from "./components/tabs/tabs.js";
