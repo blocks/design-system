@@ -29,7 +29,10 @@ for (const colorScheme of ['light', 'dark'] as const) {
     const alta = page.getByRole('dialog', { name: 'Alta' })
     await expect(alta).toBeVisible()
     await expect(hood).toBeHidden()
-    await alta.getByRole('button', { name: 'Done' }).click()
+    // Done from the keyboard: the popup can still be settling its position,
+    // which would make a click's coordinates stale.
+    await alta.getByRole('button', { name: 'Done' }).focus()
+    await page.keyboard.press('Enter')
     await expect(alta).toBeHidden()
     await expect(list.getByRole('button', { name: 'Alta details' })).toBeFocused()
   })
