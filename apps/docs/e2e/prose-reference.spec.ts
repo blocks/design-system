@@ -1,10 +1,11 @@
+import { followDocsLink } from './docs-nav'
 import { expect, test } from '@playwright/test'
 
 test('a reader learns Prose, Code and Pre from the reference page', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/components/typography')
   await page.getByRole('button', { name: 'Menu' }).click()
-  await page.getByRole('navigation', { name: 'Documentation' }).getByRole('link', { name: 'Prose, Code and Pre' }).click()
+  await followDocsLink(page, 'Prose, Code and Pre')
   await expect(page).toHaveURL('/components/prose')
   await expect(page.getByRole('heading', { level: 1, name: 'Prose, Code and Pre' })).toBeVisible()
 

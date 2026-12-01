@@ -1,8 +1,9 @@
+import { followDocsLink } from './docs-nav'
 import { expect, test } from '@playwright/test'
 
 test('a reader learns Link from its reference page', async ({ page }) => {
   await page.goto('/components/prose')
-  await page.getByRole('navigation', { name: 'Documentation' }).getByRole('link', { name: 'Link', exact: true }).click()
+  await followDocsLink(page, 'Link')
   await expect(page).toHaveURL('/components/link')
   await expect(page.getByRole('heading', { level: 1, name: 'Link' })).toBeVisible()
   const snotel = page.getByRole('link', { name: 'SNOTEL network' })

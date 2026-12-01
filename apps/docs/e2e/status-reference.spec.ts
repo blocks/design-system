@@ -1,8 +1,9 @@
+import { followDocsLink } from './docs-nav'
 import { expect, test } from '@playwright/test'
 
 test('a reader learns Badge and Spinner from the reference page', async ({ page }) => {
   await page.goto('/components/card')
-  await page.getByRole('navigation', { name: 'Documentation' }).getByRole('link', { name: 'Badge and Spinner' }).click()
+  await followDocsLink(page, 'Badge and Spinner')
   await expect(page).toHaveURL('/components/status')
   await expect(page.getByRole('heading', { level: 1, name: 'Badge and Spinner' })).toBeVisible()
   const solid = page.getByRole('figure', { name: 'Example: Tones' }).getByLabel('Solid badges')

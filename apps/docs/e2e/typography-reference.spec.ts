@@ -1,8 +1,9 @@
+import { followDocsLink } from './docs-nav'
 import { expect, test } from '@playwright/test'
 
 test('a reader learns typography from its reference page', async ({ page }) => {
   await page.goto('/components/measure')
-  await page.getByRole('navigation', { name: 'Documentation' }).getByRole('link', { name: 'Typography' }).click()
+  await followDocsLink(page, 'Typography')
   await expect(page).toHaveURL('/components/typography')
   await expect(page.getByRole('heading', { level: 1, name: 'Typography' })).toBeVisible()
 

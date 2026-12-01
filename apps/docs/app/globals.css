@@ -45,15 +45,7 @@ body {
   padding: 1.5rem;
 }
 
-.site-nav ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
 
-.site-nav a[aria-current="page"] {
-  font-weight: 600;
-}
 
 main {
   min-width: 0;
@@ -78,16 +70,7 @@ code {
   }
 }
 
-.site-nav h2 {
-  margin: 1rem 0 0.25rem;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
 
-.site-nav li {
-  margin: 0.25rem 0;
-}
 
 .site-nav-toggle {
   display: none;

@@ -125,6 +125,15 @@ export type {
   SidebarRootProps,
   SidebarSectionProps,
 } from "./components/navigation/sidebar.js";
+// NavList is a "use client" module: import its parts by name from a Server Component.
+export { NavList, NavListGroup, NavListHeading, NavListItem, NavListSection } from "./components/nav-list/nav-list.js";
+export type {
+  NavListGroupProps,
+  NavListHeadingProps,
+  NavListItemProps,
+  NavListProps,
+  NavListSectionProps,
+} from "./components/nav-list/nav-list.js";
 // Tabs is a "use client" module: import its parts by name from a Server Component.
 export { Tabs, TabsList, TabsPanel, TabsTab } from "./components/tabs/tabs.js";
 export type { TabsListProps, TabsPanelProps, TabsProps, TabsTabProps } from "./components/tabs/tabs.js";

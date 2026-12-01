@@ -1,8 +1,9 @@
+import { followDocsLink } from './docs-nav'
 import { expect, test } from '@playwright/test'
 
 test('a reader learns Stack from its reference page', async ({ page }) => {
   await page.goto('/components/box')
-  await page.getByRole('navigation', { name: 'Documentation' }).getByRole('link', { name: 'Stack' }).click()
+  await followDocsLink(page, 'Stack')
   await expect(page).toHaveURL('/components/stack')
   await expect(page.getByRole('heading', { level: 1, name: 'Stack' })).toBeVisible()
   await expect(page.getByRole('list', { name: 'Release steps' }).getByRole('listitem')).toHaveCount(3)

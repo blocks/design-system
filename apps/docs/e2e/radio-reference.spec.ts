@@ -1,8 +1,9 @@
+import { followDocsLink } from './docs-nav'
 import { expect, test } from '@playwright/test'
 
 test('a reader learns RadioGroup from its reference page', async ({ page }) => {
   await page.goto('/components/checkbox')
-  await page.getByRole('navigation', { name: 'Documentation' }).getByRole('link', { name: 'RadioGroup and Radio' }).click()
+  await followDocsLink(page, 'RadioGroup and Radio')
   await expect(page).toHaveURL('/components/radio')
   await expect(page.getByRole('heading', { level: 1, name: 'RadioGroup and Radio' })).toBeVisible()
   const units = page.getByRole('radiogroup', { name: 'Units' })

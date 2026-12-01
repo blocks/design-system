@@ -1,9 +1,10 @@
+import { followDocsLink } from './docs-nav'
 import { expect, test } from '@playwright/test'
 
 test('a reader learns Measure from its reference page', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/components/grid')
-  await page.getByRole('navigation', { name: 'Documentation' }).getByRole('link', { name: 'Measure' }).click()
+  await followDocsLink(page, 'Measure')
   await expect(page).toHaveURL('/components/measure')
   await expect(page.getByRole('heading', { level: 1, name: 'Measure' })).toBeVisible()
   const sizes = page.getByRole('figure', { name: 'Example: Measure sizes' })

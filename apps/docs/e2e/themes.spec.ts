@@ -1,3 +1,4 @@
+import { followDocsLink } from './docs-nav'
 import { expect, type Locator, type Page, test } from '@playwright/test'
 
 const lightBg = 'rgb(252, 252, 253)' // slate-1
@@ -10,7 +11,7 @@ const style = (locator: Locator, property: string) =>
 
 async function openThemes(page: Page) {
   await page.goto('/')
-  await page.getByRole('navigation', { name: 'Documentation' }).getByRole('link', { name: 'Themes' }).click()
+  await followDocsLink(page, 'Themes')
   await expect(page.getByRole('heading', { level: 1, name: 'Themes' })).toBeVisible()
 }
 

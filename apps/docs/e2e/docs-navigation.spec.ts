@@ -4,7 +4,7 @@ import { pages } from '../app/nav'
 test('a reader finds an example, reads its source and returns', async ({ page }) => {
   await page.goto('/getting-started/installation')
   const docsNav = page.getByRole('navigation', { name: 'Documentation' })
-  const gettingStarted = docsNav.getByRole('region', { name: 'Getting started' })
+  const gettingStarted = docsNav.getByRole('list', { name: 'Getting started' })
   await expect(gettingStarted.getByRole('link', { name: 'Installation' })).toHaveAttribute('aria-current', 'page')
 
   await page.getByRole('navigation', { name: 'Previous and next' }).getByRole('link', { name: /Writing docs pages/ }).click()

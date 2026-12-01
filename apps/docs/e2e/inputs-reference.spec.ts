@@ -1,8 +1,9 @@
+import { followDocsLink } from './docs-nav'
 import { expect, test } from '@playwright/test'
 
 test('a reader learns the native controls from the reference page', async ({ page }) => {
   await page.goto('/components/status')
-  await page.getByRole('navigation', { name: 'Documentation' }).getByRole('link', { name: 'Label, Input and Textarea' }).click()
+  await followDocsLink(page, 'Label, Input and Textarea')
   await expect(page).toHaveURL('/components/inputs')
   await expect(page.getByRole('heading', { level: 1, name: 'Label, Input and Textarea' })).toBeVisible()
 
