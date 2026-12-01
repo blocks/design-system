@@ -46,3 +46,17 @@ test('the installed reset shows keyboard focus', async ({ page }) => {
   await expect(link).toBeFocused()
   await expect(link).toHaveCSS('outline-color', 'rgb(62, 99, 221)')
 })
+
+test.describe('a Server Component composing Box', () => {
+  test.use({ javaScriptEnabled: false })
+
+  test('renders a server-local host as the station article', async ({ page }) => {
+    await page.goto('/station')
+    const article = page.getByRole('article', { name: 'Station' })
+    await expect(article).toBeVisible()
+    await expect(article).toHaveAttribute('data-host', 'station-article')
+    await expect(article.getByRole('heading', { level: 1, name: 'Station' })).toBeVisible()
+    // Box's padding reached the host through className.
+    await expect(article).toHaveCSS('padding-top', '16px')
+  })
+})
