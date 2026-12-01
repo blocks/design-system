@@ -69,6 +69,10 @@ export const nav: NavSection[] = [
         ],
       },
       {
+        title: 'Overlays',
+        items: [{ title: 'Modal', href: '/components/modal' }],
+      },
+      {
         title: 'Navigation',
         items: [
           { title: 'Tabs', href: '/components/tabs' },

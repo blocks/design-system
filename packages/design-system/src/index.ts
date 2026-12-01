@@ -93,6 +93,18 @@ export type {
 export { Separator } from "./components/separator/separator.js";
 export type { SeparatorProps } from "./components/separator/separator.js";
 
+// Overlays ("use client" modules: import parts by name from a Server Component)
+export { Modal, ModalBody, ModalClose, ModalContent, ModalFooter, ModalHeader, ModalTrigger } from "./components/modal/modal.js";
+export type {
+  ModalBodyProps,
+  ModalCloseProps,
+  ModalContentProps,
+  ModalFooterProps,
+  ModalHeaderProps,
+  ModalProps,
+  ModalTriggerProps,
+} from "./components/modal/modal.js";
+
 // Data
 export {
   Table,
