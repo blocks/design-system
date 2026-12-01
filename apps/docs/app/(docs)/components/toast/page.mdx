@@ -2,18 +2,38 @@ export const metadata = { title: 'Toast and Toaster' }
 
 # Toast and Toaster
 
-Brief notices about something that happened, on Base UI Toast. Render `Toaster` once near the root of the app, then call the toast helpers from client code.
+Brief notices about something that happened, on Base UI Toast. They appear in a corner, are announced politely by screen readers, and go away on their own unless you keep them.
 
 ```tsx
-import { Toaster, toastLoading, toastUpdate } from '@blocks/design-system'
+import { Toaster, toast, toastError, toastLoading, toastPromise, toastUpdate } from '@blocks/design-system'
 ```
+
+## Set up once
+
+Render `Toaster` once, near the root of the app. Every helper adds to the same manager, so there is exactly one place notices appear.
 
 <Source src="toast/root-layout.tsx" />
 
+The helpers are client-only: call them from event handlers and effects in client components. A Server Component that calls one gets an error instead of a notice that never shows.
+
+## One notice per task
+
+Show a loading notice with an `id`, then change that same notice with `toastUpdate` when the work finishes. Pass `type` to turn it into a success or error. `toastPromise` does this for a promise.
+
 <Example src="toast/save-station.tsx" title="Saving a station" />
+
+## Tones and options
+
+`toast`, `toastSuccess`, `toastError`, `toastInfo`, `toastWarning` and `toastLoading` set the type, color and icon; `toasts.success` and friends are the same helpers grouped. Options: `description`, `timeout` in milliseconds (`0` keeps the notice until it’s dismissed; loading notices never time out), `onClose` and `id`. `toastDismiss(id)` closes one notice and `toastDismiss()` closes them all. `toastManager` is the Base UI manager underneath.
 
 <Example src="toast/tones.tsx" title="Tones" />
 
 ## Props
 
 <PropsTable of="Toaster" />
+
+## Accessibility
+
+- The notices live in a region named “Notifications” that is announced politely, so they don’t interrupt.
+- Keyboard users can focus a notice and press Escape to dismiss it; pointer users have a Dismiss button.
+- Notices disappear: don’t put the only copy of important information or the only way to undo something in one. Errors that need action should use `timeout: 0` or appear on the page.
