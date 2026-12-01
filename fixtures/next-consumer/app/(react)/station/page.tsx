@@ -1,6 +1,7 @@
 // A Server Component: no client directive in this module.
-import { Box } from '@blocks/design-system'
+import { Box, Tabs, TabsList, TabsPanel, TabsTab } from '@blocks/design-system'
 import type { ReactNode } from 'react'
+import { StationUnits } from './units'
 
 /**
  * A server-local component passed to Box as its host. A function can't cross
@@ -20,6 +21,15 @@ export default function Station() {
       <Box as={StationArticle} padding="lg" display="flex" flexDirection="column" gap="md">
         <h1 id="station-title">Station</h1>
         <p>Mount Hood, 5,370 ft. Snow depth 84 in.</p>
+        <Tabs defaultValue="summary">
+          <TabsList aria-label="Station views">
+            <TabsTab value="summary">Summary</TabsTab>
+            <TabsTab value="history">History</TabsTab>
+          </TabsList>
+          <TabsPanel value="summary">Current conditions</TabsPanel>
+          <TabsPanel value="history">Past observations</TabsPanel>
+        </Tabs>
+        <StationUnits />
       </Box>
     </main>
   )

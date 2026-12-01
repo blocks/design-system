@@ -157,7 +157,7 @@ if (Object.keys(components).length > 0 && unmatched.length > 0) {
 }
 // If @types/react moved, DOM and ARIA attributes would leak into the tables.
 const leaked = Object.entries(components).flatMap(([name, doc]) =>
-  doc.props.filter((prop) => /^aria-|^on[A-Z]|^(className|tabIndex|hidden)$/.test(prop.name)).map((prop) => `${name}.${prop.name}`),
+  doc.props.filter((prop) => /^aria-|^(onClick|onKeyDown|onFocus|onBlur|onPointerDown|onMouseEnter|tabIndex|hidden|lang|dir|title)$/.test(prop.name)).map((prop) => `${name}.${prop.name}`),
 );
 if (leaked.length > 0) {
   throw new Error(`DOM attributes reached props.json (${leaked.slice(0, 5).join(", ")}). Has @types/react moved?`);

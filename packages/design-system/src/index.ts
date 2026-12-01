@@ -5,8 +5,13 @@
 export { Box } from "./components/box/box.js";
 export type { BaseBoxProps, BoxProps } from "./components/box/box.js";
 
+// Navigation ("use client" module: import parts by name from a Server Component)
+export { Tabs, TabsList, TabsPanel, TabsTab } from "./components/tabs/tabs.js";
+export type { TabsListProps, TabsPanelProps, TabsProps, TabsTabProps } from "./components/tabs/tabs.js";
+
 // Shared prop types
 export type { ElementProps, EscapeHatchProps, PolymorphicProps } from "./shared/escape-hatch.js";
 export type { ResponsiveObject, ResponsiveValue } from "./shared/responsive.js";
 export type { MarginProps, MarginSpaceValue } from "./shared/useMargin.js";
 export type { PaddingProps } from "./shared/usePadding.js";
+export type { Unstyled } from "./shared/unstyled.js";
