@@ -1,4 +1,4 @@
-import { scalarTokens, tokens, type ScalarTokens } from "./values.js";
+import { scalarTokens, tokens, type FontToken, type ScalarTokens } from "./values.js";
 import type { ColorRef } from "./colors.js";
 
 /** The `--ds-<prefix>-<key>` prefix each scalar token category renders under. */
@@ -110,19 +110,120 @@ function block(selector: string, lines: string[], indent = "") {
 const declarations = (properties: CustomProperty[]) =>
   properties.map(([name, value]) => `${name}: ${value};`);
 
-/** Renders the token stylesheet that `scripts/generate-tokens.ts` writes. */
-export function renderTokensCss(): string {
+/** An `@font-face` rule. `src` may use `url()`s relative to `assetBaseUrl`. */
+export interface FontFaceDefinition {
+  family: string;
+  src: string;
+  weight?: string;
+  style?: string;
+  display?: string;
+  sizeAdjust?: string;
+  ascentOverride?: string;
+  descentOverride?: string;
+  lineGapOverride?: string;
+}
+
+export interface TokenCssOptions {
+  /**
+   * The element that owns the tokens. `:root` for an app; a class such as
+   * `.mdx-editor` for a stylesheet embedded in someone else's page.
+   */
+  selector?: string;
+  /** Replaces `--ds-font-body`, `--ds-font-heading` or `--ds-font-monospace`. */
+  fonts?: Partial<Record<FontToken, string>>;
+  /** `@font-face` rules to include before the declarations. */
+  fontFaces?: readonly FontFaceDefinition[];
+  /**
+   * Private family names, e.g. `{ Geist: "Editor Geist" }`. Applied to the
+   * font faces and the font tokens so an embed never claims a host's font.
+   */
+  fontFamilyNames?: Record<string, string>;
+  /** Prefix for relative `url()`s in font `src`, e.g. `"./fonts/"`. */
+  assetBaseUrl?: string;
+  /** A comment for the top of the stylesheet. */
+  banner?: string;
+}
+
+/** Explicit themes, set with `data-ds-theme` on the scope or any descendant. */
+export const themes = ["light", "dark", "system"] as const;
+export type Theme = (typeof themes)[number];
+
+const faceDescriptors: Record<Exclude<keyof FontFaceDefinition, "family">, string> = {
+  src: "src",
+  weight: "font-weight",
+  style: "font-style",
+  display: "font-display",
+  sizeAdjust: "size-adjust",
+  ascentOverride: "ascent-override",
+  descentOverride: "descent-override",
+  lineGapOverride: "line-gap-override",
+};
+
+function renameFamilies(value: string, names: Record<string, string>) {
+  return value.replace(/"([^"]+)"/g, (match, family: string) =>
+    names[family] ? `"${names[family]}"` : match,
+  );
+}
+
+function renderFontFace(face: FontFaceDefinition, options: TokenCssOptions) {
+  const names = options.fontFamilyNames ?? {};
+  const base = options.assetBaseUrl;
+  const lines = [`font-family: "${names[face.family] ?? face.family}";`];
+  const withDefaults = { style: "normal", display: "swap", ...face };
+  for (const [key, descriptor] of Object.entries(faceDescriptors)) {
+    let value = withDefaults[key as keyof typeof faceDescriptors];
+    if (value === undefined) continue;
+    if (key === "src" && base) {
+      value = value.replace(/url\("(?![a-z]+:|\/)(?:\.\/)?([^"]+)"\)/g, (_, path: string) => `url("${base}${path}")`);
+    }
+    lines.push(`${descriptor}: ${value};`);
+  }
+  return [...block("@font-face", lines), ""];
+}
+
+/** `scope[data-ds-theme="x"], scope [data-ds-theme="x"]`. */
+function themeSelector(scope: string, theme: Theme) {
+  const attribute = `[data-ds-theme="${theme}"]`;
+  return scope === ":root" ? attribute : `${scope}${attribute}, ${scope} ${attribute}`;
+}
+
+/**
+ * Renders the token stylesheet. With no options this is `tokens.css`: every
+ * token on `:root`, light colors by default and dark colors under
+ * `prefers-color-scheme: dark`. Any element inside the scope can force a
+ * theme with `data-ds-theme="light"`, `"dark"` or `"system"`.
+ *
+ * Pass `selector` (and optionally fonts) to build a stylesheet for an embed
+ * that must not touch the host page.
+ */
+export function renderTokensCss(options: TokenCssOptions = {}): string {
+  const scope = options.selector ?? ":root";
+  const names = options.fontFamilyNames ?? {};
+  const fontVars = new Map(
+    Object.entries(options.fonts ?? {}).map(([key, value]) => [cssVarName("fonts", key), value]),
+  );
+  const properties = tokenCustomProperties().map(([name, value]): CustomProperty => [
+    name,
+    renameFamilies(fontVars.get(name) ?? value, names),
+  ]);
+  const light = declarations(semanticProperties("light"));
+  const dark = declarations(darkCustomProperties());
   return [
-    header,
+    options.banner ?? header,
     "",
-    ...block(":root", [
-      "color-scheme: light dark;",
-      ...declarations(tokenCustomProperties()),
-    ]),
+    ...(options.fontFaces ?? []).flatMap((face) => renderFontFace(face, options)),
+    ...block(scope, ["color-scheme: light dark;", ...declarations(properties)]),
+    "",
+    // "system" resets a subtree to the OS preference inside a forced theme.
+    ...block(themeSelector(scope, "system"), ["color-scheme: light dark;", ...light]),
     "",
     "@media (prefers-color-scheme: dark) {",
-    ...block(":root", declarations(darkCustomProperties()), "  "),
+    ...block(`${scope}, ${themeSelector(scope, "system")}`, dark, "  "),
     "}",
+    "",
+    ...block(themeSelector(scope, "light"), ["color-scheme: light;", ...light]),
+    "",
+    ...block(themeSelector(scope, "dark"), ["color-scheme: dark;", ...dark]),
     "",
   ].join("\n");
 }

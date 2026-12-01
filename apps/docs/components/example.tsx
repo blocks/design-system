@@ -30,3 +30,15 @@ export function Example({ src, title, preview, source }: ExampleProps) {
     </figure>
   )
 }
+
+/** The text of a file under apps/docs/examples. In MDX write `<Source src="themes/build.ts" />`. */
+export function Source({ src, source }: { src: string; source?: string }) {
+  return (
+    <figure className="example" aria-label={`Source: ${src}`}>
+      <figcaption>{src}</figcaption>
+      <pre>
+        <code>{source}</code>
+      </pre>
+    </figure>
+  )
+}

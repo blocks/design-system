@@ -1,0 +1,30 @@
+export const metadata = { title: 'Themes' }
+
+# Themes
+
+Tokens follow the reader’s light or dark preference. Any element can choose a theme for its subtree with `data-ds-theme`: `"light"`, `"dark"`, or `"system"` to return to the preference inside a forced theme. Only the semantic `--ds-color-*` tokens change between themes.
+
+```html
+<aside data-ds-theme="dark">…</aside>
+```
+
+<Example src="themes/adjacent-themes.tsx" title="Adjacent themes" />
+
+## Embed in another page
+
+An editor or widget that ships into someone else’s page should not set variables on the host’s `:root` or claim the host’s font names. Build its stylesheet with `renderTokensCss` from `@blocks/design-system/tokens` at build time: every token is scoped to your root selector, themes work on that root and its descendants, and font families can be renamed.
+
+<Source src="themes/build-editor-css.ts" />
+
+<Example src="themes/embedded-editor.tsx" title="An embedded editor in a host page" />
+
+`renderTokensCss` options:
+
+| Option | Purpose |
+| --- | --- |
+| `selector` | The element that owns the tokens. Defaults to `:root`. |
+| `fonts` | Replaces `body`, `heading` or `monospace` font stacks. |
+| `fontFaces` | `@font-face` rules to include. |
+| `fontFamilyNames` | Private names for families, applied to faces and font tokens. |
+| `assetBaseUrl` | Prefix for relative font `url()`s, e.g. `"./fonts/"`. |
+| `banner` | The comment at the top of the stylesheet. |

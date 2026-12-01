@@ -1,7 +1,7 @@
 import type { MDXComponents } from 'mdx/types'
 import Link from 'next/link'
 import type { ComponentPropsWithoutRef } from 'react'
-import { Example } from './components/example'
+import { Example, Source } from './components/example'
 
 /**
  * Internal links, including heading anchors, go through next/link. A native
@@ -15,7 +15,7 @@ function Anchor({ href = '', ...props }: ComponentPropsWithoutRef<'a'>) {
   return <a href={href} {...props} />
 }
 
-const components: MDXComponents = { a: Anchor, Example }
+const components: MDXComponents = { a: Anchor, Example, Source }
 
 export function useMDXComponents(): MDXComponents {
   return components

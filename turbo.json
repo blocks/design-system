@@ -8,6 +8,7 @@
       ],
       "outputs": [
         "dist/**",
+        "src/generated/**",
         ".next/**",
         "!.next/cache/**",
         "!.next/dev/**"
@@ -27,7 +28,7 @@
       "dependsOn": [
         "build"
       ],
-      "outputs": []
+      "cache": false
     }
   }
 }

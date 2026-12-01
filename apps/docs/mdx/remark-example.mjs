@@ -62,13 +62,21 @@ function elementAttribute(name, component) {
 /**
  * Rewrites `<Example src="box/responsive.tsx" />` so the preview and the code
  * come from one file under apps/docs/examples: the file's default export
- * becomes `preview` and its text becomes `source`.
+ * becomes `preview` and its text becomes `source`. `<Source src="..." />`
+ * gets only the text, for files that are not components, such as scripts.
  */
 export default function remarkExample() {
   return (tree, file) => {
     const imports = []
 
     visit(tree, 'mdxJsxFlowElement', (node) => {
+      if (node.name === 'Source') {
+        const src = node.attributes.find((attribute) => attribute.name === 'src')?.value
+        if (typeof src !== 'string') file.fail('<Source> needs a string `src` under examples/', node)
+        const source = readFileSync(path.join(examplesDir, src), 'utf8').trimEnd()
+        node.attributes = [...node.attributes, { type: 'mdxJsxAttribute', name: 'source', value: source }]
+        return
+      }
       if (node.name !== 'Example') return
       const srcAttribute = node.attributes.find((attribute) => attribute.name === 'src')
       if (typeof srcAttribute?.value !== 'string') {
