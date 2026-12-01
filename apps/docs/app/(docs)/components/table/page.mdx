@@ -2,13 +2,39 @@ export const metadata = { title: 'Table' }
 
 # Table
 
-A semantic data table: native `<table>`, `<thead>`, `<tbody>`, `<tr>`, `<th>` and `<td>` elements styled from the tokens, from Fundfolio’s equities table.
+A semantic data table for rows of comparable values, from Fundfolio’s equities pages. The parts render the native `<table>`, `<thead>`, `<tbody>`, `<tr>`, `<th>` and `<td>` elements, styled from the tokens. Each is a Box, so cells take Box props such as `textAlign`. Use Grid or Stack for layout, not Table.
 
 ```tsx
 import { Table, TableBody, TableCell, TableContainer, TableHead, TableHeader, TableRow } from '@blocks/design-system'
 ```
 
+## Usage
+
+Name the table with a native `<caption>` as its first child. Give column headers `scope="col"`; when the first cell of each row identifies the row, make it a `TableHead` with `scope="row"`. Links inside cells stay ordinary links.
+
 <Example src="table/holdings.tsx" title="Holdings" />
+
+## Wide tables
+
+`TableContainer` lets a table scroll sideways inside itself instead of widening the page on a narrow screen. Make it reachable by keyboard: `tabIndex={0}`, `role="region"` and `aria-labelledby` pointing at the caption, as above.
+
+## Empty and loading states
+
+Keep the header row and put the message in a single cell that spans every column, so the table still says what it would hold.
+
+<Example src="table/empty-state.tsx" title="Empty watchlist" />
+
+## Parts
+
+| Part | Element |
+| --- | --- |
+| `Table` | `<table>` |
+| `TableContainer` | `<div>` that scrolls horizontally |
+| `TableHeader` | `<thead>` |
+| `TableBody` | `<tbody>` |
+| `TableRow` | `<tr>` |
+| `TableHead` | `<th>`, with `scope` |
+| `TableCell` | `<td>` |
 
 ## Props
 
@@ -25,3 +51,9 @@ import { Table, TableBody, TableCell, TableContainer, TableHead, TableHeader, Ta
 <PropsTable of="TableHead" />
 
 <PropsTable of="TableCell" />
+
+## Accessibility
+
+- A caption names the table for screen readers and everyone else; prefer it to a nearby heading.
+- `scope` tells assistive technology which cells a header describes. Without it, reading a cell gives no context.
+- Sorting controls belong in a button inside the header cell, not on the cell itself, so they are focusable and announced.
