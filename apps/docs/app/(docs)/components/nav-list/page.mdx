@@ -2,15 +2,39 @@ export const metadata = { title: 'NavList' }
 
 # NavList
 
-Docs-style side navigation: a navigation landmark of titled sections, links and collapsible groups. This site’s sidebar is a NavList.
+Side navigation for an area with many pages: a navigation landmark of titled sections, links and collapsible groups. This site’s sidebar is a NavList. For a handful of flat links, Sidebar is enough.
 
 ```tsx
 import { NavList, NavListGroup, NavListItem, NavListSection } from '@blocks/design-system'
 ```
 
+NavList is a client module. A Server Component imports the parts by name; client-authored code can also write `NavList.Section`, `NavList.Group`, `NavList.Item` and `NavList.Heading`.
+
+## Sections and groups
+
+`NavListSection` is always open and labels its list with its `title`. `NavListGroup` is a button that expands and collapses its items. A group starts open when it contains the `active` item and opens again when navigation makes one of its items active; `defaultOpen` overrides the first.
+
 <Example src="nav-list/station-nav.tsx" title="Station pages" />
 
+## Router links and the current page
+
+Pass your router’s link as `as` and mark the current page with `active`, which sets `aria-current="page"`.
+
+<Example src="nav-list/router-links.tsx" title="With next/link" />
+
+## Custom sections
+
+`NavListHeading` is the label style a section uses. Build a section by hand when its label needs more than a title.
+
 <Example src="nav-list/custom-section.tsx" title="A hand-built section" />
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| <kbd>Tab</kbd> | Moves through group buttons and visible links in order; links in a closed group are skipped. |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | On a group’s button, opens or closes the group. |
+| <kbd>Enter</kbd> | On a link, follows it. |
 
 ## Props
 
@@ -23,3 +47,9 @@ import { NavList, NavListGroup, NavListItem, NavListSection } from '@blocks/desi
 <PropsTable of="NavListItem" />
 
 <PropsTable of="NavListGroup" />
+
+## Accessibility
+
+- `aria-label` is required: name the landmark after the area (“Documentation”, “Station pages”), especially when a page has other navigation.
+- Exactly one item should be `active`; screen readers announce it as the current page.
+- Group buttons announce “expanded” or “collapsed”.
