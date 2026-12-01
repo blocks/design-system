@@ -14,10 +14,11 @@ bun run lint        # Biome
 bun run typecheck   # every workspace, after building dependencies
 bun run build       # package, then docs (production)
 bun run e2e         # builds, then every Playwright journey against next start on :4310
-bun run verify      # lint, typecheck, build and the whole browser suite: the shipping gate
+bun run pack:check  # pack the tarball, install it in fixtures copied outside the repo, build and browse them
+bun run verify      # lint, typecheck, build, check, docs journeys and pack:check: the shipping gate
 ```
 
-While iterating, narrow the browser run: `bun run e2e --grep "phone"`. Before a milestone push run `bun run verify` on the final SHA. Playwright refuses a server already on :4310 unless `PW_REUSE_SERVER=1` is set.
+While iterating, narrow the browser run: `bun run e2e --grep "phone"`. Before a milestone push run `bun run verify` on the final SHA. Playwright refuses a server already on :4310 unless `PW_REUSE_SERVER=1` is set. `pack:check` writes the tarball and its SHA-256 to `.pack/`; `bun run pack:check --keep` keeps the temporary consumer apps.
 
 ## Package contract
 

@@ -1,0 +1,12 @@
+/* App-owned rules that read the package's tokens. */
+.card {
+  padding: var(--ds-space-lg);
+  border: var(--ds-border-width-sm) solid var(--ds-color-border);
+  border-radius: var(--ds-border-radius-md);
+  background-color: var(--ds-color-bg-subtle);
+  color: var(--ds-color-text);
+}
+
+.card code {
+  font-family: var(--ds-font-monospace);
+}

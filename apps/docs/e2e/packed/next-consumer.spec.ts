@@ -1,0 +1,48 @@
+import { expect, type Locator, test } from '@playwright/test'
+
+const style = (locator: Locator, property: string) =>
+  locator.evaluate((element, name) => getComputedStyle(element).getPropertyValue(name), property)
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`installed tokens theme the page (${colorScheme} preference)`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme })
+    await page.goto('/')
+    await expect(page.getByRole('heading', { level: 1, name: 'Packed consumer' })).toBeVisible()
+    const system = page.getByRole('region', { name: 'System theme card' })
+    const dark = page.getByRole('region', { name: 'Dark theme card' })
+    // bg-subtle: slate-2 / slate-dark-2
+    await expect(system).toHaveCSS('background-color', colorScheme === 'dark' ? 'rgb(24, 25, 27)' : 'rgb(249, 249, 251)')
+    await expect(dark).toHaveCSS('background-color', 'rgb(24, 25, 27)')
+    // The reset paints the body from the tokens.
+    await expect(page.locator('body')).toHaveCSS('background-color', colorScheme === 'dark' ? 'rgb(17, 17, 19)' : 'rgb(252, 252, 253)')
+  })
+}
+
+test('installed Geist fonts load and their URLs resolve directly', async ({ page, request }) => {
+  const fonts: string[] = []
+  page.on('response', (response) => {
+    if (response.url().endsWith('.woff2')) {
+      expect(response.status(), response.url()).toBe(200)
+      fonts.push(response.url())
+    }
+  })
+  await page.goto('/')
+  await page.evaluate(() => document.fonts.ready)
+  expect(await page.evaluate(() => document.fonts.check('16px "Geist"'))).toBe(true)
+  expect(await page.evaluate(() => document.fonts.check('16px "Geist Mono"'))).toBe(true)
+  expect(await style(page.locator('body'), 'font-family')).toMatch(/^"?Geist"?,/)
+  expect(fonts.length).toBeGreaterThanOrEqual(2)
+  for (const url of fonts) {
+    const response = await request.get(url)
+    expect(response.ok(), url).toBe(true)
+    expect((await response.body()).byteLength).toBeGreaterThan(10_000)
+  }
+})
+
+test('the installed reset shows keyboard focus', async ({ page }) => {
+  await page.goto('/')
+  await page.keyboard.press('Tab')
+  const link = page.getByRole('link', { name: 'Jump to the dark card' })
+  await expect(link).toBeFocused()
+  await expect(link).toHaveCSS('outline-color', 'rgb(62, 99, 221)')
+})

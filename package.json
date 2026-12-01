@@ -15,7 +15,8 @@
     "typecheck": "turbo run typecheck",
     "build": "turbo run build",
     "e2e": "turbo run build --output-logs=errors-only && cd apps/docs && bunx playwright test",
-    "verify": "bun run lint && turbo run typecheck build check && bun run e2e"
+    "verify": "bun run lint && turbo run typecheck build check && bun run e2e && bun run pack:check",
+    "pack:check": "bun scripts/pack-check.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",

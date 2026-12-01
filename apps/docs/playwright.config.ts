@@ -4,6 +4,8 @@ const port = Number(process.env.DOCS_PORT ?? 4310)
 
 export default defineConfig({
   testDir: './e2e',
+  // Packed-consumer journeys run through `bun run pack:check`.
+  testIgnore: 'packed/**',
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: 0,

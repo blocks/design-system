@@ -9,3 +9,4 @@ playwright-report
 *.tgz
 .DS_Store
 packages/design-system/src/generated
+.pack
