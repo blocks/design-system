@@ -2,15 +2,42 @@ export const metadata = { title: 'Label, Input and Textarea' }
 
 # Label, Input and Textarea
 
-Native form controls in the design system’s style. They render real `<label>`, `<input>`, `<select>` and `<textarea>` elements, so forms work on the server, without JavaScript, and with the browser’s own validation.
+Native form controls in the design system’s style. They render real `<label>`, `<input>`, `<select>` and `<textarea>` elements, so a form works from a Server Component, without JavaScript, and with the browser’s built-in validation. For labelled fields with descriptions and validation messages wired up for you, use Field.
 
 ```tsx
 import { Input, Label, Textarea } from '@blocks/design-system'
 ```
 
+## A native form
+
+Associate each label with its control: give the control an `id` and the `Label` the same `htmlFor`. Every control keeps its `name`, `defaultValue`, `required` and `disabled` attributes, so the browser submits and validates the form as usual.
+
 <Example src="inputs/report-form.tsx" title="Snow report" />
 
 <Example src="inputs/submitted-report.tsx" title="What the form submitted" />
+
+## Parts
+
+| Part | Renders | Use |
+| --- | --- | --- |
+| `Label` | `<label>` | The label for a control, with `htmlFor`. |
+| `Input` | `<input>` | Text-like inputs: text, email, number, search. |
+| `Input.Select` (`InputSelect`) | `<select>` | A native select in the Input style. |
+| `Textarea` | `<textarea>` | Multi-line text. |
+| `Input.Wrap` (`InputWrap`) | `<div>` | Spacing below a label and control. |
+| `Input.Label` (`InputLabel`) | `<span>` | Presentational label text. It labels nothing unless you pass `as="label"` and `htmlFor`. |
+
+The dot names and the named exports are the same components; Input isn’t a client module, so both work in Server Components.
+
+## States and sizes
+
+`variant="error"` draws the danger border and sets `aria-invalid`. Point `aria-describedby` at the message that explains the error. `size` follows the control-height tokens: `sm`, `md` (the default) and `lg`.
+
+<Example src="inputs/states.tsx" title="Error and sizes" />
+
+## Other native controls
+
+`useControlClassName` returns Input’s class names for a native element the package doesn’t wrap, such as a date input.
 
 <Example src="inputs/control-class-name.tsx" title="Styling another native control" />
 
@@ -27,3 +54,9 @@ import { Input, Label, Textarea } from '@blocks/design-system'
 <PropsTable of="InputLabel" />
 
 <PropsTable of="Textarea" />
+
+## Accessibility
+
+- Every control needs a label. A placeholder is not a label: it disappears as soon as someone types.
+- Mark errors with `variant="error"` and a visible message linked by `aria-describedby`; don’t rely on the red border alone.
+- `disabled` controls are skipped by Tab and left out of the submission. Use `readOnly` for values people should be able to read and submit.
