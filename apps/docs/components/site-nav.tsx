@@ -5,6 +5,8 @@ import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 import { nav } from '../app/nav'
 
+const headingId = (title: string) => `nav-${title.toLowerCase().replaceAll(' ', '-')}`
+
 /** The docs sidebar. Below 48rem it collapses behind a Menu button. */
 export function SiteNav() {
   const pathname = usePathname()
@@ -25,8 +27,8 @@ export function SiteNav() {
       </button>
       <nav id="site-nav" aria-label="Documentation">
         {nav.map((section) => (
-          <section key={section.title} aria-labelledby={`nav-${section.title}`}>
-            <h2 id={`nav-${section.title}`}>{section.title}</h2>
+          <section key={section.title} aria-labelledby={headingId(section.title)}>
+            <h2 id={headingId(section.title)}>{section.title}</h2>
             <ul>
               {section.items.map((item) => (
                 <li key={item.href}>
