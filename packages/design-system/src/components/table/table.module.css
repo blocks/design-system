@@ -1,0 +1,60 @@
+/* From johno/fundfolio@a3bca6a2 table.module.css, on the --ds-* tokens. */
+.container {
+  overflow-x: auto;
+  max-width: 100%;
+
+  &:focus-visible {
+    outline: var(--ds-border-width-md) solid var(--ds-color-focus-ring);
+    outline-offset: var(--ds-border-width-md);
+  }
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--ds-font-size-sm);
+  color: var(--ds-color-text);
+
+  & caption {
+    padding-bottom: var(--ds-space-sm);
+    font-weight: var(--ds-font-weight-semibold);
+    text-align: left;
+  }
+}
+
+.header {
+  background-color: var(--ds-color-bg-subtle);
+  border-bottom: var(--ds-border-width-md) solid var(--ds-color-border);
+}
+
+.body {
+  background-color: var(--ds-color-bg);
+}
+
+.row {
+  border-bottom: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  transition: background-color var(--ds-duration-fast) var(--ds-easing-standard);
+
+  .body &:hover {
+    background-color: var(--ds-color-surface-hover);
+  }
+}
+
+.head {
+  padding: var(--ds-space-sm) var(--ds-space-md);
+  font-size: var(--ds-font-size-xs);
+  font-weight: var(--ds-font-weight-semibold);
+  color: var(--ds-color-text-muted);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.cell {
+  padding: var(--ds-space-sm) var(--ds-space-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row {
+    transition: none;
+  }
+}

@@ -52,6 +52,26 @@ export type {
 export { Textarea } from "./components/input/textarea.js";
 export type { TextareaProps } from "./components/input/textarea.js";
 
+// Data
+export {
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "./components/table/table.js";
+export type {
+  TableBodyProps,
+  TableCellProps,
+  TableContainerProps,
+  TableHeaderProps,
+  TableHeadProps,
+  TableProps,
+  TableRowProps,
+} from "./components/table/table.js";
+
 // Navigation
 export { Link } from "./components/link/link.js";
 export type { LinkProps } from "./components/link/link.js";
