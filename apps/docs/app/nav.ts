@@ -26,6 +26,7 @@ export const nav: NavSection[] = [
     items: [
       { title: 'Installation', href: '/getting-started/installation' },
       { title: 'Writing docs pages', href: '/getting-started/writing-docs' },
+      { title: 'Contributing and releases', href: '/getting-started/releases' },
     ],
   },
   {

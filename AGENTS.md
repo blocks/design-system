@@ -15,6 +15,7 @@ bun run typecheck   # every workspace, after building dependencies
 bun run build       # package, then docs (production)
 bun run e2e         # builds, then every Playwright journey against next start on :4310
 bunx turbo run check  # generated tokens current, dist entry points and client boundaries, reference coverage
+bun run pack        # pack and record the tarball's SHA-256, Git SHA, files and footprint in .pack/
 bun run pack:check  # pack the tarball, install it in the Next and Bun fixtures outside the repo, build, browse, record the footprint
 bun run verify      # lint, typecheck, build, check, docs journeys and pack:check: the shipping gate
 ```
@@ -32,6 +33,10 @@ While iterating, narrow the browser run: `bun run e2e --grep "phone"`. Before a 
 | `@blocks/design-system/reset.css` | Opt-in global reset with visible focus and reduced motion. |
 | `@blocks/design-system/fonts/geist.css` | Optional Geist and Geist Mono with the OFL notice. |
 | `@blocks/design-system/props.json` | Prop metadata generated from the public declarations. |
+
+## Releasing
+
+Pack a release candidate only from a clean checkout of a revision that passed `bun run verify`, then `bun run pack`; record the tarball's SHA-256 and Git SHA from `.pack/pack.json` with the release. Keep `packages/design-system/CHANGELOG.md` current. Registry publication and docs deployment are separate steps.
 
 ## Adding a component
 

@@ -1,0 +1,28 @@
+# Changelog
+
+## 0.1.0-rc.0
+
+The first release candidate of `@blocks/design-system`, extracted from June’s design system with Snotel’s reset, Fundfolio’s Table and Board’s CSS-only use.
+
+### Entry points
+
+- `@blocks/design-system`: every React component, compound part, style helper and type, from one root with no client directive. Interactive modules carry their own `"use client"`.
+- `@blocks/design-system/tokens`: typed tokens, `cssVarName`, `renderTokensCss` (scoped selector, themes, private font names, asset URLs), `geistFontFaces`, `geistFonts`.
+- `@blocks/design-system/tokens.css`, `/styles.css`, `/reset.css`, `/fonts/geist.css`, `/fonts/*`, `/props.json`.
+
+### Components
+
+Box, Stack, Grid, Measure, Text, Heading, Body, BodySmall, Prose, Code, Pre, Link, Button, Card, Badge, Spinner, Label, Input (Select, Wrap, Label), Textarea, Table (with TableContainer), Breadcrumb, Sidebar, Field, Checkbox, RadioGroup and Radio, Switch, Select, Separator, NavList, Tabs, Modal, Popover, Tooltip, Menu, Toaster and the toast helpers, AppLayout and SidebarToggle; June’s style helpers (`clsx`, `cva`, `useBorderRadius`, `useBorderStyle`, `useFontFamily`, `useFontWeight`, `useMargin`, `usePadding`, `useControlClassName`).
+
+### Changes from June
+
+- Geist is opt-in through `fonts/geist.css`; the default stacks are system fonts.
+- Themes: `data-ds-theme="light" | "dark" | "system"` on any element; popups take a `container` to stay inside a themed subtree.
+- Heading uses `--ds-font-heading`. Grid column counts are responsive. Measure and Prose keep `as`. Card’s `padding` replaces its default.
+- Menu link items close the menu. Popups stack above the dialog that opened them.
+- AppLayout is a closed, inert drawer below 48rem with focus management; its parts don’t need the reset.
+- `tokens` and `cssVarName` moved to `/tokens`. `Trace` stays in June.
+
+### Requirements
+
+React and React DOM 19.3 (peer dependencies). Runtime dependencies: `@base-ui/react` ~1.8.0 and `lucide-react` ~1.47.0. Qualified with Next.js 16.4.6 (App Router, production build) and Bun 1.4.4 (`Bun.build`).

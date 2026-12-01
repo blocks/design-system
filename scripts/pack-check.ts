@@ -7,6 +7,7 @@
  *
  *   bun run pack:check            pack, install, build, browse
  *   bun run pack:check --keep     leave the temp directories for inspection
+ *   bun run pack                  pack and record only (no consumers)
  *
  * Writes .pack/blocks-design-system-<version>.tgz and .pack/pack.json with the
  * tarball's SHA-256 and the Git revision it was packed from.
@@ -69,6 +70,8 @@ const footprint = {
 const record = { name: manifest.name, version: manifest.version, tarball: tarballName, sha256, gitSha, dirty, files, footprint };
 writeFileSync(join(outDir, "pack.json"), `${JSON.stringify(record, null, 2)}\n`);
 console.log(`Packed ${tarballName}\n  sha256 ${sha256}\n  from ${gitSha}${dirty ? " (uncommitted changes)" : ""}`);
+
+if (process.argv.includes("--pack-only")) process.exit(0);
 
 const fixtures = [
   { name: "next-consumer", port: 4320 },
