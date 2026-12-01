@@ -60,3 +60,36 @@ test.describe('a Server Component composing Box', () => {
     await expect(article).toHaveCSS('padding-top', '16px')
   })
 })
+
+test('switch station views with the keyboard', async ({ page }) => {
+  await page.goto('/station')
+  await expect(page.getByRole('heading', { name: 'Station' })).toBeVisible()
+  const tabs = page.getByRole('tablist', { name: 'Station views' })
+  const summary = tabs.getByRole('tab', { name: 'Summary' })
+  const history = tabs.getByRole('tab', { name: 'History' })
+  await summary.focus()
+  await page.keyboard.press('ArrowRight')
+  await expect(history).toBeFocused()
+  // Manual activation, the default: focus moves first, Enter selects.
+  await expect(history).toHaveAttribute('aria-selected', 'false')
+  await page.keyboard.press('Enter')
+  await expect(history).toHaveAttribute('aria-selected', 'true')
+  await expect(page.getByRole('tabpanel', { name: 'History' })).toHaveText('Past observations')
+  await page.keyboard.press('Home')
+  await expect(summary).toBeFocused()
+  await page.keyboard.press('Space')
+  await expect(page.getByRole('tabpanel', { name: 'Summary' })).toHaveText('Current conditions')
+})
+
+test('a client-authored dot-API instance keeps its own state', async ({ page }) => {
+  await page.goto('/station')
+  const units = page.getByRole('region', { name: 'Units' })
+  await units.getByRole('tab', { name: 'Metric' }).click()
+  await expect(units.getByRole('tabpanel', { name: 'Metric' })).toHaveText('Snow depth 213 cm')
+  await expect(units.getByText('Showing metric units')).toBeVisible()
+  // The server-authored tabs are unaffected.
+  await expect(page.getByRole('tablist', { name: 'Station views' }).getByRole('tab', { name: 'Summary' })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  )
+})
