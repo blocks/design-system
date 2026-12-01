@@ -26,7 +26,10 @@ export type { CodeProps } from "./components/prose/code.js";
 export { Pre } from "./components/prose/pre.js";
 export type { PreProps } from "./components/prose/pre.js";
 
-// Navigation ("use client" module: import parts by name from a Server Component)
+// Navigation
+export { Link } from "./components/link/link.js";
+export type { LinkProps } from "./components/link/link.js";
+// Tabs is a "use client" module: import its parts by name from a Server Component.
 export { Tabs, TabsList, TabsPanel, TabsTab } from "./components/tabs/tabs.js";
 export type { TabsListProps, TabsPanelProps, TabsProps, TabsTabProps } from "./components/tabs/tabs.js";
 
