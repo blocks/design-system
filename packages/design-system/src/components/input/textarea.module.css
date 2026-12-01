@@ -1,0 +1,38 @@
+.textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--ds-space-sm) var(--ds-space-md);
+  font-family: var(--ds-font-body);
+  font-size: var(--ds-font-size-sm);
+  line-height: var(--ds-line-height-body);
+  color: var(--ds-color-text);
+  background-color: var(--ds-color-bg);
+  resize: vertical;
+  overflow-y: auto;
+  transition: border-color var(--ds-duration-fast) var(--ds-easing-standard);
+
+  &::placeholder {
+    color: var(--ds-color-text-muted);
+  }
+
+  &:hover:not(:disabled, :focus-visible) {
+    border-color: var(--ds-color-border-strong);
+  }
+
+  &:focus-visible {
+    outline: var(--ds-border-width-md) solid var(--ds-color-focus-ring);
+    outline-offset: calc(var(--ds-border-width-sm) * -1);
+  }
+
+  &[aria-invalid="true"],
+  &[data-invalid] {
+    border-color: var(--ds-color-danger);
+  }
+
+  &:disabled,
+  &[data-disabled] {
+    cursor: not-allowed;
+    color: var(--ds-color-text-muted);
+    background-color: var(--ds-color-bg-subtle);
+  }
+}

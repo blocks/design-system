@@ -55,7 +55,10 @@ for (const { href } of pages) {
     for (const [, list] of source.matchAll(/import\s*\{([^}]*)\}\s*from\s*['"]@blocks\/design-system['"]/g)) {
       for (const name of (list ?? '').split(',')) {
         const clean = name.replace(/^\s*type\s+/, '').split(/\s+as\s+/)[0]?.trim()
-        if (clean) names.add(clean)
+        if (!clean) continue
+        names.add(clean)
+        // The dot API uses the named part: Input.Select is InputSelect.
+        for (const [, part] of source.matchAll(new RegExp(`\\b${clean}\\.([A-Z]\\w*)`, 'g'))) names.add(`${clean}${part}`)
       }
     }
   }

@@ -37,6 +37,7 @@ export const nav: NavSection[] = [
       { title: 'Button', href: '/components/button' },
       { title: 'Card', href: '/components/card' },
       { title: 'Badge and Spinner', href: '/components/status' },
+      { title: 'Label, Input and Textarea', href: '/components/inputs' },
       { title: 'Tabs', href: '/components/tabs' },
     ],
   },

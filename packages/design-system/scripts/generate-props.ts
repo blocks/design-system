@@ -136,6 +136,8 @@ const components: Record<string, ComponentDoc> = {};
 for (const doc of parser.parse(componentFiles)) {
   // Only public names: `TabsList` is exported, `Tabs.List` is its alias.
   if (!publicNames.has(doc.displayName)) continue;
+  // Hooks such as useControlClassName are documented on their own pages.
+  if (doc.displayName.startsWith("use")) continue;
   components[doc.displayName] = { description: doc.description.trim(), ...documentComponent(doc.displayName, doc.props) };
 }
 

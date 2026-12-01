@@ -36,6 +36,22 @@ export type { BadgeProps, BadgeTone } from "./components/status/badge.js";
 export { Spinner } from "./components/status/spinner.js";
 export type { SpinnerProps } from "./components/status/spinner.js";
 
+// Native form controls
+export { Label } from "./components/input/label.js";
+export type { LabelProps } from "./components/input/label.js";
+export { Input, InputLabel, InputSelect, InputWrap, useControlClassName } from "./components/input/input.js";
+export type {
+  ControlSize,
+  FieldStyleProps,
+  InputLabelProps,
+  InputProps,
+  InputVariant,
+  InputWrapProps,
+  NativeSelectProps,
+} from "./components/input/input.js";
+export { Textarea } from "./components/input/textarea.js";
+export type { TextareaProps } from "./components/input/textarea.js";
+
 // Navigation
 export { Link } from "./components/link/link.js";
 export type { LinkProps } from "./components/link/link.js";
