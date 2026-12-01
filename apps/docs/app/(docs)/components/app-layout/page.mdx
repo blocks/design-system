@@ -2,17 +2,45 @@ export const metadata = { title: 'AppLayout and SidebarToggle' }
 
 # AppLayout and SidebarToggle
 
-The app shell: a top bar, a sidebar and the main area, with the sidebar’s open state shared by `SidebarToggle`. This site is built from it.
+The app shell: a top bar, a sidebar and the main area. `AppLayoutProvider` holds the sidebar’s open state; `SidebarToggle` and `useAppLayout` read and change it. This site is built from AppLayout.
 
 ```tsx
-import { AppLayoutProvider, AppLayoutRoot, AppLayoutSidebar, AppLayoutMain, SidebarToggle } from '@blocks/design-system'
+import {
+  AppLayoutContent,
+  AppLayoutMain,
+  AppLayoutProvider,
+  AppLayoutRoot,
+  AppLayoutSidebar,
+  AppLayoutTopBar,
+  SidebarToggle,
+} from '@blocks/design-system'
 ```
+
+These are client components. A root layout that is a Server Component imports the parts by name; client-authored code can also use June’s dot object, `AppLayout.Root` and friends.
+
+## Composing a shell
+
+`AppLayoutRoot` fills the viewport, `AppLayoutTopBar` runs across the top, and `AppLayoutContent` holds `AppLayoutSidebar` (an `<aside>`) beside `AppLayoutMain` (the `<main>` landmark). Put your navigation, such as a NavList, in the sidebar.
 
 <Source src="app-layout/app-shell.tsx" />
 
 <Source src="app-layout/client-shell.tsx" />
 
-<Example src="app-layout/sidebar-state.tsx" title="This site's sidebar" />
+## Wide and narrow screens
+
+From the `md` breakpoint (48rem) the sidebar sits beside the main area and starts open (`defaultSidebarOpen`). Below it, the sidebar is a drawer over the page that starts closed. Opening the drawer moves focus into it; Escape closes it and returns focus to the toggle. A closed sidebar is hidden and inert, so its links are not in the Tab order. Crossing the breakpoint resets the state.
+
+After following a link in the drawer, close it and move focus to the page, as this site does: `setSidebarOpen(false)` from `useAppLayout`, then focus `main`.
+
+## Reading the state
+
+`useAppLayout()` returns `isSidebarOpen`, `isDrawer`, `toggleSidebar` and `setSidebarOpen`. This example runs inside this site’s own provider.
+
+<Example src="app-layout/sidebar-state.tsx" title="This site’s sidebar" />
+
+## SidebarToggle
+
+A button with `aria-expanded` and `aria-controls` pointing at the sidebar. Its name is “Open sidebar” or “Close sidebar”; pass `aria-label` to name it something else, as this site’s “Menu” does. `position="fixed"` pins it beside the sidebar’s edge.
 
 ## Props
 
@@ -29,3 +57,9 @@ import { AppLayoutProvider, AppLayoutRoot, AppLayoutSidebar, AppLayoutMain, Side
 <PropsTable of="AppLayoutMain" />
 
 <PropsTable of="SidebarToggle" />
+
+## Accessibility
+
+- Keep one `main` landmark, and give `AppLayoutMain` an `id` your skip link targets.
+- Name the navigation inside the sidebar; the `<aside>` itself is a complementary landmark.
+- The root scrolls inside its regions by default. To let the page scroll as a whole, as this site does, override the root, content and main heights through `dangerouslySetClassName`.
