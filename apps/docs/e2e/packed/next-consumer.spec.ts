@@ -93,3 +93,21 @@ test('a client-authored dot-API instance keeps its own state', async ({ page }) 
     'true',
   )
 })
+
+test('themed overlays from the tarball stay in their theme', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' })
+  await page.goto('/settings')
+  const panel = page.getByRole('region', { name: 'Station settings' })
+  await panel.getByRole('combobox', { name: 'Units' }).click()
+  const listbox = page.getByRole('listbox')
+  expect(await panel.evaluate((element, list) => element.contains(list), await listbox.elementHandle())).toBe(true)
+  await expect(listbox.locator('..')).toHaveCSS('background-color', 'rgb(17, 17, 19)')
+  await page.getByRole('option', { name: 'Centimeters' }).click()
+  await expect(panel.getByRole('combobox', { name: 'Units' })).toHaveText('Centimeters')
+
+  await panel.getByRole('button', { name: 'Reset station' }).click()
+  const dialog = page.getByRole('dialog', { name: 'Reset station' })
+  await expect(dialog).toHaveCSS('background-color', 'rgb(17, 17, 19)')
+  await page.keyboard.press('Escape')
+  await expect(panel.getByRole('button', { name: 'Reset station' })).toBeFocused()
+})

@@ -11,15 +11,14 @@ export default defineConfig({
   reporter: process.env.CI ? 'line' : 'list',
   use: { baseURL: `http://127.0.0.1:${port}`, trace: 'retain-on-failure' },
   projects: [
-    {
-      name: 'next-consumer',
-      testMatch: 'next-consumer.spec.ts',
-      use: { ...devices['Desktop Chrome'] },
-    },
+    { name: 'next-consumer', testMatch: 'next-consumer.spec.ts', use: { ...devices['Desktop Chrome'] } },
+    { name: 'bun-consumer', testMatch: 'bun-consumer.spec.ts', use: { ...devices['Desktop Chrome'] } },
   ],
   webServer: {
-    command: `bun run start --port ${port} --hostname 127.0.0.1`,
+    // Each fixture's start script serves its production build on PORT.
+    command: 'bun run start',
     cwd: dir,
+    env: { PORT: String(port), HOSTNAME: '127.0.0.1' },
     url: `http://127.0.0.1:${port}`,
     reuseExistingServer: false,
     timeout: 60_000,

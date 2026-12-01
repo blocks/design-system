@@ -1,6 +1,7 @@
 /**
- * Packs @blocks/design-system once and proves the tarball works outside the
- * workspace: each fixture under fixtures/ is copied to a fresh temp directory
+ * Packs @blocks/design-system once and proves the same tarball works outside
+ * the workspace: each fixture under fixtures/ (a Next App Router app and a
+ * browser app bundled by Bun) is copied to a fresh temp directory
  * (no workspace links, aliases or the repo's node_modules), installs the
  * tarball, typechecks, builds for production and is driven by Playwright.
  *
@@ -54,13 +55,16 @@ const record = { name: manifest.name, version: manifest.version, tarball: tarbal
 writeFileSync(join(outDir, "pack.json"), `${JSON.stringify(record, null, 2)}\n`);
 console.log(`Packed ${tarballName}\n  sha256 ${sha256}\n  from ${gitSha}${dirty ? " (uncommitted changes)" : ""}`);
 
-const fixtures = [{ name: "next-consumer", port: 4320 }];
+const fixtures = [
+  { name: "next-consumer", port: 4320 },
+  { name: "bun-consumer", port: 4330 },
+];
 const root = mkdtempSync(join(tmpdir(), "blocks-ds-consumers-"));
 try {
   for (const fixture of fixtures) {
     const dir = join(root, fixture.name);
     cpSync(join(repo, "fixtures", fixture.name), dir, { recursive: true });
-    cpSync(tarball, join(root, "blocks-design-system.tgz"));
+    if (!existsSync(join(root, "blocks-design-system.tgz"))) cpSync(tarball, join(root, "blocks-design-system.tgz"));
     console.log(`\n${fixture.name}: installing the tarball in ${dir}`);
     await $`bun install --no-save`.cwd(dir).quiet();
     const installed = JSON.parse(readFileSync(join(dir, "node_modules/@blocks/design-system/package.json"), "utf8"));

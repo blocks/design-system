@@ -1,0 +1,8 @@
+/* The host's own theme: nothing from the design system. */
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: Georgia, serif;
+  color: rgb(240, 230, 210);
+  background: rgb(30, 20, 40);
+}
