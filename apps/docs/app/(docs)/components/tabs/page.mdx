@@ -2,15 +2,54 @@ export const metadata = { title: 'Tabs' }
 
 # Tabs
 
-Views of the same content that share one selection. Built on Base UI Tabs.
+Views of the same content that share one selection, such as a station’s summary and history. Built on Base UI Tabs. Use links instead when each view deserves its own URL.
+
+## Import
+
+From a Server Component, import each part by name. The parts are client components that share one context, and a Server Component can’t read `Tabs.List` off a client component.
 
 ```tsx
 import { Tabs, TabsList, TabsPanel, TabsTab } from '@blocks/design-system'
 ```
 
+In a file marked `'use client'`, the dot API works too: `Tabs.List`, `Tabs.Tab` and `Tabs.Panel` are the same components.
+
+## Usage
+
+`defaultValue` picks the first view and the component keeps the selection. Each `TabsTab` names a `value` that matches one `TabsPanel`, which takes its accessible name from that tab. A disabled tab stays visible and focusable, so readers learn it exists, but it can’t be selected.
+
+<Example src="tabs/station-views.tsx" title="Station views" />
+
+## Activation
+
+By default the arrow keys move focus between tabs, and <kbd>Enter</kbd> or <kbd>Space</kbd> selects the focused one. Set `activateOnFocus` on `TabsList` when switching is cheap and the selection should follow focus, as Board does.
+
 <Example src="tabs/board-views.tsx" title="Board views" />
 
+## Controlled
+
+Pass `value` and `onValueChange` to own the selection, for example to change it from elsewhere. State and handlers make this a client-authored example, so it uses the dot API.
+
+<Example src="tabs/controlled.tsx" title="Controlled filter" />
+
+## Vertical
+
+`orientation="vertical"` stacks the tabs beside the panel and switches the keys to <kbd>ArrowUp</kbd> and <kbd>ArrowDown</kbd>.
+
+<Example src="tabs/vertical.tsx" title="Vertical settings" />
+
+## Keyboard
+
+| Key | Action |
+| --- | --- |
+| <kbd>Tab</kbd> | Moves into the tab list at the selected tab, then into the selected panel. |
+| <kbd>ArrowRight</kbd> / <kbd>ArrowLeft</kbd> | Moves to the next or previous tab, wrapping at the ends. <kbd>ArrowDown</kbd> / <kbd>ArrowUp</kbd> when vertical. |
+| <kbd>Home</kbd> / <kbd>End</kbd> | Moves to the first or last tab. |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | Selects the focused tab (not needed with `activateOnFocus`). |
+
 ## Props
+
+The parts take Base UI’s props, with `dangerouslySetClassName` and `dangerouslySetStyle` in place of `className` and `style`. `render` replaces the rendered element for composition.
 
 <PropsTable of="Tabs" />
 
@@ -19,3 +58,9 @@ import { Tabs, TabsList, TabsPanel, TabsTab } from '@blocks/design-system'
 <PropsTable of="TabsTab" />
 
 <PropsTable of="TabsPanel" />
+
+## Accessibility
+
+- Name every tab list with `aria-label` or `aria-labelledby`; the panels are named by their tabs.
+- Keep tab labels short and distinct, since they are announced as a set with their position.
+- Content that should be reachable by URL, search or Back belongs on separate pages, not in tabs.

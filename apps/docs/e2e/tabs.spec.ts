@@ -17,7 +17,7 @@ test('switch board views with the keyboard', async ({ page }) => {
   await page.keyboard.press('ArrowRight')
   await expectView('Board', 'Columns for To do, Doing and Done.')
   await expect(tab('List')).toHaveAttribute('aria-selected', 'false')
-  await expect(page.getByRole('tabpanel')).toHaveCount(1)
+  await expect(page.getByRole('figure', { name: 'Example: Board views' }).getByRole('tabpanel')).toHaveCount(1)
 
   await page.keyboard.press('End')
   await expectView('Calendar', 'Items placed on their due dates.')
