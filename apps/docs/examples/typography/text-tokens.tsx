@@ -1,0 +1,18 @@
+import { Stack, Text } from '@blocks/design-system'
+
+export default function TextTokens() {
+  return (
+    <Stack gap="xs">
+      <Text fontSize="xl" fontWeight="bold">
+        Storm total 18 in
+      </Text>
+      <Text color="text-muted">Since Tuesday evening</Text>
+      <Text fontFamily="monospace" fontSize="sm">
+        SNOTEL 651:OR:SNTL
+      </Text>
+      <Text color="danger-text" fontWeight="medium">
+        Avalanche warning in effect
+      </Text>
+    </Stack>
+  )
+}

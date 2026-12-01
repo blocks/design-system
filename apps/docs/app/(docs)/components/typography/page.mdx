@@ -2,13 +2,31 @@ export const metadata = { title: 'Typography' }
 
 # Typography
 
-`Text`, `Heading`, `Body` and `BodySmall` set text from the font, size, weight and color tokens. The element is chosen separately from the size, so a document outline stays correct whatever the visual design.
+`Text`, `Heading`, `Body` and `BodySmall` set text from the font, size, weight, line-height and color tokens. Each renders on the server. The element is chosen separately from the size, so the document outline stays correct whatever the visual design.
 
 ```tsx
 import { Body, BodySmall, Heading, Text } from '@blocks/design-system'
 ```
 
+## An article
+
 <Example src="typography/station-guide.tsx" title="Station guide" />
+
+## Text
+
+`Text` is the base the others build on. It renders a `<span>` unless you pass `as`, and takes `fontSize`, `fontWeight`, `fontFamily`, `lineHeight` and `color` tokens plus margin props. Colors are semantic tokens such as `text-muted` and `danger-text`, which stay readable in both themes.
+
+<Example src="typography/text-tokens.tsx" title="Text tokens" />
+
+## Headings
+
+`Heading` renders an `<h3>` in the heading font, size and weight unless you pass `as` (`h1`–`h6` or `span`). Pick the level for the outline and `fontSize` for the look. A `span` gives heading styling to text that should not appear in the outline. Themes change heading type through `--ds-font-heading`.
+
+<Example src="typography/heading-levels.tsx" title="Levels and sizes" />
+
+## Body text
+
+`Body` is a paragraph at the `md` size and `BodySmall` one at `sm`, for captions, notes and secondary details. Pass `as="span"` for inline text.
 
 ## Props
 
@@ -19,3 +37,9 @@ import { Body, BodySmall, Heading, Text } from '@blocks/design-system'
 <PropsTable of="Body" />
 
 <PropsTable of="BodySmall" />
+
+## Accessibility
+
+- Use one `h1` per page and don’t skip levels: screen reader users move through a page by its headings.
+- Don’t rely on color alone to carry meaning, as in the warning above, which also says “warning”.
+- Sizes are rem-based tokens, so text grows with the reader’s font-size setting.
