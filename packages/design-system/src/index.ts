@@ -69,6 +69,26 @@ export { Radio, RadioGroup } from "./components/radio/radio.js";
 export type { RadioGroupProps, RadioProps } from "./components/radio/radio.js";
 export { Switch } from "./components/switch/switch.js";
 export type { SwitchProps } from "./components/switch/switch.js";
+export {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectGroupLabel,
+  SelectItem,
+  SelectLabel,
+  SelectSeparator,
+  SelectTrigger,
+} from "./components/select/select.js";
+export type {
+  SelectContentProps,
+  SelectGroupLabelProps,
+  SelectGroupProps,
+  SelectItemProps,
+  SelectLabelProps,
+  SelectProps,
+  SelectSeparatorProps,
+  SelectTriggerProps,
+} from "./components/select/select.js";
 
 // Data
 export {

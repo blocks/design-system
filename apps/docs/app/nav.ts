@@ -42,6 +42,7 @@ export const nav: NavSection[] = [
       { title: 'Checkbox', href: '/components/checkbox' },
       { title: 'RadioGroup and Radio', href: '/components/radio' },
       { title: 'Switch', href: '/components/switch' },
+      { title: 'Select', href: '/components/select' },
       { title: 'Table', href: '/components/table' },
       { title: 'Breadcrumb and Sidebar', href: '/components/breadcrumb-and-sidebar' },
       { title: 'Tabs', href: '/components/tabs' },
