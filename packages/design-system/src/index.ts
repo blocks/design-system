@@ -52,6 +52,16 @@ export type {
 export { Textarea } from "./components/input/textarea.js";
 export type { TextareaProps } from "./components/input/textarea.js";
 
+// Field is a "use client" module: import its parts by name from a Server Component.
+export { Field, FieldControl, FieldDescription, FieldError, FieldLabel } from "./components/field/field.js";
+export type {
+  FieldControlProps,
+  FieldDescriptionProps,
+  FieldErrorProps,
+  FieldLabelProps,
+  FieldProps,
+} from "./components/field/field.js";
+
 // Data
 export {
   Table,
