@@ -11,7 +11,8 @@ test('a reader learns Menu from its reference page', async ({ page }) => {
   await page.getByRole('button', { name: 'Export' }).click()
   const menu = page.getByRole('menu')
   await expect(menu.getByRole('group', { name: 'This station' }).getByRole('menuitem')).toHaveCount(2)
-  await page.keyboard.type('All')
+  // One letter: typeahead resets after a pause, and only one item starts with A.
+  await page.keyboard.press('a')
   await expect(menu.getByRole('menuitem', { name: 'All stations…' })).toBeFocused()
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/#export-all$/)
