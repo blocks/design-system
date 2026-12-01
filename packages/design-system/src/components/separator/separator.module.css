@@ -1,0 +1,15 @@
+.separator {
+  flex-shrink: 0;
+  background-color: var(--ds-color-border-subtle);
+  border: none;
+
+  &[data-orientation="horizontal"] {
+    width: 100%;
+    height: var(--ds-border-width-sm);
+  }
+
+  &[data-orientation="vertical"] {
+    align-self: stretch;
+    width: var(--ds-border-width-sm);
+  }
+}

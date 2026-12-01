@@ -90,6 +90,9 @@ export type {
   SelectTriggerProps,
 } from "./components/select/select.js";
 
+export { Separator } from "./components/separator/separator.js";
+export type { SeparatorProps } from "./components/separator/separator.js";
+
 // Data
 export {
   Table,
