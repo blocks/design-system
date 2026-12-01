@@ -1,0 +1,25 @@
+export const metadata = { title: 'Box' }
+
+# Box
+
+The layout primitive. Every style prop maps to a design token, and every prop is responsive.
+
+```tsx
+import { Box } from '@blocks/design-system'
+```
+
+Box has no client directive, so it renders on the server and in client components alike.
+
+## Responsive values
+
+Pass an object keyed by breakpoint: `base` applies everywhere, and `sm` (40rem), `md` (48rem), `lg` (64rem) and `xl` (80rem) apply from that width up. This summary stacks below `md` and becomes a row above it.
+
+<Example src="box/responsive-summary.tsx" title="Responsive station summary" />
+
+## Props
+
+<PropsTable of="Box" />
+
+## Escape hatches
+
+Box takes no `className` or `style`. Use `dangerouslySetClassName` and `dangerouslySetStyle` when you have to style outside the tokens, so those places are easy to find.

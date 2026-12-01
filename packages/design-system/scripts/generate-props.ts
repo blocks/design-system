@@ -102,21 +102,22 @@ const declaredIn = (prop: PropItem) => prop.parent ?? prop.declarations?.[0];
 // Checked at the end, so a renamed interface or a moved @types/react can't
 // silently stop the filters working.
 const matchedGroups = new Set<PropGroup>();
-let skippedDomProps = 0;
 
-function documentComponent(props: Record<string, PropItem>) {
+/** Box documents the shared layout props in full; other components link to it. */
+const ownsGroups: Record<string, PropGroup[]> = { Box: ["box", "margin", "padding"] };
+
+function documentComponent(name: string, props: Record<string, PropItem>) {
   const groups = new Set<PropGroup>();
   const docs: PropDoc[] = [];
   for (const prop of Object.values(props)) {
     const parent = declaredIn(prop);
     const group = prop.name === "ref" ? "ref" : parent && groupedInterfaces[parent.name];
-    if (group) {
+    if (group) matchedGroups.add(group);
+    if (group && !ownsGroups[name]?.includes(group)) {
       groups.add(group);
-      matchedGroups.add(group);
       continue;
     }
     if (parent?.fileName.includes("node_modules/@types/react")) {
-      skippedDomProps++;
       continue;
     }
     docs.push({
@@ -135,10 +136,11 @@ const components: Record<string, ComponentDoc> = {};
 for (const doc of parser.parse(componentFiles)) {
   // Only public names: `TabsList` is exported, `Tabs.List` is its alias.
   if (!publicNames.has(doc.displayName)) continue;
-  components[doc.displayName] = { description: doc.description.trim(), ...documentComponent(doc.props) };
+  components[doc.displayName] = { description: doc.description.trim(), ...documentComponent(doc.displayName, doc.props) };
 }
 
-// Each group whose interface the package declares must have matched.
+// Each group whose interface the package declares must have matched. (`ref`
+// comes from @types/react, which the DOM-attribute check below guards.)
 const declared = new Set(
   program
     .getSourceFiles()
@@ -148,13 +150,17 @@ const declared = new Set(
     .map((node) => node.name.text),
 );
 const unmatched = Object.entries(groupedInterfaces)
-  .filter(([name, group]) => (declared.has(name) || name === "RefAttributes") && !matchedGroups.has(group))
+  .filter(([name, group]) => declared.has(name) && !matchedGroups.has(group))
   .map(([, group]) => group);
 if (Object.keys(components).length > 0 && unmatched.length > 0) {
   throw new Error(`No props matched the ${unmatched.join(", ")} group(s). Was an interface in groupedInterfaces renamed?`);
 }
-if (Object.keys(components).length > 0 && skippedDomProps === 0) {
-  throw new Error("No DOM attributes were filtered out. Has @types/react moved out of node_modules/@types/react?");
+// If @types/react moved, DOM and ARIA attributes would leak into the tables.
+const leaked = Object.entries(components).flatMap(([name, doc]) =>
+  doc.props.filter((prop) => /^aria-|^on[A-Z]|^(className|tabIndex|hidden)$/.test(prop.name)).map((prop) => `${name}.${prop.name}`),
+);
+if (leaked.length > 0) {
+  throw new Error(`DOM attributes reached props.json (${leaked.slice(0, 5).join(", ")}). Has @types/react moved?`);
 }
 
 const sorted = Object.fromEntries(Object.entries(components).sort(([a], [b]) => a.localeCompare(b)));

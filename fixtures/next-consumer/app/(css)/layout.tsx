@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import '@blocks/design-system/tokens.css'
 import '@blocks/design-system/fonts/geist.css'
 import '@blocks/design-system/reset.css'
-import './app.css'
+import '../app.css'
 
 export const metadata = { title: 'Packed consumer' }
 

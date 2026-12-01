@@ -24,6 +24,10 @@ export const nav: NavSection[] = [
     title: 'Foundations',
     items: [{ title: 'Themes', href: '/foundations/themes' }],
   },
+  {
+    title: 'Components',
+    items: [{ title: 'Box', href: '/components/box' }],
+  },
 ]
 
 export const pages: NavItem[] = nav.flatMap((section) => section.items)
