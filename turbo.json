@@ -22,6 +22,12 @@
         "^build"
       ],
       "outputs": []
+    },
+    "check": {
+      "dependsOn": [
+        "build"
+      ],
+      "outputs": []
     }
   }
 }
