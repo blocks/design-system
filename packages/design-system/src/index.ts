@@ -67,6 +67,8 @@ export { Checkbox } from "./components/checkbox/checkbox.js";
 export type { CheckboxProps } from "./components/checkbox/checkbox.js";
 export { Radio, RadioGroup } from "./components/radio/radio.js";
 export type { RadioGroupProps, RadioProps } from "./components/radio/radio.js";
+export { Switch } from "./components/switch/switch.js";
+export type { SwitchProps } from "./components/switch/switch.js";
 
 // Data
 export {
