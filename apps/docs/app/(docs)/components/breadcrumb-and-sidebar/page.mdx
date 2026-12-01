@@ -2,13 +2,33 @@ export const metadata = { title: 'Breadcrumb and Sidebar' }
 
 # Breadcrumb and Sidebar
 
-`Breadcrumb` shows where a page sits in the hierarchy; `Sidebar` lists the sections of an area. Both render native links and work on the server.
+`Breadcrumb` shows where a page sits in a hierarchy and links back up it. `Sidebar` lists the sections of an area. Both render native elements on the server.
 
 ```tsx
 import { Breadcrumb, Sidebar } from '@blocks/design-system'
+// or the named parts
+import { BreadcrumbItem, BreadcrumbRoot, SidebarItem, SidebarRoot, SidebarSection } from '@blocks/design-system'
 ```
 
+Neither is a client module, so the dot spelling (`Breadcrumb.Item`) and the named parts (`BreadcrumbItem`) both work in Server Components.
+
+## A detail page
+
+A page usually has both: the sidebar for moving between sections, the breadcrumb for going up. Each is its own navigation landmark with its own name.
+
 <Example src="navigation/station-detail.tsx" title="Station detail" />
+
+## Breadcrumb
+
+`BreadcrumbRoot` renders a `<nav>` labelled “Breadcrumb” (override with `aria-label`) around an ordered list, with a separator between items that assistive technology skips. Each `BreadcrumbItem` with an `href` is a native link; mark the last one `isCurrentPage`, which renders text with `aria-current="page"`. `separator` takes any node.
+
+<Example src="navigation/named-parts.tsx" title="Named parts and a custom separator" />
+
+## Sidebar
+
+`SidebarRoot` is a column of `SidebarSection`s, optionally split by `SidebarDivider`. `SidebarItem` is a button unless you pass `as`; render `as="a"` (or a router link) for navigation and set `aria-current` on the current destination, or keep buttons for switching views in place and set `aria-pressed`. `active` gives an item the accent style. Wrap the sidebar in a `<nav>` with a name. For collapsible groups, use NavList.
+
+<Example src="navigation/sidebar-buttons.tsx" title="Switching views with buttons" />
 
 ## Props
 
@@ -23,3 +43,9 @@ import { Breadcrumb, Sidebar } from '@blocks/design-system'
 <PropsTable of="SidebarItem" />
 
 <PropsTable of="SidebarDivider" />
+
+## Accessibility
+
+- Name each navigation landmark differently, so a screen reader’s landmark list tells them apart.
+- `active` is visual only. Pair it with `aria-current` for links or `aria-pressed` for toggle buttons.
+- Keep the breadcrumb’s last item as text: it is where the reader already is.
