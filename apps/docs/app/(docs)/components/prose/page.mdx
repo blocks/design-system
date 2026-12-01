@@ -2,13 +2,29 @@ export const metadata = { title: 'Prose, Code and Pre' }
 
 # Prose, Code and Pre
 
-`Prose` styles the plain HTML inside it, such as rendered Markdown. `Code` marks inline code, and `Pre` holds a long block that scrolls on its own instead of widening the page.
+Reading styles. `Prose` styles plain HTML you don’t control element by element, such as rendered Markdown. `Code` marks inline code, and `Pre` holds a block that scrolls on its own instead of widening the page.
 
 ```tsx
 import { Code, Pre, Prose } from '@blocks/design-system'
 ```
 
+## Prose
+
+Wrap rendered HTML in `Prose`: paragraphs, headings, images and code inside it get spacing and type from the tokens. Every rule is scoped to the Prose element, so nothing outside it changes. Prose is a Box and renders a `<div>` unless you pass `as`.
+
 <Example src="prose/install-notes.tsx" title="Release candidate notes" />
+
+## Code
+
+`Code` is monospace text at the code size. It renders `<code>` and takes Text’s props, such as `color`.
+
+<Example src="prose/inline-code.tsx" title="Inline code" />
+
+## Pre
+
+`Pre` renders a `<pre>` on the surface background. Long lines scroll inside the block. Give a long block `tabIndex={0}` and an `aria-label` so keyboard users can reach it and scroll it with the arrow keys.
+
+<Example src="prose/standalone-pre.tsx" title="A long response" />
 
 ## Props
 
@@ -17,3 +33,9 @@ import { Code, Pre, Prose } from '@blocks/design-system'
 <PropsTable of="Code" />
 
 <PropsTable of="Pre" />
+
+## Accessibility
+
+- Prose doesn’t add landmarks. Give the article or section its own name when it is one.
+- A scrolling block without a keyboard stop can only be scrolled with a pointer; add `tabIndex={0}` and a label.
+- Screen readers read code character by character on request, so keep commands copyable rather than splitting them across elements.
