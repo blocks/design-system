@@ -11,6 +11,14 @@ export type { GridColumns, GridProps } from "./components/grid/grid.js";
 export { Measure } from "./components/measure/measure.js";
 export type { MeasureProps } from "./components/measure/measure.js";
 
+// Typography
+export { Text } from "./components/typography/text.js";
+export type { BaseTextProps, TextProps } from "./components/typography/text.js";
+export { Heading } from "./components/typography/heading.js";
+export type { HeadingProps } from "./components/typography/heading.js";
+export { Body, BodySmall } from "./components/typography/body.js";
+export type { BodyProps } from "./components/typography/body.js";
+
 // Navigation ("use client" module: import parts by name from a Server Component)
 export { Tabs, TabsList, TabsPanel, TabsTab } from "./components/tabs/tabs.js";
 export type { TabsListProps, TabsPanelProps, TabsProps, TabsTabProps } from "./components/tabs/tabs.js";
@@ -18,6 +26,8 @@ export type { TabsListProps, TabsPanelProps, TabsProps, TabsTabProps } from "./c
 // Shared prop types
 export type { ElementProps, EscapeHatchProps, PolymorphicProps } from "./shared/escape-hatch.js";
 export type { ResponsiveObject, ResponsiveValue } from "./shared/responsive.js";
+export type { FontFamilyProps } from "./shared/useFontFamily.js";
+export type { FontWeightProps } from "./shared/useFontWeight.js";
 export type { MarginProps, MarginSpaceValue } from "./shared/useMargin.js";
 export type { PaddingProps } from "./shared/usePadding.js";
 export type { Unstyled } from "./shared/unstyled.js";

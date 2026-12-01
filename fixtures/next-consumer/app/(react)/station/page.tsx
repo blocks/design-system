@@ -1,5 +1,5 @@
 // A Server Component: no client directive in this module.
-import { Box, Tabs, TabsList, TabsPanel, TabsTab } from '@blocks/design-system'
+import { Body, Box, Heading, Tabs, TabsList, TabsPanel, TabsTab } from '@blocks/design-system'
 import type { ReactNode } from 'react'
 import { StationUnits } from './units'
 
@@ -19,8 +19,10 @@ export default function Station() {
   return (
     <main>
       <Box as={StationArticle} padding="lg" display="flex" flexDirection="column" gap="md">
-        <h1 id="station-title">Station</h1>
-        <p>Mount Hood, 5,370 ft. Snow depth 84 in.</p>
+        <Heading as="h1" id="station-title" fontSize="xxl">
+          Station
+        </Heading>
+        <Body margin="none">Mount Hood, 5,370 ft. Snow depth 84 in.</Body>
         <Tabs defaultValue="summary">
           <TabsList aria-label="Station views">
             <TabsTab value="summary">Summary</TabsTab>
