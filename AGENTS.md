@@ -2,6 +2,23 @@
 
 This repository builds `@blocks/design-system`, one installable React component library with a CSS-only token distribution, and the Next.js reference site that documents it. `SOURCES.md` records where each port comes from and which notices travel with it.
 
+## Commands
+
+Bun 1.4.4 (pinned in `package.json`) and Node 22.12 or newer.
+
+```sh
+bun install --frozen-lockfile
+(cd apps/docs && bunx playwright install chromium)   # browsers for the pinned Playwright
+bun run dev         # docs at http://localhost:4300, rebuilding the package as it changes
+bun run lint        # Biome
+bun run typecheck   # every workspace, after building dependencies
+bun run build       # package, then docs (production)
+bun run e2e         # builds, then every Playwright journey against next start on :4310
+bun run verify      # lint, typecheck, build and the whole browser suite: the shipping gate
+```
+
+While iterating, narrow the browser run: `bun run e2e --grep "phone"`. Before a milestone push run `bun run verify` on the final SHA. Playwright refuses a server already on :4310 unless `PW_REUSE_SERVER=1` is set.
+
 ## Package contract
 
 | Import | What it provides |

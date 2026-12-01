@@ -10,9 +10,15 @@
     "node": ">=22.12"
   },
   "scripts": {
-    "typecheck": "turbo run typecheck"
+    "dev": "turbo run dev",
+    "lint": "biome lint --error-on-warnings",
+    "typecheck": "turbo run typecheck",
+    "build": "turbo run build",
+    "e2e": "turbo run build --output-logs=errors-only && cd apps/docs && bunx playwright test",
+    "verify": "bun run lint && turbo run typecheck build && bun run e2e"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.9",
     "turbo": "2.11.7",
     "typescript": "5.9.3"
   }

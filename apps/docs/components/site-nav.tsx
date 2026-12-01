@@ -2,16 +2,15 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { nav } from '../app/nav'
 
 /** The docs sidebar. Below 48rem it collapses behind a Menu button. */
 export function SiteNav() {
   const pathname = usePathname()
-  const [open, setOpen] = useState(false)
-
-  // Following a link closes the menu on phones.
-  useEffect(() => setOpen(false), [pathname])
+  // The menu is open for the page it was opened on, so following a link closes it.
+  const [openOn, setOpenOn] = useState<string | null>(null)
+  const open = openOn === pathname
 
   return (
     <div className="site-nav" data-open={open || undefined}>
@@ -20,7 +19,7 @@ export function SiteNav() {
         className="site-nav-toggle"
         aria-expanded={open}
         aria-controls="site-nav"
-        onClick={() => setOpen((value) => !value)}
+        onClick={() => setOpenOn(open ? null : pathname)}
       >
         Menu
       </button>
