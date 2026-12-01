@@ -2,14 +2,33 @@ export const metadata = { title: 'Separator' }
 
 # Separator
 
-A line between groups of content or actions, horizontal by default.
+A line between groups of content or actions, on Base UI. It renders `role="separator"` with `aria-orientation`, so screen readers perceive the division.
 
 ```tsx
 import { Separator } from '@blocks/design-system'
 ```
 
+## Between content
+
+Horizontal is the default: a full-width line between sections.
+
+<Example src="separator/sections.tsx" title="Station summary" />
+
+## Between action groups
+
+Set `orientation="vertical"` in a row. The separator stretches to the row’s height. Label the groups on either side so the division means something when read aloud.
+
 <Example src="separator/item-toolbar.tsx" title="Item tools" />
+
+## Decorative lines
+
+When a line only decorates and divides nothing meaningful, hide it with `aria-hidden="true"`, as the last line in the summary does. Separators are never focusable either way.
 
 ## Props
 
 <PropsTable of="Separator" />
+
+## Accessibility
+
+- Don’t use a separator to replace a heading; give each section one.
+- A vertical separator in a toolbar is read between the groups it divides.
