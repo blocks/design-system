@@ -212,3 +212,22 @@ code {
   background-color: var(--ds-color-bg);
   color: var(--ds-color-text);
 }
+
+/* The station summary recipe's description list (app-owned markup). */
+.recipe-datums {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--ds-space-md);
+  margin: 0;
+}
+
+.recipe-datums dt {
+  font-size: var(--ds-font-size-sm);
+  color: var(--ds-color-text-muted);
+}
+
+.recipe-datums dd {
+  margin: 0;
+  font-size: var(--ds-font-size-xl);
+  font-weight: var(--ds-font-weight-semibold);
+}

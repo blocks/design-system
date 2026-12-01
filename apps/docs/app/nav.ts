@@ -97,6 +97,18 @@ export const nav: NavSection[] = [
       },
     ],
   },
+  {
+    title: 'Recipes',
+    items: [
+      { title: 'Board item edit', href: '/recipes/board-item-edit' },
+      { title: 'Station summary', href: '/recipes/station-summary' },
+      { title: 'Property inspector', href: '/recipes/property-inspector' },
+    ],
+  },
+  {
+    title: 'Migration',
+    items: [{ title: 'Migration', href: '/migration' }],
+  },
 ]
 
 export const pages: NavItem[] = nav.flatMap((section) => [

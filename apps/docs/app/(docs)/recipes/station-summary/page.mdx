@@ -1,0 +1,11 @@
+export const metadata = { title: 'Station summary', description: 'A Snotel station summary with readings and a captioned table, rendered on the server.' }
+
+# Station summary
+
+A Snotel-style station page, all Server Components: an article at a readable width, a status badge, the current readings as a description list, and the hourly observations in a captioned table that scrolls inside itself on a phone.
+
+<Example src="recipes/station-summary.tsx" title="Mount Hood Test Site" />
+
+## App-owned pieces
+
+The readings are a plain `<dl>` styled by the app (`.recipe-datums` reads the tokens). Snotel’s `DatumGroup` and `Datum` are this pattern; they stay in Snotel until a second app needs the same markup. Editorial type, field artwork and map visuals also stay with Snotel and compose these primitives.
