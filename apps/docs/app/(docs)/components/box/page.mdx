@@ -2,24 +2,64 @@ export const metadata = { title: 'Box' }
 
 # Box
 
-The layout primitive. Every style prop maps to a design token, and every prop is responsive.
+The layout primitive. Every style prop maps to a design token, and every prop is responsive. Reach for Box when an element needs spacing, color, borders or flex layout; use Stack or Grid to lay out a list of children.
 
 ```tsx
 import { Box } from '@blocks/design-system'
 ```
 
-Box has no client directive, so it renders on the server and in client components alike.
+Box has no client directive. It renders in a Server Component, a Client Component, or plain React without a framework.
+
+## Usage
+
+<Example src="box/basic.tsx" />
+
+## Rows and columns
+
+Set `display="flex"` and `flexDirection`. The visual order follows the DOM order, which is also the reading and Tab order.
+
+<Example src="box/direction.tsx" />
 
 ## Responsive values
 
-Pass an object keyed by breakpoint: `base` applies everywhere, and `sm` (40rem), `md` (48rem), `lg` (64rem) and `xl` (80rem) apply from that width up. This summary stacks below `md` and becomes a row above it.
+Pass an object keyed by breakpoint instead of a single value: `base` applies everywhere, and `sm` (40rem), `md` (48rem), `lg` (64rem) and `xl` (80rem) apply from that width up. This summary stacks below `md` and becomes a row above it.
 
 <Example src="box/responsive-summary.tsx" title="Responsive station summary" />
+
+## Spacing
+
+`padding`, `margin` and their `X`, `Y`, `Top`, `Right`, `Bottom` and `Left` variants take a space token, doubling from 1px: `none`, `xxs`, `xs`, `sm`, `md`, `lg`, `xl`, `xxl`, `xxxl`, `xxxxl`, `xxxxxl`. Margins also take `"auto"`. `maxWidth` takes a measure token, `sm` (26rem), `md` (38rem) or `lg` (46rem).
+
+<Example src="box/spacing.tsx" />
+
+## Rendering another element
+
+`as` renders a different element and keeps that element’s attributes typed. Prefer the element with the right semantics, such as `as="nav"` or `as="article"`, over adding a `role`.
+
+<Example src="box/as-element.tsx" />
+
+Pass a component when it accepts `className`, such as `next/link`. In a Server Component the component can be a local server function: Box never crosses into the client, so nothing has to be serialized.
+
+<Example src="box/as-component.tsx" />
+
+## Refs
+
+Box forwards `ref` to the element it renders, along with IDs, ARIA attributes and event handlers. An event handler or ref means the caller is a Client Component.
+
+<Example src="box/ref-focus.tsx" />
+
+## Escape hatches
+
+Box takes no `className` or `style`. When a value has no token, use `dangerouslySetClassName` or `dangerouslySetStyle`, applied after Box’s own classes and styles, so the exceptions are easy to search for.
+
+<Example src="box/escape-hatch.tsx" />
 
 ## Props
 
 <PropsTable of="Box" />
 
-## Escape hatches
+## Accessibility
 
-Box takes no `className` or `style`. Use `dangerouslySetClassName` and `dangerouslySetStyle` when you have to style outside the tokens, so those places are easy to find.
+- Box renders a `<div>`, which has no role. Choose the element with `as` (`nav`, `section`, `article`, `ul`), and give landmarks a name with `aria-label` or `aria-labelledby`.
+- `flexDirection` and responsive layout change only the visual arrangement. Keep the source order meaningful, because screen readers and the keyboard follow it.
+- Color props take semantic tokens, which keep text readable in both themes.
