@@ -2,14 +2,41 @@ export const metadata = { title: 'Stack' }
 
 # Stack
 
-Lays out its children in a row or a column with a token gap. Every prop is responsive.
+Lays out its children in a column or a row with a token gap between them. It is a Box with `display="flex"`, so it takes every Box prop, renders on the server, and keeps `as` for semantics.
 
 ```tsx
 import { Stack } from '@blocks/design-system'
 ```
 
+## Usage
+
+A Stack is a column with a `md` gap unless you say otherwise.
+
+<Example src="stack/vertical.tsx" title="Release steps" />
+
+## Rows that wrap
+
+`direction="row"` with `wrap="wrap"` lets a list of actions flow onto more lines on a narrow screen. Use native links for navigation and native buttons for actions; the reading and Tab order stay the source order.
+
 <Example src="stack/item-actions.tsx" title="Wrapping item actions" />
+
+## Spreading items
+
+`justify` distributes children along the main axis and `align` places them on the cross axis.
+
+<Example src="stack/spread.tsx" title="Header with a trailing link" />
+
+## Responsive
+
+Every prop takes a breakpoint object. These actions stack full-width below `md` and sit side by side above it.
+
+<Example src="stack/responsive-actions.tsx" title="Responsive actions" />
 
 ## Props
 
 <PropsTable of="Stack" />
+
+## Accessibility
+
+- Avoid `row-reverse` and `column-reverse` for content people read or tab through: the visual order would no longer match the order screen readers and the keyboard follow.
+- Give a Stack rendered `as="nav"` a name with `aria-label`.
