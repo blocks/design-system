@@ -2,14 +2,29 @@ export const metadata = { title: 'Measure' }
 
 # Measure
 
-Caps text at a readable line length and centers it. Renders a `<div>` unless you pass `as`.
+Caps text at a readable line length, roughly 45 to 80 characters, and centers it. Use it around articles, guides and long form fields; layout components take the full width.
 
 ```tsx
 import { Measure } from '@blocks/design-system'
 ```
 
+## Usage
+
+Wrap long text. Measure renders a `<div>` unless you pass `as`, so an article can be the Measure itself.
+
 <Example src="measure/field-notes.tsx" title="Field notes" />
+
+## Sizes
+
+`size` takes a measure token: `sm` (26rem), `md` (38rem, the default) or `lg` (46rem). The tokens are rems rather than `ch`, so a line doesn’t change length when a web font replaces the fallback. On a screen narrower than the measure, Measure is simply the full width. Pass `marginX="none"` to align it to the start instead of centering.
+
+<Example src="measure/sizes.tsx" title="Measure sizes" />
 
 ## Props
 
 <PropsTable of="Measure" />
+
+## Accessibility
+
+- Short lines are easier to track from one line to the next, especially when text is enlarged.
+- Measure sets only a maximum width, so text still reflows when zoomed.
