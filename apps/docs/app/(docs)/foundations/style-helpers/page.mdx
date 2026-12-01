@@ -1,0 +1,23 @@
+export const metadata = { title: 'Style helpers', description: 'clsx, cva and the token class helpers kept from June.' }
+
+# Style helpers
+
+June’s style helpers return the same token classes the components use, for native elements the package doesn’t wrap. They don’t call React hooks, despite the `use` prefix, so they work in Server Components.
+
+```tsx
+import { clsx, cva, useBorderRadius, useBorderStyle, useFontFamily, useFontWeight, useMargin, usePadding } from '@blocks/design-system'
+```
+
+<Example src="foundations/style-helpers.tsx" title="Styling a native element" />
+
+| Helper | Returns |
+| --- | --- |
+| `usePadding(props)` | `{ className, restProps }` for `padding`, `paddingX`… (responsive) |
+| `useMargin(props)` | `{ className, restProps }` for `margin`, `marginX`… (responsive) |
+| `useBorderStyle(props)` | `{ className }` for `borderColor`, `borderWidth`, `borderStyle` |
+| `useBorderRadius(props)` | `{ className }` for `borderRadius` |
+| `useFontFamily(props)` | `{ className }` for `fontFamily` |
+| `useFontWeight(props)` | `{ className }` for `fontWeight` |
+| `useControlClassName(props)` | Input’s control classes, see [Label, Input and Textarea](/components/inputs) |
+| `clsx(...values)` | Joined class names, skipping falsy values |
+| `cva(config)` | A function from variant props to class names |

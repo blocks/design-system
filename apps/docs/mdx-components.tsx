@@ -3,6 +3,7 @@ import Link from 'next/link'
 import type { ComponentPropsWithoutRef } from 'react'
 import { Example, Source } from './components/example'
 import { PropsTable } from './components/props-table'
+import { ScalarTokenTables, SemanticColorTable } from './components/token-tables'
 
 /**
  * Internal links, including heading anchors, go through next/link. A native
@@ -16,7 +17,7 @@ function Anchor({ href = '', ...props }: ComponentPropsWithoutRef<'a'>) {
   return <a href={href} {...props} />
 }
 
-const components: MDXComponents = { a: Anchor, Example, PropsTable, Source }
+const components: MDXComponents = { a: Anchor, Example, PropsTable, ScalarTokenTables, SemanticColorTable, Source }
 
 export function useMDXComponents(): MDXComponents {
   return components

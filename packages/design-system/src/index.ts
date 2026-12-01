@@ -230,6 +230,16 @@ export type {
 export { Tabs, TabsList, TabsPanel, TabsTab } from "./components/tabs/tabs.js";
 export type { TabsListProps, TabsPanelProps, TabsProps, TabsTabProps } from "./components/tabs/tabs.js";
 
+// Style helpers (server-safe: they only return class names)
+export { clsx } from "./shared/clsx.js";
+export { cva } from "./shared/cva.js";
+export { useBorderRadius } from "./shared/useBorderRadius.js";
+export { useBorderStyle } from "./shared/useBorderStyle.js";
+export { useFontFamily } from "./shared/useFontFamily.js";
+export { useFontWeight } from "./shared/useFontWeight.js";
+export { useMargin } from "./shared/useMargin.js";
+export { usePadding } from "./shared/usePadding.js";
+
 // Shared prop types
 export type { ElementProps, EscapeHatchProps, PolymorphicProps } from "./shared/escape-hatch.js";
 export type { ResponsiveObject, ResponsiveValue } from "./shared/responsive.js";

@@ -1,0 +1,24 @@
+export const metadata = { title: 'Tokens', description: 'Every design token, its custom property and its value.' }
+
+# Tokens
+
+The design tokens are the single source of the system’s values. They ship three ways: as `--ds-*` custom properties in `tokens.css` (and `styles.css`), as typed data from `@blocks/design-system/tokens`, and as the prop types of the components (`padding="md"`). The tables below are rendered from the package’s own token data.
+
+```ts
+import { cssVarName, tokens } from '@blocks/design-system/tokens'
+
+tokens.space.md // 8
+cssVarName('space', 'md') // '--ds-space-md'
+```
+
+## Semantic colors
+
+Components read only the semantic tier. Each name points at a Radix Colors step in each theme; dark mode and `data-ds-theme` swap these and nothing else. Steps follow Radix’s roles: 1–2 backgrounds, 3–5 component fills, 6–8 borders and focus, 9–10 solid fills, 11–12 text.
+
+<SemanticColorTable />
+
+## Scales
+
+Space and font sizes are pixels; everything else carries its unit. Breakpoints are minimum widths: the responsive props and `@custom-media (--ds-md)` apply from that width up.
+
+<ScalarTokenTables />

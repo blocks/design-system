@@ -1,4 +1,4 @@
-export const metadata = { title: 'Themes' }
+export const metadata = { title: 'Themes', description: 'Light and dark themes, scoped themes, themed popups and embeddable token stylesheets.' }
 
 # Themes
 
@@ -9,6 +9,10 @@ Tokens follow the reader’s light or dark preference. Any element can choose a 
 ```
 
 <Example src="themes/adjacent-themes.tsx" title="Adjacent themes" />
+
+## Popups in a themed subtree
+
+Select, Modal, Popover, Tooltip and Menu render their popups in a portal at the end of `document.body`, which is outside any `data-ds-theme` subtree. Pass `container` to their content part with an element inside the subtree, and the popup inherits its theme. [Select](/components/select) and [Modal](/components/modal) show it.
 
 ## Embed in another page
 

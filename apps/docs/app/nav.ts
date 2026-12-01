@@ -30,7 +30,15 @@ export const nav: NavSection[] = [
   },
   {
     title: 'Foundations',
-    items: [{ title: 'Themes', href: '/foundations/themes' }],
+    items: [
+      { title: 'Tokens', href: '/foundations/tokens' },
+      { title: 'Themes', href: '/foundations/themes' },
+      { title: 'Typography and fonts', href: '/foundations/typography-and-fonts' },
+      { title: 'Responsive layout', href: '/foundations/responsive-layout' },
+      { title: 'Reset', href: '/foundations/reset' },
+      { title: 'Composition', href: '/foundations/composition' },
+      { title: 'Style helpers', href: '/foundations/style-helpers' },
+    ],
   },
   {
     title: 'Components',

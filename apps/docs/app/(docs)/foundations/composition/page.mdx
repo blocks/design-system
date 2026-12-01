@@ -1,0 +1,38 @@
+export const metadata = { title: 'Composition', description: 'Server and client components, named parts, as, render, refs and escape hatches.' }
+
+# Composition
+
+## Server-authored and client-authored code
+
+The package root has no client directive. Static components such as Box, Text, Button, Card and Table render on the server and in client components alike. Interactive components (Tabs, Field, Select, Modal, Menu, NavList, AppLayout and the other Base UI parts) are client components that a Server Component can still render.
+
+- **In a Server Component**, import compound parts by name: `TabsList`, `FieldLabel`, `ModalContent`. A Server Component can’t read properties of a client component, so `Tabs.List` there fails.
+- **In a `'use client'` file**, the dot API works too: `Tabs.List`, `Field.Label`. Both spellings are the same components, sharing one context.
+- Event handlers, state and refs belong in client-authored code. A plain submit button in a server-rendered form needs none of them.
+
+[Installation](/getting-started/installation) shows a Server Component page with a heading and Tabs; [Field](/components/field) and [Select](/components/select) show both styles.
+
+## Controlled and uncontrolled
+
+Interactive components take `defaultValue`, `defaultChecked` or `defaultOpen` to manage themselves, or `value`/`checked`/`open` with a change handler when the caller owns the state.
+
+## Changing the element
+
+- **`as`** on Box and the components built on it (Stack, Grid, Measure, Card, Text, Heading, Link, Button) renders another element or component and keeps its props typed: `<Box as="nav">`, `<Link as={NextLink}>`. A Server Component can pass a server-local component.
+- **`render`** on Base UI parts replaces the rendered element while keeping behavior: a trigger rendered as a Button.
+
+<Example src="foundations/render-composition.tsx" title="Triggers rendered as Buttons" />
+
+## Refs, ids and ARIA
+
+Every component forwards `ref`, `id`, `aria-*` and native attributes to its element. Base UI parts wire ids between labels, controls and popups for you.
+
+## Escape hatches
+
+Components take no `className` or `style`. When you need styling outside the tokens, `dangerouslySetClassName` and `dangerouslySetStyle` apply after the component’s own, and are easy to search for.
+
+<Example src="foundations/escape-hatches.tsx" title="Escape hatches" />
+
+## Themes and portals
+
+Popups render in a portal at the end of `document.body`. Inside a subtree with its own `data-ds-theme`, pass `container` to `SelectContent`, `ModalContent` or a popover, tooltip or menu’s `Content` so the popup inherits the theme. See [Themes](/foundations/themes).

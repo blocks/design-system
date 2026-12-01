@@ -1,0 +1,30 @@
+export const metadata = { title: 'Typography and fonts', description: 'Font stacks, sizes, optional Geist and private font names.' }
+
+# Typography and fonts
+
+Type comes from three font tokens, `--ds-font-body`, `--ds-font-heading` and `--ds-font-monospace`, plus the size, weight and line-height scales. Text, Heading, Body and Code apply them.
+
+<Example src="foundations/font-tokens.tsx" title="Font tokens" />
+
+## System fonts by default
+
+`tokens.css` and `styles.css` use the platform’s system stacks, so nothing is downloaded unless you ask for it.
+
+## Geist, optionally
+
+`@blocks/design-system/fonts/geist.css` adds Geist and Geist Mono (SIL Open Font License) with metric-matched fallback faces, and points the font tokens at them. Import it after `styles.css`. Its font files are referenced relative to the stylesheet, so they resolve from the installed package; [this page](/demos/reset-and-fonts) loads them.
+
+```tsx
+import '@blocks/design-system/styles.css'
+import '@blocks/design-system/fonts/geist.css'
+```
+
+## Your own fonts
+
+Override the font tokens in your CSS, or use a theme: Heading reads `--ds-font-heading`, so a serif heading face is one declaration. An embedded stylesheet can rename families so it never claims the host’s fonts; see [Themes](/foundations/themes).
+
+```css
+:root {
+  --ds-font-heading: 'Source Serif 4', Georgia, serif;
+}
+```

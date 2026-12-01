@@ -1,31 +1,60 @@
-export const metadata = { title: 'Installation' }
+export const metadata = {
+  title: 'Installation',
+  description: 'Install @blocks/design-system in a React app or use its tokens from plain CSS.',
+}
 
 # Installation
 
-The package is published as `@blocks/design-system`. React and React DOM 19.3 are peer dependencies.
+`@blocks/design-system` is one package: React components from a single import, design tokens as CSS and as typed data, an optional reset and optional Geist fonts.
+
+## Supported versions
+
+| Dependency | Version |
+| --- | --- |
+| React and React DOM | 19.3 (peer dependencies) |
+| Next.js, if you use it | 16.4 (tested with 16.4.6) |
+| Bun | 1.4 (the repository’s package manager; any npm-compatible client installs the package) |
+
+## In a React app
+
+Install the package with its peers. Until the first registry release, install the release-candidate tarball, whose SHA-256 is recorded with each release; the file name carries the version.
 
 ```sh
 bun add @blocks/design-system react react-dom
-```
-
-## Install a release candidate
-
-Until the first registry release, install the tarball packed from a verified revision. The file name carries the version, and the release notes record its SHA-256.
-
-```sh
+# or, for a release candidate:
 bun add ./blocks-design-system-0.1.0-rc.0.tgz react react-dom
 ```
 
-## Import the styles once
-
-Import the stylesheet in your app’s root layout, before your own CSS.
+Import the stylesheet once in your root layout, before your own CSS. Add the reset and Geist if you want them; both are optional.
 
 ```tsx
+// app/layout.tsx
 import '@blocks/design-system/styles.css'
+import '@blocks/design-system/fonts/geist.css' // optional: Geist and Geist Mono
+import '@blocks/design-system/reset.css' // optional: global reset
 ```
 
-## Import components from the root
+Then import components from the package root. This page is a Server Component: it renders a static heading and an interactive Tabs from the same import, and forces a dark theme on its article with `data-ds-theme`.
 
-```tsx
-import { Box, Heading } from '@blocks/design-system'
+<Example src="foundations/first-page.tsx" title="A first page" />
+
+From a Server Component, import compound parts by name (`TabsList`); in a `'use client'` file you can also write `Tabs.List`. See [Composition](/foundations/composition).
+
+## CSS only
+
+Apps that only want the tokens import the smaller token stylesheet and read the `--ds-*` custom properties from their own CSS. No React is involved.
+
+```css
+@import '@blocks/design-system/tokens.css';
+
+.card {
+  padding: var(--ds-space-lg);
+  color: var(--ds-color-text);
+  background: var(--ds-color-bg-subtle);
+  border-radius: var(--ds-border-radius-md);
+}
 ```
+
+## Build-time tokens
+
+`@blocks/design-system/tokens` is plain JavaScript for build scripts: token values, `cssVarName`, and `renderTokensCss` for a stylesheet scoped to your own root. See [Themes](/foundations/themes).
