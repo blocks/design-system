@@ -29,6 +29,8 @@ export type { PreProps } from "./components/prose/pre.js";
 // Actions and content
 export { Button } from "./components/button/button.js";
 export type { BaseButtonProps, ButtonProps, ButtonSize, ButtonVariant } from "./components/button/button.js";
+export { Card } from "./components/card/card.js";
+export type { CardProps } from "./components/card/card.js";
 
 // Navigation
 export { Link } from "./components/link/link.js";
@@ -41,6 +43,7 @@ export type { TabsListProps, TabsPanelProps, TabsProps, TabsTabProps } from "./c
 export type { ElementProps, EscapeHatchProps, PolymorphicProps } from "./shared/escape-hatch.js";
 export type { ResponsiveObject, ResponsiveValue } from "./shared/responsive.js";
 export type { BorderRadiusProps } from "./shared/useBorderRadius.js";
+export type { BorderStyleProps } from "./shared/useBorderStyle.js";
 export type { FontFamilyProps } from "./shared/useFontFamily.js";
 export type { FontWeightProps } from "./shared/useFontWeight.js";
 export type { MarginProps, MarginSpaceValue } from "./shared/useMargin.js";

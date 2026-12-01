@@ -35,6 +35,7 @@ export const nav: NavSection[] = [
       { title: 'Prose, Code and Pre', href: '/components/prose' },
       { title: 'Link', href: '/components/link' },
       { title: 'Button', href: '/components/button' },
+      { title: 'Card', href: '/components/card' },
       { title: 'Tabs', href: '/components/tabs' },
     ],
   },
