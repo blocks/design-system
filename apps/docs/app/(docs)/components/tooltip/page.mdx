@@ -2,13 +2,25 @@ export const metadata = { title: 'Tooltip' }
 
 # Tooltip
 
-A short label shown when its trigger is hovered or focused, on Base UI Tooltip. The repository link in this site’s header uses one.
+A short label shown while its trigger is hovered or focused, on Base UI Tooltip. Tooltips are visual only: screen readers don’t announce them, and touch screens don’t show them. Use them to repeat or expand on something the trigger already says, never for the only copy of essential information. The repository link in this site’s header uses one.
 
 ```tsx
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@blocks/design-system'
 ```
 
+From a Server Component, import the parts by name; client-authored code can use `Tooltip.Trigger`, `Tooltip.Content` and `Tooltip.Provider`.
+
+## Icon-only actions
+
+An icon-only trigger needs its own `aria-label`; the tooltip shows a longer description to sighted readers. Wrap neighbouring tooltips in `TooltipProvider` so moving between them shows the next one at once.
+
 <Example src="tooltip/icon-actions.tsx" title="Icon actions" />
+
+## Placement
+
+`side`, `align` and `sideOffset` on the content place it; it flips to stay in view. Like other popups it takes `container` for themed subtrees.
+
+<Example src="tooltip/placement.tsx" title="To the right" />
 
 ## Props
 
@@ -19,3 +31,9 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@block
 <PropsTable of="TooltipTrigger" />
 
 <PropsTable of="TooltipContent" />
+
+## Accessibility
+
+- The trigger’s accessible name is what assistive technology hears; make it complete without the tooltip.
+- A tooltip appears on keyboard focus as well as hover, and Escape hides it without moving focus.
+- Don’t put links or buttons in a tooltip. Use a Popover when the content is interactive.
