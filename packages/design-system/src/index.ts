@@ -65,6 +65,8 @@ export type {
 // Choice controls ("use client" modules)
 export { Checkbox } from "./components/checkbox/checkbox.js";
 export type { CheckboxProps } from "./components/checkbox/checkbox.js";
+export { Radio, RadioGroup } from "./components/radio/radio.js";
+export type { RadioGroupProps, RadioProps } from "./components/radio/radio.js";
 
 // Data
 export {

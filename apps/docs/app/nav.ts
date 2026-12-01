@@ -40,6 +40,7 @@ export const nav: NavSection[] = [
       { title: 'Label, Input and Textarea', href: '/components/inputs' },
       { title: 'Field', href: '/components/field' },
       { title: 'Checkbox', href: '/components/checkbox' },
+      { title: 'RadioGroup and Radio', href: '/components/radio' },
       { title: 'Table', href: '/components/table' },
       { title: 'Breadcrumb and Sidebar', href: '/components/breadcrumb-and-sidebar' },
       { title: 'Tabs', href: '/components/tabs' },
