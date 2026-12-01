@@ -2,16 +2,50 @@ export const metadata = { title: 'Button' }
 
 # Button
 
-A native `<button>` in one of four variants. Button forwards `type` and every other attribute, so inside a form it submits unless you pass `type="button"`, as HTML does.
+A native `<button>` in one of four variants and three sizes. Use it for actions; use [Link](/components/link) to go somewhere.
 
 ```tsx
 import { Button } from '@blocks/design-system'
 ```
 
+## Forms
+
+Button forwards `type` and every other attribute, so it behaves like the HTML element: inside a form it is a submit button unless you pass `type="button"`. A Server Component can render a whole form with a plain submit button and no JavaScript; event handlers belong in a client-authored caller.
+
 <Example src="button/save-station.tsx" title="Save a station" />
 
+Give every button that shouldn’t submit an explicit `type="button"`, like this Cancel.
+
 <Example src="button/edit-with-cancel.tsx" title="Edit with cancel" />
+
+## Variants
+
+`primary` for the main action, `base` (the default) for the rest, `ghost` for low emphasis and `link` for an action that reads like text.
+
+<Example src="button/variants.tsx" title="Variants" />
+
+## Sizes
+
+`sm`, `md` (the default) and `lg` follow the control-height tokens.
+
+<Example src="button/sizes.tsx" title="Sizes" />
+
+## Links that look like buttons
+
+`as="a"` renders an anchor with the button’s styles, as with “See all variants” above. It is still a link: Enter follows it, Space doesn’t.
+
+## Disabled
+
+`disabled` on a button removes it from the tab order and blocks clicks. An anchor can’t be disabled; `aria-disabled="true"` styles it as unavailable, and the caller should leave out its `href`.
+
+<Example src="button/disabled.tsx" title="Disabled" />
 
 ## Props
 
 <PropsTable of="Button" />
+
+## Accessibility
+
+- A button’s text is its name. An icon-only button needs an `aria-label`.
+- The focus ring is drawn by Button itself, so it stays visible without the global reset.
+- Don’t disable a submit button to show that a form is incomplete; let it submit and explain the error next to the field.
