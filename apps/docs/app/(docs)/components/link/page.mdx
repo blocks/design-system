@@ -2,14 +2,35 @@ export const metadata = { title: 'Link' }
 
 # Link
 
-A text link in the accent color. Pass a router’s link component as `as` to keep client-side navigation.
+A text link in the accent color. Link is Text rendered as an `<a>`: it takes every anchor attribute, a `ref`, and Text’s type props. Use [Button](/components/button) for actions; use Link for navigation.
 
 ```tsx
 import { Link } from '@blocks/design-system'
 ```
 
+## Usage
+
+<Example src="link/inline.tsx" title="Links in a sentence" />
+
+## Router links
+
+Pass your router’s link component as `as` to keep client-side navigation and prefetching with the same styles. The package never imports a router: here `next/link` comes from the app.
+
 <Example src="link/related-pages.tsx" title="Related pages" />
+
+```tsx
+import { Link } from '@blocks/design-system'
+import NextLink from 'next/link'
+
+<Link as={NextLink} href="/components/grid">Grid</Link>
+```
 
 ## Props
 
 <PropsTable of="Link" />
+
+## Accessibility
+
+- Link text should make sense out of context, since screen readers can list a page’s links. Avoid “click here”.
+- The browser’s focus ring shows on keyboard focus; the optional reset draws it in the focus-ring color.
+- Don’t rely on color alone inside body text: the default underline keeps links distinguishable.
