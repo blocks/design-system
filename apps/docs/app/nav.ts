@@ -75,6 +75,7 @@ export const nav: NavSection[] = [
           { title: 'Popover', href: '/components/popover' },
           { title: 'Tooltip', href: '/components/tooltip' },
           { title: 'Menu', href: '/components/menu' },
+          { title: 'Toast and Toaster', href: '/components/toast' },
         ],
       },
       {

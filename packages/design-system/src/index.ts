@@ -147,6 +147,23 @@ export type {
   MenuTriggerProps,
 } from "./components/menu/menu.js";
 
+// Toasts ("use client" modules: call the helpers from client code)
+export {
+  toast,
+  toastDismiss,
+  toastError,
+  toastInfo,
+  toastLoading,
+  toastManager,
+  toastPromise,
+  toasts,
+  toastSuccess,
+  toastUpdate,
+  toastWarning,
+} from "./components/toast/toast.js";
+export type { ToastOptions, ToastType } from "./components/toast/toast.js";
+export { Toaster } from "./components/toast/toaster.js";
+
 // Data
 export {
   Table,

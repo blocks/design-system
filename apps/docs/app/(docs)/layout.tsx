@@ -1,3 +1,4 @@
+import { Toaster } from '@blocks/design-system'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <Pager />
           </main>
         </div>
+        <Toaster />
       </body>
     </html>
   )
