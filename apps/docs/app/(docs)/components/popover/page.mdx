@@ -2,13 +2,29 @@ export const metadata = { title: 'Popover' }
 
 # Popover
 
-A non-modal panel anchored to its trigger, on Base UI Popover.
+A non-modal panel anchored to its trigger, on Base UI Popover: extra detail or a few controls next to the thing they describe. The page stays usable behind it. Use Modal for a task that needs the reader’s full attention, and Tooltip for a short label.
 
 ```tsx
 import { Popover, PopoverClose, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from '@blocks/design-system'
 ```
 
+From a Server Component, import the parts by name; client-authored code can use `Popover.Trigger` and the rest.
+
+## Usage
+
+`PopoverTitle` names the popover and `PopoverDescription` describes it. `side`, `align` and `sideOffset` on `PopoverContent` place it; it flips to stay in the viewport.
+
+<Example src="popover/named-parts.tsx" title="A definition" />
+
+## Themes and portals
+
+The popover renders at the end of `document.body`. Inside a subtree with its own `data-ds-theme`, pass `container` with an element in that subtree. Each Popover keeps its own open state.
+
 <Example src="popover/station-details.tsx" title="Station details" />
+
+## Dismissal
+
+Escape, a click outside, or a `PopoverClose` closes the popover, and focus returns to its trigger.
 
 ## Props
 
@@ -23,3 +39,9 @@ import { Popover, PopoverClose, PopoverContent, PopoverDescription, PopoverTitle
 <PropsTable of="PopoverDescription" />
 
 <PropsTable of="PopoverClose" />
+
+## Accessibility
+
+- Give every popover a `PopoverTitle`; it is announced as the dialog’s name when it opens.
+- The trigger is a button that announces whether the popover is expanded.
+- Keep content short. Don’t hide information people need to finish a task inside a popover.
