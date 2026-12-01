@@ -14,7 +14,10 @@
       "types": "./dist/tokens/index.d.ts",
       "default": "./dist/tokens/index.js"
     },
-    "./tokens.css": "./dist/tokens.css"
+    "./tokens.css": "./dist/tokens.css",
+    "./reset.css": "./dist/reset.css",
+    "./fonts/geist.css": "./dist/fonts/geist.css",
+    "./fonts/*": "./dist/fonts/*"
   },
   "scripts": {
     "build": "bun scripts/build.ts",

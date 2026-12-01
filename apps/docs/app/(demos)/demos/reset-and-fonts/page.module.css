@@ -1,0 +1,14 @@
+.pulse {
+  width: var(--ds-space-lg);
+  height: var(--ds-space-lg);
+  border-radius: var(--ds-border-radius-circle);
+  background-color: var(--ds-color-accent);
+  transition: opacity var(--ds-duration-slow) var(--ds-easing-standard);
+  animation: pulse 1s var(--ds-easing-standard) infinite alternate;
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.4;
+  }
+}

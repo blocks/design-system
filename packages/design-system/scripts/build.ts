@@ -4,7 +4,7 @@
  * directive. Declarations come from tsc.
  */
 import { $ } from "bun";
-import { copyFileSync, mkdirSync, rmSync } from "node:fs";
+import { copyFileSync, cpSync, mkdirSync, rmSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import esbuild from "esbuild";
 
@@ -29,5 +29,9 @@ await esbuild.build({
 });
 
 copyFileSync("src/generated/tokens.css", "dist/tokens.css");
+copyFileSync("src/styles/reset.css", "dist/reset.css");
+// geist.css names its font files relative to itself.
+cpSync("src/fonts", "dist/fonts", { recursive: true });
+copyFileSync("src/generated/geist.css", "dist/fonts/geist.css");
 await $`tsc -p tsconfig.build.json`;
 console.log("Built dist/");

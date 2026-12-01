@@ -165,7 +165,8 @@ function renameFamilies(value: string, names: Record<string, string>) {
   );
 }
 
-function renderFontFace(face: FontFaceDefinition, options: TokenCssOptions) {
+/** One `@font-face` rule, with family renaming and `assetBaseUrl` applied. */
+export function renderFontFace(face: FontFaceDefinition, options: TokenCssOptions = {}) {
   const names = options.fontFamilyNames ?? {};
   const base = options.assetBaseUrl;
   const lines = [`font-family: "${names[face.family] ?? face.family}";`];

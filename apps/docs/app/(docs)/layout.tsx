@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
-import { Pager } from '../components/pager'
-import { SiteNav } from '../components/site-nav'
+import { Pager } from '../../components/pager'
+import { SiteNav } from '../../components/site-nav'
 import '@blocks/design-system/tokens.css'
-import './globals.css'
+import '../globals.css'
 
 export const metadata: Metadata = {
   title: { default: 'Blocks Design System', template: '%s · Blocks Design System' },

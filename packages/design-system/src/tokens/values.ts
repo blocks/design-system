@@ -123,6 +123,8 @@ export const zIndices = {
 } as const;
 
 export const durations = {
+  /** What reduced-motion users get: effectively no animation (from Snotel). */
+  instant: "1ms",
   fast: "100ms",
   normal: "200ms",
   slow: "300ms",

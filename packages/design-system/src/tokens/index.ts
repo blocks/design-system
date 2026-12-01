@@ -9,7 +9,11 @@ export {
   cssVarPrefixes,
   customMediaQueries,
   darkCustomProperties,
+  renderFontFace,
   renderCustomMediaCss,
   renderTokensCss,
+  themes,
   tokenCustomProperties,
 } from "./css.js";
+export type { FontFaceDefinition, Theme, TokenCssOptions } from "./css.js";
+export { geistFontFaces, geistFonts } from "./fonts.js";
