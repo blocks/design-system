@@ -75,6 +75,15 @@ export type {
 // Navigation
 export { Link } from "./components/link/link.js";
 export type { LinkProps } from "./components/link/link.js";
+export { Breadcrumb, BreadcrumbItem, BreadcrumbRoot } from "./components/navigation/breadcrumb.js";
+export type { BreadcrumbItemProps, BreadcrumbRootProps } from "./components/navigation/breadcrumb.js";
+export { Sidebar, SidebarDivider, SidebarItem, SidebarRoot, SidebarSection } from "./components/navigation/sidebar.js";
+export type {
+  SidebarDividerProps,
+  SidebarItemProps,
+  SidebarRootProps,
+  SidebarSectionProps,
+} from "./components/navigation/sidebar.js";
 // Tabs is a "use client" module: import its parts by name from a Server Component.
 export { Tabs, TabsList, TabsPanel, TabsTab } from "./components/tabs/tabs.js";
 export type { TabsListProps, TabsPanelProps, TabsProps, TabsTabProps } from "./components/tabs/tabs.js";

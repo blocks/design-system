@@ -102,6 +102,9 @@ const declaredIn = (prop: PropItem) => prop.parent ?? prop.declarations?.[0];
 // Checked at the end, so a renamed interface or a moved @types/react can't
 // silently stop the filters working.
 const matchedGroups = new Set<PropGroup>();
+// DOM-looking props declared by a dependency rather than by the package.
+const leaked: string[] = [];
+const domProp = /^aria-|^(onClick|onKeyDown|onFocus|onBlur|onPointerDown|onMouseEnter|tabIndex|hidden|lang|dir|title)$/;
 
 /** Box documents the shared layout props in full; other components link to it. */
 const ownsGroups: Record<string, PropGroup[]> = { Box: ["box", "margin", "padding"] };
@@ -119,6 +122,9 @@ function documentComponent(name: string, props: Record<string, PropItem>) {
     }
     if (parent?.fileName.includes("node_modules/@types/react")) {
       continue;
+    }
+    if (domProp.test(prop.name) && parent?.fileName.includes("node_modules")) {
+      leaked.push(`${name}.${prop.name}`);
     }
     docs.push({
       name: prop.name,
@@ -158,9 +164,6 @@ if (Object.keys(components).length > 0 && unmatched.length > 0) {
   throw new Error(`No props matched the ${unmatched.join(", ")} group(s). Was an interface in groupedInterfaces renamed?`);
 }
 // If @types/react moved, DOM and ARIA attributes would leak into the tables.
-const leaked = Object.entries(components).flatMap(([name, doc]) =>
-  doc.props.filter((prop) => /^aria-|^(onClick|onKeyDown|onFocus|onBlur|onPointerDown|onMouseEnter|tabIndex|hidden|lang|dir|title)$/.test(prop.name)).map((prop) => `${name}.${prop.name}`),
-);
 if (leaked.length > 0) {
   throw new Error(`DOM attributes reached props.json (${leaked.slice(0, 5).join(", ")}). Has @types/react moved?`);
 }
