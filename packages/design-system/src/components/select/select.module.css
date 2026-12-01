@@ -40,7 +40,9 @@
 }
 
 .positioner {
-  z-index: var(--ds-z-dropdown);
+  /* The modal's layer: a popup opened inside a dialog mounts after it and so
+     stacks above it, while toasts stay on top. */
+  z-index: var(--ds-z-modal);
   outline: none;
 }
 
