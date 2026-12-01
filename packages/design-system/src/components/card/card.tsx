@@ -9,14 +9,16 @@ export type CardProps<T extends ElementType = "div"> = BoxProps<T> &
   BorderStyleProps &
   BorderRadiusProps;
 
-/** A Box with a subtle border, rounded corners and `md` padding. */
+/**
+ * A Box with a subtle border, rounded corners and `md` padding. `padding`
+ * replaces the default; `paddingX` and `paddingY` refine it.
+ */
 export const Card = <T extends ElementType = "div">({
   borderColor = "border-subtle",
   borderWidth = "sm",
   borderStyle = "solid",
   borderRadius = "md",
-  paddingX = "md",
-  paddingY = "md",
+  padding = "md",
   dangerouslySetClassName,
   ...rest
 }: CardProps<T>) => {
@@ -29,8 +31,7 @@ export const Card = <T extends ElementType = "div">({
 
   return (
     <Box
-      paddingX={paddingX}
-      paddingY={paddingY}
+      padding={padding}
       {...(rest as BoxProps<T>)}
       dangerouslySetClassName={clsx(
         borderStyleClass,
