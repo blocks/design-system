@@ -2,13 +2,35 @@ export const metadata = { title: 'Field' }
 
 # Field
 
-A form field that wires its label, control, description and error messages together with the right ids and `aria-*` attributes. Built on Base UI Field.
+A form field that wires its label, control, description and error messages together. Field generates the ids and sets `for`, `aria-describedby` and `aria-invalid`, so you don’t have to. Built on Base UI Field; use [Label and Input](/components/inputs) when you want to wire native controls yourself.
+
+## Import
+
+From a Server Component, import each part by name. In a `'use client'` file, `Field.Label`, `Field.Control`, `Field.Description` and `Field.Error` are the same parts.
 
 ```tsx
 import { Field, FieldControl, FieldDescription, FieldError, FieldLabel } from '@blocks/design-system'
 ```
 
+## Validation
+
+`FieldControl` keeps the native constraint attributes (`required`, `min`, `max`, `pattern`, `type`). Add a `FieldError` per constraint with `match` (`valueMissing`, `rangeOverflow`, `patternMismatch`, and so on), or one without `match` to show the browser’s own message.
+
+Base UI validates on submit only inside its `<Form>`. With a native form, set `validationMode="onBlur"` (or `"onChange"`) on Field so the message appears as the reader leaves the control; the browser still blocks an invalid submit.
+
 <Example src="field/station-elevation.tsx" title="Station elevation" />
+
+## Controlled, custom validation
+
+In client-authored code, control the value with `value` and `onValueChange`, and validate with `validate`, which returns the message or `null`. `render` swaps the input for another control, here a Textarea.
+
+<Example src="field/client-dot-api.tsx" title="Notes with a limit" />
+
+## Disabled
+
+`disabled` on Field disables the control and dims the label.
+
+<Example src="field/disabled-field.tsx" title="Disabled" />
 
 ## Props
 
@@ -21,3 +43,9 @@ import { Field, FieldControl, FieldDescription, FieldError, FieldLabel } from '@
 <PropsTable of="FieldDescription" />
 
 <PropsTable of="FieldError" />
+
+## Accessibility
+
+- The label, description and error are announced with the control. Keep errors specific: say what to change.
+- Errors appear only after the reader leaves the field or submits, not while they are still typing the first value.
+- Checkbox, Switch, RadioGroup and Select inside a Field join it automatically.
