@@ -196,6 +196,27 @@ export type {
   SidebarRootProps,
   SidebarSectionProps,
 } from "./components/navigation/sidebar.js";
+// AppLayout is a "use client" module: import its parts by name from a Server Component.
+export {
+  AppLayout,
+  AppLayoutContent,
+  AppLayoutMain,
+  AppLayoutProvider,
+  AppLayoutRoot,
+  AppLayoutSidebar,
+  AppLayoutTopBar,
+  useAppLayout,
+} from "./components/app-layout/app-layout.js";
+export type {
+  AppLayoutContentProps,
+  AppLayoutMainProps,
+  AppLayoutProviderProps,
+  AppLayoutRootProps,
+  AppLayoutSidebarProps,
+  AppLayoutTopBarProps,
+} from "./components/app-layout/app-layout.js";
+export { SidebarToggle } from "./components/app-layout/sidebar-toggle.js";
+export type { SidebarToggleProps } from "./components/app-layout/sidebar-toggle.js";
 // NavList is a "use client" module: import its parts by name from a Server Component.
 export { NavList, NavListGroup, NavListHeading, NavListItem, NavListSection } from "./components/nav-list/nav-list.js";
 export type {

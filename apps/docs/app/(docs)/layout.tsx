@@ -1,4 +1,13 @@
-import { Toaster } from '@blocks/design-system'
+import {
+  AppLayoutContent,
+  AppLayoutMain,
+  AppLayoutProvider,
+  AppLayoutRoot,
+  AppLayoutSidebar,
+  AppLayoutTopBar,
+  SidebarToggle,
+  Toaster,
+} from '@blocks/design-system'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
@@ -13,6 +22,8 @@ export const metadata: Metadata = {
   description: 'React components, design tokens and CSS for Blocks products.',
 }
 
+// The docs shell is the package's AppLayout. The page scrolls as a whole
+// (docs-shell), so anchors and Back restore the reader's place.
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
@@ -20,19 +31,28 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <header className="site-header">
-          <Link className="site-title" href="/">
-            Blocks Design System
-          </Link>
-          <SourceLink />
-        </header>
-        <div className="site-body">
-          <SiteNav />
-          <main id="main" tabIndex={-1}>
-            {children}
-            <Pager />
-          </main>
-        </div>
+        <AppLayoutProvider>
+          <AppLayoutRoot dangerouslySetClassName="docs-shell">
+            <AppLayoutTopBar dangerouslySetClassName="docs-topbar">
+              <SidebarToggle aria-label="Menu" />
+              <Link className="site-title" href="/">
+                Blocks Design System
+              </Link>
+              <SourceLink />
+            </AppLayoutTopBar>
+            <AppLayoutContent dangerouslySetClassName="docs-content">
+              <AppLayoutSidebar dangerouslySetClassName="docs-sidebar">
+                <SiteNav />
+              </AppLayoutSidebar>
+              <AppLayoutMain id="main" tabIndex={-1} dangerouslySetClassName="docs-main">
+                <div className="docs-article">
+                  {children}
+                  <Pager />
+                </div>
+              </AppLayoutMain>
+            </AppLayoutContent>
+          </AppLayoutRoot>
+        </AppLayoutProvider>
         <Toaster />
       </body>
     </html>

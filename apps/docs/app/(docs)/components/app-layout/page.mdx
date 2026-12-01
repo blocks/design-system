@@ -1,0 +1,31 @@
+export const metadata = { title: 'AppLayout and SidebarToggle' }
+
+# AppLayout and SidebarToggle
+
+The app shell: a top bar, a sidebar and the main area, with the sidebar’s open state shared by `SidebarToggle`. This site is built from it.
+
+```tsx
+import { AppLayoutProvider, AppLayoutRoot, AppLayoutSidebar, AppLayoutMain, SidebarToggle } from '@blocks/design-system'
+```
+
+<Source src="app-layout/app-shell.tsx" />
+
+<Source src="app-layout/client-shell.tsx" />
+
+<Example src="app-layout/sidebar-state.tsx" title="This site's sidebar" />
+
+## Props
+
+<PropsTable of="AppLayoutProvider" />
+
+<PropsTable of="AppLayoutRoot" />
+
+<PropsTable of="AppLayoutTopBar" />
+
+<PropsTable of="AppLayoutContent" />
+
+<PropsTable of="AppLayoutSidebar" />
+
+<PropsTable of="AppLayoutMain" />
+
+<PropsTable of="SidebarToggle" />

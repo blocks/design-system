@@ -45,6 +45,8 @@ test('a page without the opt-ins keeps system fonts and the browser focus ring',
   expect(fonts).toEqual([])
   expect(await style(page.locator('html'), '--ds-font-body')).toMatch(/^\s*system-ui/)
 
+  // Skip link, the Menu button, then the site title.
+  await page.keyboard.press('Tab')
   await page.keyboard.press('Tab')
   await page.keyboard.press('Tab')
   const title = page.getByRole('link', { name: 'Blocks Design System' })

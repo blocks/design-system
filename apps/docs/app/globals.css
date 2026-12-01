@@ -24,12 +24,59 @@ body {
   top: 0.5rem;
 }
 
-.site-header {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.75rem 1.5rem;
-  border-bottom: 1px solid color-mix(in srgb, CanvasText 15%, transparent);
+
+/* The AppLayout shell, scrolling as a page rather than inside its regions. */
+.docs-shell {
+  height: auto;
+  min-height: 100dvh;
+  overflow: visible;
+}
+
+.docs-topbar {
+  position: sticky;
+  top: 0;
+  gap: 0.75rem;
+}
+
+.docs-content {
+  overflow: visible;
+}
+
+.docs-main {
+  height: auto;
+  overflow: visible;
+  min-width: 0;
+}
+
+.docs-main:focus {
+  outline: none;
+}
+
+.docs-article {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 46rem;
+  padding: 1.5rem;
+}
+
+.docs-sidebar {
+  box-sizing: border-box;
+  padding: 0.5rem;
+}
+
+@media (width >= 48rem) {
+  .docs-sidebar {
+    position: sticky;
+    top: 4rem;
+    height: calc(100dvh - 4rem);
+  }
+}
+
+@media (width < 48rem) {
+  .docs-sidebar {
+    top: 4rem;
+    height: calc(100dvh - 4rem);
+  }
 }
 
 .source-link {
@@ -46,19 +93,9 @@ body {
   text-decoration: none;
 }
 
-.site-body {
-  display: grid;
-  grid-template-columns: 15rem minmax(0, 1fr);
-  gap: 2rem;
-  padding: 1.5rem;
-}
 
 
 
-main {
-  min-width: 0;
-  max-width: 46rem;
-}
 
 pre {
   overflow-x: auto;
@@ -72,17 +109,9 @@ code {
   font-size: 0.9em;
 }
 
-@media (width < 48rem) {
-  .site-body {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
 
 
 
-.site-nav-toggle {
-  display: none;
-}
 
 [data-heading-anchor] {
   color: inherit;
@@ -136,15 +165,6 @@ code {
   font-size: 0.75rem;
 }
 
-@media (width < 48rem) {
-  .site-nav-toggle {
-    display: inline-block;
-  }
-
-  .site-nav:not([data-open]) nav {
-    display: none;
-  }
-}
 
 .props-table {
   overflow-x: auto;

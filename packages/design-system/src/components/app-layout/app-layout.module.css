@@ -1,0 +1,129 @@
+/* The app shell fills the viewport and scrolls inside its regions, not the page.
+   Its parts size with border-box so they fit without the optional reset. */
+.root,
+.topBar,
+.sidebar,
+.main {
+  box-sizing: border-box;
+}
+
+.root {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.topBar {
+  height: var(--ds-space-xxl);
+  min-height: var(--ds-space-xxl);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--ds-space-md);
+  border-bottom: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  background-color: var(--ds-color-bg);
+  flex-shrink: 0;
+  z-index: var(--ds-z-sticky);
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: var(--ds-sidebar-width);
+  min-width: var(--ds-sidebar-width);
+  height: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-right: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  background-color: var(--ds-color-bg);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ds-color-border) transparent;
+  transition-property: transform, width, min-width, opacity;
+  transition-duration: var(--ds-duration-slow);
+  transition-timing-function: var(--ds-easing-standard);
+  flex-shrink: 0;
+}
+
+.sidebar.closed {
+  width: 0;
+  min-width: 0;
+  opacity: 0;
+  transform: translateX(-100%);
+  border-right: none;
+  /* Hidden once the slide finishes, so closed links leave the Tab order. */
+  visibility: hidden;
+  transition-property: transform, width, min-width, opacity, visibility;
+  transition-delay:
+    var(--ds-duration-instant), var(--ds-duration-instant), var(--ds-duration-instant),
+    var(--ds-duration-instant), var(--ds-duration-slow);
+}
+
+.sidebar.open {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.main {
+  flex: 1;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background-color: var(--ds-color-bg);
+}
+
+/* On small screens the sidebar slides over the content as a drawer */
+@media (--ds-below-md) {
+  .sidebar {
+    position: fixed;
+    left: 0;
+    z-index: var(--ds-z-drawer);
+    box-shadow: var(--ds-shadow-lg);
+  }
+
+  /* Keep the drawer full width and slide it out with the transform alone */
+  .sidebar.closed,
+  .sidebar.open:not([data-ready]) {
+    width: var(--ds-sidebar-width);
+    min-width: var(--ds-sidebar-width);
+    box-shadow: none;
+  }
+
+  /* Until the layout has measured the viewport, a narrow screen shows no drawer. */
+  .sidebar.open:not([data-ready]) {
+    opacity: 0;
+    transform: translateX(-100%);
+    visibility: hidden;
+  }
+}
+
+.sidebar,
+.main {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar {
+    transition: none;
+  }
+
+  .sidebar,
+  .main {
+    scroll-behavior: auto;
+  }
+}

@@ -84,6 +84,7 @@ export const nav: NavSection[] = [
           { title: 'Tabs', href: '/components/tabs' },
           { title: 'Breadcrumb and Sidebar', href: '/components/breadcrumb-and-sidebar' },
           { title: 'NavList', href: '/components/nav-list' },
+          { title: 'AppLayout and SidebarToggle', href: '/components/app-layout' },
         ],
       },
     ],
