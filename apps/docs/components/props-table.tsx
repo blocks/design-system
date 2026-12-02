@@ -1,7 +1,7 @@
 import props from '@blocks/design-system/props.json'
 import Link from 'next/link'
 
-interface PropDoc {
+export interface PropDoc {
   name: string
   type: string
   default?: string
@@ -9,15 +9,16 @@ interface PropDoc {
   description: string
 }
 
-interface ComponentDoc {
+export interface ComponentDoc {
   description: string
   props: PropDoc[]
   groups: string[]
 }
 
-const all = props as Record<string, ComponentDoc>
+export const all = props as Record<string, ComponentDoc>
 
-const groups: Record<string, { label: string; href: string }> = {
+/** Where the props a component shares with Box are documented. */
+export const groups: Record<string, { label: string; href: string }> = {
   box: { label: 'Box layout props', href: '/components/box#props' },
   margin: { label: 'margin props', href: '/components/box#spacing' },
   padding: { label: 'padding props', href: '/components/box#spacing' },

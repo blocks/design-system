@@ -1,6 +1,7 @@
 import { cssVarName, type ScalarTokens, tokens } from '@blocks/design-system/tokens'
 
-const categories: { key: keyof ScalarTokens; title: string }[] = [
+/** The scalar token categories, in the order the Tokens page shows them. */
+export const categories: { key: keyof ScalarTokens; title: string }[] = [
   { key: 'space', title: 'Space (px)' },
   { key: 'fontSizes', title: 'Font sizes (px)' },
   { key: 'fontWeights', title: 'Font weights' },

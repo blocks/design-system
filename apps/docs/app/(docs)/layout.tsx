@@ -14,12 +14,14 @@ import type { ReactNode } from 'react'
 import { Pager } from '../../components/pager'
 import { SiteNav } from '../../components/site-nav'
 import { SourceLink } from '../../components/source-link'
+import { siteDescription, siteTitle, siteUrl } from '../../site'
 import '@blocks/design-system/styles.css'
 import '../globals.css'
 
 export const metadata: Metadata = {
-  title: { default: 'Blocks Design System', template: '%s · Blocks Design System' },
-  description: 'React components, design tokens and CSS for Blocks products.',
+  metadataBase: siteUrl,
+  title: { default: siteTitle, template: `%s · ${siteTitle}` },
+  description: siteDescription,
 }
 
 // The docs shell is the package's AppLayout. The page scrolls as a whole

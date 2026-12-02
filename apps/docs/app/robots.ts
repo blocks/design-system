@@ -1,8 +1,7 @@
 import type { MetadataRoute } from 'next'
-
-// Set DOCS_ORIGIN to the deployed address when the docs are deployed.
-const origin = process.env.DOCS_ORIGIN ?? 'http://localhost:4310'
+import { markdownHandlerPath } from '../agents/routes'
+import { absoluteUrl } from '../site'
 
 export default function robots(): MetadataRoute.Robots {
-  return { rules: [{ userAgent: '*', allow: '/', disallow: '/demos/' }], sitemap: `${origin}/sitemap.xml` }
+  return { rules: [{ userAgent: '*', allow: '/', disallow: ['/demos/', `${markdownHandlerPath}/`] }], sitemap: absoluteUrl('/sitemap.xml') }
 }
