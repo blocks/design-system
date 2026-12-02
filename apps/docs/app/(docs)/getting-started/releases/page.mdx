@@ -31,7 +31,7 @@ shasum -a 256 .pack/blocks-design-system-*.tgz
 `.pack/pack.json` records the version, the tarball’s SHA-256, the Git SHA it was packed from (and whether the tree was clean), its file list and the measured footprint. Builds are reproducible: packing the same revision again gives the same digest. Share the tarball with its digest and Git SHA, and install it by path:
 
 ```sh
-bun add ./blocks-design-system-0.1.0-rc.0.tgz react react-dom
+bun add ./blocks-design-system-0.0.0.tgz react react-dom
 ```
 
 ## The docs from the same revision

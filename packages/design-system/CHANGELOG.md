@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.1.0-rc.0
+## Unreleased
 
-The first release candidate of `@blocks/design-system`, extracted from June’s design system with Snotel’s reset, Fundfolio’s Table and Board’s CSS-only use.
+The first release of `@blocks/design-system`, extracted from June’s design system with Snotel’s reset, Fundfolio’s Table and Board’s CSS-only use.
 
 ### Entry points
 

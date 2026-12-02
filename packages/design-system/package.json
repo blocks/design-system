@@ -1,6 +1,6 @@
 {
   "name": "@blocks/design-system",
-  "version": "0.1.0-rc.0",
+  "version": "0.0.0",
   "description": "Blocks Design System: React components, design tokens and CSS.",
   "license": "MIT",
   "type": "module",
