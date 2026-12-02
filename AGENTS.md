@@ -36,7 +36,7 @@ While iterating, narrow the browser run: `bun run e2e --grep "phone"`. Before a 
 
 ## Releasing
 
-Pack a release candidate only from a clean checkout of a revision that passed `bun run verify`, then `bun run pack`; record the tarball's SHA-256 and Git SHA from `.pack/pack.json` with the release. Keep `packages/design-system/CHANGELOG.md` current. Registry publication and docs deployment are separate steps.
+Pack a release candidate only from a clean checkout of a revision that passed `bun run verify`, then `bun run pack`; record the tarball's SHA-256 and Git SHA from `.pack/pack.json` with the release. Keep `packages/design-system/CHANGELOG.md` current: notes for the next version go under `## Unreleased`. `make release [patch|minor|major]` (default patch) runs the whole publication from an up-to-date, clean `main`: it bumps the version and dates the changelog in a release commit, runs `bun run verify` and `bun run pack` on it, tags `vX.Y.Z` with the tarball SHA-256 and Git SHA, pushes the commit and tag to `main`, and publishes that tarball to npm. Docs deployment is a separate step.
 
 ## Adding a component
 
