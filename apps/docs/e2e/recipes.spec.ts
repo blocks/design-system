@@ -1,8 +1,8 @@
-import { followDocsLink } from './docs-nav'
+import { enterDocs, followDocsLink } from './docs-nav'
 import { expect, test } from '@playwright/test'
 
 test('edit Board preferences from the recipe', async ({ page }) => {
-  await page.goto('/')
+  await enterDocs(page)
   await followDocsLink(page, 'Board item edit')
   await expect(page).toHaveURL('/recipes/board-item-edit')
   const item = page.getByRole('article', { name: 'Write release notes' })
@@ -94,7 +94,7 @@ test('inspect a setting in a themed panel', async ({ page }) => {
 })
 
 test('the migration guide maps old June URLs', async ({ page }) => {
-  await page.goto('/')
+  await enterDocs(page)
   await followDocsLink(page, 'Migration')
   await expect(page.getByRole('heading', { level: 1, name: 'Migration' })).toBeVisible()
   const urls = page.getByRole('table').filter({ hasText: '/design-system/layout/box' })

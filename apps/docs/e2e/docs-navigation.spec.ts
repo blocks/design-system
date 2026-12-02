@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { pages } from '../app/nav'
+import { enterDocs } from './docs-nav'
 
 test('a reader finds an example, reads its source and returns', async ({ page }) => {
   await page.goto('/getting-started/installation')
@@ -44,10 +45,11 @@ test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 } })
 
   test('the menu opens the docs navigation and closes after a link', async ({ page }) => {
-    await page.goto('/')
+    await enterDocs(page)
     const menu = page.getByRole('button', { name: 'Menu' })
     const docsNav = page.getByRole('navigation', { name: 'Documentation' })
     await expect(docsNav).toBeHidden()
+    await expect(menu).toHaveAttribute('aria-expanded', 'false')
     await menu.focus()
     await page.keyboard.press('Enter')
     await expect(menu).toHaveAttribute('aria-expanded', 'true')

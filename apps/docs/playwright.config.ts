@@ -21,6 +21,8 @@ const crossBrowser = [
   'measure.spec.ts',
   'table.spec.ts',
   'app-layout.spec.ts',
+  // The landing page: keyboard, responsive and its themed specimen
+  'home.spec.ts',
   // Themes, reset and fonts
   'themes.spec.ts',
   'reset-and-fonts.spec.ts',
