@@ -5,6 +5,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import type { ComponentType, CSSProperties } from 'react'
 import { preload } from 'react-dom'
+import { BlocksLogo } from '../../components/blocks-logo'
 import { AppearanceSpecimen } from '../../components/home/appearance-specimen'
 import {
   exampleFile,
@@ -25,20 +26,6 @@ export const metadata: Metadata = {
   alternates: { canonical: '/', types: { 'text/markdown': '/index.md' } },
 }
 
-function Logo() {
-  return (
-    <span className="logo-art" aria-hidden="true">
-      {[0, 1, 2].map((cube) => (
-        <i key={cube} className={`cube cube-${cube}`}>
-          <b />
-          <em />
-          <u />
-        </i>
-      ))}
-    </span>
-  )
-}
-
 function GithubIcon() {
   return (
     <svg aria-hidden="true" width="18" height="18" viewBox="0 0 16 16" fill="currentColor">
@@ -50,7 +37,7 @@ function GithubIcon() {
 function Brand() {
   return (
     <Link href="/" className="brand" aria-label="Blocks Design System home">
-      <Logo />
+      <BlocksLogo size={36} />
       <span>Blocks</span>
     </Link>
   )

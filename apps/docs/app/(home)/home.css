@@ -123,52 +123,9 @@
   line-height: 1;
 }
 
-:where(.home) .logo-art {
-  width: 32px;
-  height: 35px;
-  position: relative;
-  display: inline-block;
-  flex: none;
-}
-
-:where(.home) .cube {
+:where(.home) .blocks-logo {
   display: block;
-  position: absolute;
-  width: 18px;
-  height: 20px;
-}
-
-:where(.home) .cube-0 {
-  left: 0;
-  top: 8px;
-}
-
-:where(.home) .cube-1 {
-  left: 13px;
-  top: 15px;
-}
-
-:where(.home) .cube-2 {
-  left: 13px;
-  top: 0;
-}
-
-:where(.home) .cube :is(b, em, u) {
-  background: var(--ink);
-  position: absolute;
-  inset: 0;
-}
-
-:where(.home) .cube b {
-  clip-path: polygon(50% 0, 97% 24%, 50% 48%, 3% 24%);
-}
-
-:where(.home) .cube em {
-  clip-path: polygon(0 28%, 47% 52%, 47% 100%, 0 76%);
-}
-
-:where(.home) .cube u {
-  clip-path: polygon(100% 28%, 53% 52%, 53% 100%, 100% 76%);
+  flex: none;
 }
 
 :where(.home) .brand-divider,
@@ -870,9 +827,9 @@
   font-size: 21px;
 }
 
-:where(.home) .footer-brand .logo-art {
-  transform: scale(0.78);
-  margin-inline: -3px;
+:where(.home) .footer-brand .blocks-logo {
+  width: 28px;
+  height: 28px;
 }
 
 :where(.home) .footer-repo {

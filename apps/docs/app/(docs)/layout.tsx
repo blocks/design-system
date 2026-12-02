@@ -11,6 +11,7 @@ import {
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
+import { BlocksLogo } from '../../components/blocks-logo'
 import { Pager } from '../../components/pager'
 import { SiteNav } from '../../components/site-nav'
 import { SourceLink } from '../../components/source-link'
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <AppLayoutTopBar dangerouslySetClassName="docs-topbar">
               <SidebarToggle aria-label="Menu" />
               <Link className="site-title" href="/">
+                <BlocksLogo size={28} />
                 Blocks Design System
               </Link>
               <SourceLink />
