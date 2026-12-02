@@ -1,7 +1,7 @@
 import { expect, type Locator, type Page, test } from '@playwright/test'
 
 async function tabTo(page: Page, link: Locator) {
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i < 80; i++) {
     await page.keyboard.press('Tab')
     if (await link.evaluate((element) => element === document.activeElement)) return
   }

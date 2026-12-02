@@ -1,6 +1,7 @@
 import type { MDXComponents } from 'mdx/types'
 import Link from 'next/link'
 import type { ComponentPropsWithoutRef } from 'react'
+import { DocsUrl, McpSetup } from './components/agent-setup'
 import { Example, Source } from './components/example'
 import { PropsTable } from './components/props-table'
 import { ScalarTokenTables, SemanticColorTable } from './components/token-tables'
@@ -17,7 +18,16 @@ function Anchor({ href = '', ...props }: ComponentPropsWithoutRef<'a'>) {
   return <a href={href} {...props} />
 }
 
-const components: MDXComponents = { a: Anchor, Example, PropsTable, ScalarTokenTables, SemanticColorTable, Source }
+const components: MDXComponents = {
+  a: Anchor,
+  DocsUrl,
+  Example,
+  McpSetup,
+  PropsTable,
+  ScalarTokenTables,
+  SemanticColorTable,
+  Source,
+}
 
 export function useMDXComponents(): MDXComponents {
   return components

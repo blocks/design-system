@@ -30,6 +30,14 @@ export const nav: NavSection[] = [
     ],
   },
   {
+    title: 'Agents',
+    items: [
+      { title: 'Using the docs from an agent', href: '/agents' },
+      { title: 'Markdown and llms.txt', href: '/agents/markdown' },
+      { title: 'MCP server', href: '/agents/mcp' },
+    ],
+  },
+  {
     title: 'Foundations',
     items: [
       { title: 'Tokens', href: '/foundations/tokens' },

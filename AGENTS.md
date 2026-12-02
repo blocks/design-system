@@ -49,6 +49,7 @@ Follow `.agents/skills/component/SKILL.md`: implementation with a live example, 
 - Interactive callbacks belong in a client-authored caller. Generic native components stay usable from either environment.
 - Source directories under `src/components/<family>/` hold a family's implementation, CSS Module and types together. Package source never imports through the root index.
 - Docs examples import from `@blocks/design-system` only, and a displayed snippet is read from the same file that renders the live example.
+- Every docs page is also Markdown for agents (`/llms.txt`, `.md` URLs, the `/mcp` server), generated from its MDX by `apps/docs/agents`. A component used in docs MDX needs a Markdown form in `apps/docs/agents/components.ts`, or the build fails.
 
 ## Testing
 

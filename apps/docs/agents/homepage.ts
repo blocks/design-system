@@ -12,7 +12,7 @@ export function homepageMarkdown(link: (href: string) => string): string {
   return [
     `# ${siteTitle}`,
     'One React component library, a CSS-only token distribution and this reference. Every component is imported from `@blocks/design-system`.',
-    `[Install the package](${link('/getting-started/installation')}) to start.`,
+    `[Install the package](${link('/getting-started/installation')}) to start. Agents: read [Using the docs from an agent](${link('/agents')}).`,
     '## Docs',
     indexSections.map((section) => `- ${section.title}: ${section.items.map((item) => `[${item.title}](${link(item.href)})`).join(', ')}`).join('\n'),
     '## For agents',

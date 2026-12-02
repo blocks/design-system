@@ -5,6 +5,8 @@ import type { RootContent } from 'mdast'
 import { toString as textOf } from 'mdast-util-to-string'
 import { all as propDocs, groups } from '../components/props-table'
 import { categories } from '../components/token-tables'
+import { absoluteUrl } from '../site'
+import { mcpSetups } from './setup'
 
 /** The parts of an MDX JSX element this module reads. */
 export interface JsxElement {
@@ -147,6 +149,14 @@ export function jsxMarkdown(node: JsxElement, link: (href: string) => string): s
       return scalarTokensMarkdown()
     case 'SemanticColorTable':
       return semanticColorsMarkdown()
+    case 'DocsUrl': {
+      const url = absoluteUrl(requiredAttribute(node, 'path'))
+      return `[${url}](${url})`
+    }
+    case 'McpSetup':
+      return mcpSetups()
+        .map(({ client, file, language, code: text }) => `${client}${file ? `, in ${code(file)}` : ''}:\n\n\`\`\`${language}\n${text}\n\`\`\``)
+        .join('\n\n')
     case 'kbd':
       // Inline HTML is Markdown too.
       return `<kbd>${textOf(node as Parameters<typeof textOf>[0])}</kbd>`

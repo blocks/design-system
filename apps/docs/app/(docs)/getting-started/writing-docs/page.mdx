@@ -17,3 +17,11 @@ An example is a file under `apps/docs/examples` that default-exports one compone
 - Import from `@blocks/design-system`, never from package source paths.
 - Add `"use client"` when the example uses state, effects or the dot API of a client component. Named parts work from a Server Component.
 - Keep each file to one idea, with realistic content.
+
+## Agents read the same page
+
+Every page is also served as Markdown, listed in `llms.txt` and readable through the docs’ MCP server; see [Using the docs from an agent](/agents). The Markdown is the page’s own MDX with each component replaced by a fixed form, so:
+
+- Give the page a `description` in its metadata, or open it with a paragraph that says what it’s for. `llms.txt` and the HTML `<head>` both use it.
+- A new MDX component needs a Markdown form in `apps/docs/agents/components.ts`. Without one, the docs build fails rather than leaving it out of the Markdown.
+- Write `{expressions}` in code, not in prose: they have no Markdown form either.

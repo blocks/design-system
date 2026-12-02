@@ -14,7 +14,8 @@ export default function Home() {
         component is imported from <code>@blocks/design-system</code>.
       </p>
       <p>
-        <Link href="/getting-started/installation">Install the package</Link> to start.
+        <Link href="/getting-started/installation">Install the package</Link> to start. Agents: read{' '}
+        <Link href="/agents">Using the docs from an agent</Link>.
       </p>
     </article>
   )
