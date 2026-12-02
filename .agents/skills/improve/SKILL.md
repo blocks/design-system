@@ -59,7 +59,7 @@ Prove that the change is safe and worthwhile.
 - Confirm the original source of complexity was actually reduced.
 - Reconsider or revert changes that aren't demonstrably better.
 
-For implementation work, link the relevant GitHub issue and follow the [ship skill](../ship/SKILL.md) to land the locally verified commit stack directly on `main`.
+For implementation work, link the relevant GitHub issue and follow the [ship-it skill](../ship-it/SKILL.md) to land the locally verified commit stack directly on `main`.
 
 Summarize what was improved, why it matters, and how it was verified.
 

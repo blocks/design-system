@@ -1,9 +1,9 @@
 ---
-name: ship
+name: ship-it
 description: Verify and push a local commit stack directly to main, then close its GitHub issues. Use when shipping an implemented change or finishing pickup.
 ---
 
-# Ship
+# Ship it
 
 1. Fetch `origin/main`. Check the working tree is clean. Compare `git log --oneline origin/main..HEAD` and `git diff origin/main...HEAD` to the issue scope. Every outgoing commit must belong to this stack.
 2. If main advanced, rebase the local stack onto the fetched tip and resolve conflicts. Review the resulting range, fix material findings, and repeat the review for any fixes.

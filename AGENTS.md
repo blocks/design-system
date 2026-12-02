@@ -57,4 +57,4 @@ Playwright is the only test runner. Journeys run against production builds and d
 
 ## Shipping loop
 
-Work on one local stack based on the latest `origin/main`. Each runbook row is one commit (component families take three: implementation with a live example, browser journey, reference docs). Put the row ID and the donor SHA/path in the commit body. Keep commits local until the milestone is complete, review the range with the review skill, run the full verification on the final SHA, then push the stack with `git push origin HEAD:refs/heads/main` as described in `.agents/skills/ship/SKILL.md`. Keep `README.md` to one line.
+Work on one local stack based on the latest `origin/main`. Each runbook row is one commit (component families take three: implementation with a live example, browser journey, reference docs). Put the row ID and the donor SHA/path in the commit body. Keep commits local until the milestone is complete, review the range with the review skill, run the full verification on the final SHA, then push the stack with `git push origin HEAD:refs/heads/main` as described in `.agents/skills/ship-it/SKILL.md`. Keep `README.md` to one line.

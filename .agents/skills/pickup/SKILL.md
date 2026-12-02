@@ -81,4 +81,4 @@ Address substantiated findings with code or evidence. Fixes made in response to 
 
 ## 6. Ship the stack
 
-Follow the sibling [ship skill](../ship/SKILL.md) to push the complete, verified stack directly to `main` and close the completed GitHub issues. An explicit request for a PR or draft changes the destination for that task.
+Follow the sibling [ship-it skill](../ship-it/SKILL.md) to push the complete, verified stack directly to `main` and close the completed GitHub issues. An explicit request for a PR or draft changes the destination for that task.
