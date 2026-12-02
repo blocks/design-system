@@ -43,9 +43,11 @@ test('a reader finds tokens, layout and composition guidance', async ({ page }) 
   await expect(colors.getByRole('row', { name: /--ds-color-focus-ring indigo-9 indigo-dark-9/ })).toBeVisible()
 
   await followDocsLink(page, 'Responsive layout')
-  const readings = page.getByLabel('Readings')
-  const tops = await readings.locator('> *').evaluateAll((cells) => cells.map((cell) => Math.round(cell.getBoundingClientRect().top)))
-  expect(new Set(tops).size).toBe(1) // four columns from lg
+  const cells = page.getByLabel('Readings').locator('> *')
+  await expect(cells).toHaveCount(4)
+  // Four columns from lg: every reading on one row.
+  const rows = () => cells.evaluateAll((items) => new Set(items.map((item) => Math.round(item.getBoundingClientRect().top))).size)
+  await expect.poll(rows).toBe(1)
 
   await followDocsLink(page, 'Style helpers')
   const raw = page.getByRole('figure', { name: 'Raw reading' })
