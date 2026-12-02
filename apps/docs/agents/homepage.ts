@@ -1,18 +1,27 @@
+import { exampleFile, exampleSource, installCommands, links, quickStartIntro, references, tagline } from '../components/home/content'
 import { absoluteUrl, siteTitle } from '../site'
 import { agentResources } from './resources'
 import { indexSections } from './routes'
 
 /**
  * The homepage as Markdown: a short entry point for an agent handed only the
- * docs' address. It says what the homepage says, then lists the docs by
- * section and the agent interfaces, from the same nav and resource list the
- * indexes use.
+ * docs' address. It says what the homepage says, from the same content
+ * module, then lists the docs by section and the agent interfaces, from the
+ * same nav and resource list the indexes use.
  */
 export function homepageMarkdown(link: (href: string) => string): string {
   return [
     `# ${siteTitle}`,
-    'One React component library, a CSS-only token distribution and this reference. Every component is imported from `@blocks/design-system`.',
-    `[Install the package](${link('/getting-started/installation')}) to start. Agents: read [Using the docs from an agent](${link('/agents')}).`,
+    tagline,
+    '## Get started',
+    quickStartIntro,
+    `\`\`\`sh\n${installCommands.Bun}\n\`\`\``,
+    `With npm: \`${installCommands.npm}\`.`,
+    `\`${exampleFile}\`:`,
+    `\`\`\`tsx\n${exampleSource}\n\`\`\``,
+    `Read the [installation guide](${link(links.installation)}). Agents: read [Using the docs from an agent](${link(links.agents)}).`,
+    '## System index',
+    references.map((reference) => `- [${reference.title}](${link(reference.href)}): ${reference.description}`).join('\n'),
     '## Docs',
     indexSections.map((section) => `- ${section.title}: ${section.items.map((item) => `[${item.title}](${link(item.href)})`).join(', ')}`).join('\n'),
     '## For agents',
