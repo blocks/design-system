@@ -20,6 +20,9 @@
 #
 # Each step is also a target (make release-verify, ...). If publishing fails
 # after the push, fix the cause and run `make release-publish` to retry.
+# With npm two-factor auth, pass the code: make release OTP=123456 (or
+# make release-publish OTP=123456). Codes expire in about 30 seconds, so
+# for a full release prefer letting it stop and then retrying the publish.
 
 SHELL := /bin/bash
 
@@ -111,5 +114,5 @@ release-publish:
 	  echo "HEAD is not on $(REMOTE)/$(BRANCH). Push the release before publishing it."; exit 1; fi; \
 	if [ "$$(git rev-parse -q --verify "v$$v^{commit}")" != "$$(git rev-parse HEAD)" ]; then \
 	  echo "Tag v$$v does not point at HEAD."; exit 1; fi; \
-	npm publish "$$tarball" --access public && \
+	npm publish "$$tarball" --access public $(if $(OTP),--otp=$(OTP)) && \
 	echo "Published @blocks/design-system $$v from $$(git rev-parse --short HEAD) ($$tarball)"
