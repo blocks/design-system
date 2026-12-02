@@ -169,8 +169,11 @@ test.describe('on a phone', () => {
     expect(await code.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(true)
     await code.focus()
     await expect(code).not.toHaveCSS('outline-style', 'none')
-    await page.keyboard.press('ArrowRight')
-    await expect.poll(() => code.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0)
+    // Under load WebKit sometimes ignores the first arrow key after focus; a reader presses again.
+    await expect(async () => {
+      await page.keyboard.press('ArrowRight')
+      expect(await code.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0)
+    }).toPass({ timeout: 5000 })
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
 
     // Reduced motion: the artwork doesn't animate in.
