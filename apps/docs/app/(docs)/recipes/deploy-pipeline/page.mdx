@@ -1,0 +1,20 @@
+export const metadata = { title: 'Deploy pipeline', description: 'A CI/CD run with a commit header, a staged pipeline with status icons and durations, an expandable log, Retry, and a confirmed promotion to production.' }
+
+# Deploy pipeline
+
+A CI/CD run: the commit’s message, author, `Code` SHA and branch; four stages from build to production with a status icon and duration for each; a monospace log in a `Pre` for the selected stage; and Retry and Promote `Button`s, with a `Modal` to confirm before production. A `Spinner` marks the stage that’s running.
+
+<Example src="recipes/deploy-pipeline.tsx" title="Run #1,482" />
+
+## How it works
+
+- **It runs.** Retry restarts the failed Test stage; when it passes, the preview deploy starts on its own and production waits for approval. Promote asks first, then deploys and confirms with a toast. A timer stands in for the CI server, and the initial state is fixed so the page renders the same on the server and in the browser.
+- **Stages are disclosure buttons.** Each stage with a log is a `<button>` with `aria-expanded` that controls the single log panel; the log follows the stage that’s running. Stages without output yet are disabled. The open stage gets a heavier border in its own color: neutral, or red on the failed stage.
+- **Status has a shape and a word.** Passed, failed, waiting and needs-approval each have their own icon and label, and a running stage shows a spinner beside the word “Running”. The spinner in the stage is hidden from assistive technology so the state isn’t announced twice.
+- **It reflows.** A container query lays the stages out in a row with connectors when there’s room and as a vertical list on a phone, where the actions stack at full width. The log scrolls inside itself.
+
+## App-owned CSS
+
+The stage cards and connectors, status colors and the log’s line numbers.
+
+<Source src="recipes/deploy-pipeline.module.css" />

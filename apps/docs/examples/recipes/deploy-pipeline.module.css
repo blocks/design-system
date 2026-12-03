@@ -1,0 +1,215 @@
+.pipeline {
+  container-type: inline-size;
+}
+
+.meta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-sm);
+}
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--ds-space-lg) + var(--ds-space-md));
+  height: calc(var(--ds-space-lg) + var(--ds-space-md));
+  border-radius: var(--ds-border-radius-circle);
+  background-color: var(--ds-color-accent-subtle);
+  color: var(--ds-color-accent-text);
+  font-size: var(--ds-font-size-xxs);
+  font-weight: var(--ds-font-weight-semibold);
+}
+
+.sha {
+  padding: var(--ds-space-xxs) var(--ds-space-sm);
+  border-radius: var(--ds-border-radius-sm);
+  background-color: var(--ds-color-surface);
+}
+
+/* Stages read left to right with connectors between them; top to bottom on a phone. */
+.stages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+
+  &:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: calc(var(--ds-space-lg) + var(--ds-space-xs));
+    width: var(--ds-border-width-md);
+    height: var(--ds-space-lg);
+    background-color: var(--ds-color-border);
+  }
+
+  &[data-status="passed"]:not(:last-child)::after {
+    background-color: var(--ds-color-success);
+  }
+}
+
+@container (min-width: 34rem) {
+  .stages {
+    flex-direction: row;
+    gap: var(--ds-space-lg);
+  }
+
+  .stage:not(:last-child)::after {
+    top: 50%;
+    left: 100%;
+    width: var(--ds-space-lg);
+    height: var(--ds-border-width-md);
+  }
+}
+
+.stageButton {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-space-md);
+  width: 100%;
+  height: 100%;
+  padding: var(--ds-space-md) calc(var(--ds-space-md) + var(--ds-space-sm));
+  border: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-border-radius-md);
+  background-color: var(--ds-color-bg);
+  color: var(--ds-color-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background-color: var(--ds-color-surface-hover);
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+
+  /* The open stage gets a heavier border in its own color: neutral, or red when it failed. */
+  &[aria-expanded="true"] {
+    border-color: var(--ds-color-border-strong);
+    box-shadow: 0 0 0 var(--ds-border-width-sm) var(--ds-color-border-strong);
+  }
+
+  &:focus-visible {
+    outline: var(--ds-border-width-md) solid var(--ds-color-focus-ring);
+    outline-offset: var(--ds-border-width-md);
+  }
+
+  .stage[data-status="failed"] & {
+    border-color: color-mix(in srgb, var(--ds-color-danger) 50%, transparent);
+    background-color: var(--ds-color-danger-subtle);
+  }
+
+  .stage[data-status="failed"] &[aria-expanded="true"] {
+    border-color: var(--ds-color-danger);
+    box-shadow: 0 0 0 var(--ds-border-width-sm) var(--ds-color-danger);
+  }
+
+  .stage[data-status="waiting"] & {
+    border-style: dashed;
+  }
+}
+
+.stageText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.duration {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.icon {
+  flex-shrink: 0;
+  margin-top: var(--ds-space-xxs);
+
+  .stage[data-status="passed"] & {
+    color: var(--ds-color-success-text);
+  }
+
+  .stage[data-status="failed"] & {
+    color: var(--ds-color-danger-text);
+  }
+
+  .stage[data-status="approval"] & {
+    color: var(--ds-color-warning-text);
+  }
+
+  .stage[data-status="waiting"] & {
+    color: var(--ds-color-text-muted);
+  }
+}
+
+/* A quiet terminal: long lines and long logs scroll inside it, never the page. */
+.log {
+  max-height: 16rem;
+  padding: var(--ds-space-md) 0;
+  overflow: auto;
+  border: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-border-radius-md);
+  background-color: var(--ds-color-bg-subtle);
+  font-family: var(--ds-font-monospace);
+  font-size: var(--ds-font-size-code);
+  line-height: var(--ds-line-height-body);
+
+  & code {
+    display: block;
+    min-width: max-content;
+  }
+
+  &:focus-visible {
+    outline: var(--ds-border-width-md) solid var(--ds-color-focus-ring);
+    outline-offset: var(--ds-border-width-sm);
+  }
+}
+
+.logLine {
+  display: block;
+  padding-right: var(--ds-space-lg);
+
+  &[data-tone="command"] {
+    color: var(--ds-color-text-muted);
+  }
+
+  &[data-tone="error"] {
+    background-color: var(--ds-color-danger-subtle);
+    color: var(--ds-color-danger-text);
+  }
+}
+
+.lineNumber {
+  display: inline-block;
+  width: var(--ds-space-xl);
+  margin-right: var(--ds-space-md);
+  color: var(--ds-color-text-muted);
+  text-align: right;
+  user-select: none;
+  opacity: 0.6;
+}
+
+/* Actions sit at the end of a row; on a phone they stack at full width. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--ds-space-sm);
+}
+
+@container (max-width: 30rem) {
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

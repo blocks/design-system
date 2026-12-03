@@ -139,6 +139,7 @@ export const nav: NavSection[] = [
           { title: 'Month calendar', href: '/recipes/month-calendar' },
           { title: 'Kanban board', href: '/recipes/kanban-board' },
           { title: 'Search results', href: '/recipes/search-results' },
+          { title: 'Deploy pipeline', href: '/recipes/deploy-pipeline' },
         ],
       },
     ],
