@@ -1,0 +1,19 @@
+export const metadata = { title: 'Sign up', description: 'A create-account form whose password requirements tick off as you type, with a strength meter, a terms checkbox and validation on submit.' }
+
+# Sign up
+
+A create-account form built from `Field`, `Checkbox`, `Button` and `Link` in a `Card`. The password’s `Field.Description` holds a four-segment strength meter and a checklist of requirements that tick off as you type, including one that compares the password with the email above it.
+
+<Example src="recipes/sign-up.tsx" title="Create a Ledger account" />
+
+## How it works
+
+- **The checklist is the field’s description.** `Field.Description` renders a `<div>` here (`render={<div />}`), so the meter and the list are announced with the password input. Each requirement changes its icon and carries visually hidden “met” or “not met” text, so the state never depends on color.
+- **One source of truth.** The form is controlled, and errors are derived from its values once the reader has submitted: they appear all at once, then disappear as each field is fixed. After a failed submit, focus moves to the first invalid control.
+- **Strength is described, not just drawn.** The meter is decorative; the “Strength: Good” line beside it is a polite live region that updates only when the level changes.
+
+## App-owned CSS
+
+The strength meter and the requirement checklist.
+
+<Source src="recipes/sign-up.module.css" />

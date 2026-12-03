@@ -115,6 +115,7 @@ export const nav: NavSection[] = [
           { title: 'Board item edit', href: '/recipes/board-item-edit' },
           { title: 'Property inspector', href: '/recipes/property-inspector' },
           { title: 'Sign in', href: '/recipes/sign-in' },
+          { title: 'Sign up', href: '/recipes/sign-up' },
         ],
       },
       {

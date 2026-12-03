@@ -1,0 +1,72 @@
+/* The password strength meter and its requirement checklist. */
+
+.meter {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--ds-space-sm);
+  margin-top: var(--ds-space-xs);
+
+  & span {
+    height: var(--ds-space-sm);
+    background: var(--ds-color-border-subtle);
+    border-radius: var(--ds-border-radius-pill);
+    transition: background-color var(--ds-duration-normal) var(--ds-easing-standard);
+  }
+
+  /* Fill one segment per requirement met; the color follows the strength. */
+  &[data-strength="1"] span:nth-child(-n + 1),
+  &[data-strength="2"] span:nth-child(-n + 2) {
+    background: var(--ds-color-warning);
+  }
+
+  &[data-strength="3"] span:nth-child(-n + 3) {
+    background: var(--ds-color-accent);
+  }
+
+  &[data-strength="4"] span {
+    background: var(--ds-color-success);
+  }
+}
+
+.strength {
+  margin: var(--ds-space-sm) 0 0;
+
+  & strong {
+    color: var(--ds-color-text);
+    font-weight: var(--ds-font-weight-semibold);
+  }
+}
+
+.checklist {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: var(--ds-space-sm) var(--ds-space-lg);
+  margin: var(--ds-space-md) 0 0;
+  padding: 0;
+  list-style: none;
+
+  & li {
+    display: flex;
+    align-items: center;
+    gap: var(--ds-space-md);
+  }
+
+  & li[data-met] {
+    color: var(--ds-color-success-text);
+  }
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .meter span {
+    transition: none;
+  }
+}
