@@ -1,0 +1,22 @@
+export const metadata = { title: 'API keys', description: 'A table of API keys with masked secrets, scope badges and row actions, a create dialog with scope checkboxes and a secret shown only once.' }
+
+# API keys
+
+A workspace’s API keys in a `Table`: each row shows the name, a masked key in `Code`, its scopes as `Badge`s and when it was last used, with a `Menu` to copy the prefix, roll the secret or revoke the key. “Create key” opens a `Modal` with a name `Field` and scope `Checkbox`es, then shows the full key once with a copy button and a warning.
+
+<Example src="recipes/api-keys.tsx" title="API keys" />
+
+## How it works
+
+- **The secret appears once.** Creating or rolling a key generates the secret in the event handler, never during render, and shows it in its own dialog. The table keeps only the prefix.
+- **Destructive actions confirm.** Revoke opens a confirmation dialog that names the key. When the key is revoked its row and menu button disappear, so the dialog’s `finalFocus` sends focus to the section’s heading instead; Cancel returns focus to the menu button as usual.
+- **Dialogs don’t go blank while closing.** Each dialog’s open state is separate from its data, so its content stays put while it animates out.
+- **Scopes read without color.** Write scopes are tinted, but the scope names say what they allow. The masked key keeps its dots out of the accessibility tree and says “rest hidden” instead.
+- **One list, two layouts.** Below about 480px a container query swaps the table for a list of cards, each with the name, dates, masked key and scopes, and its actions `Menu` always in view. Both layouts share the same menu and badge components.
+- **Copy can fail.** `navigator.clipboard` is awaited, and a failure says how to copy by hand.
+
+## App-owned CSS
+
+The phone cards, the masked key, the warning and the one-time secret panel.
+
+<Source src="recipes/api-keys.module.css" />

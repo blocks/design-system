@@ -1,0 +1,105 @@
+/* The table and its phone cards, masked keys and the one-time secret panel. */
+
+.keys {
+  container-type: inline-size;
+}
+
+/* Contains the visually hidden text in its cells, so it scrolls with them. */
+.region {
+  position: relative;
+}
+
+/* Scope badges stay on one line in the table. */
+.region .badges {
+  flex-wrap: nowrap;
+}
+
+.masked {
+  padding-right: var(--ds-space-sm);
+  white-space: nowrap;
+}
+
+.cards {
+  display: none;
+  gap: var(--ds-space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: grid;
+  gap: var(--ds-space-sm);
+  padding: var(--ds-space-md) var(--ds-space-lg);
+  border: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-border-radius-md);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--ds-space-md);
+}
+
+/* Below about 480px each key becomes a card, with its actions always in view. */
+@container (max-width: 30rem) {
+  .region {
+    display: none;
+  }
+
+  .cards {
+    display: grid;
+  }
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.muted {
+  color: var(--ds-color-text-muted);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.warning {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-space-md);
+  padding: var(--ds-space-md) var(--ds-space-lg);
+  font-size: var(--ds-font-size-sm);
+  color: var(--ds-color-warning-text);
+  background: var(--ds-color-warning-subtle);
+  border-radius: var(--ds-border-radius-md);
+
+  & svg {
+    flex: none;
+    margin-top: var(--ds-space-xs);
+  }
+}
+
+.secret {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-md);
+  padding: var(--ds-space-sm) var(--ds-space-sm) var(--ds-space-sm) var(--ds-space-lg);
+  background: var(--ds-color-bg-subtle);
+  border: var(--ds-border-width-sm) solid var(--ds-color-border);
+  border-radius: var(--ds-border-radius-md);
+}
+
+/* The full key wraps anywhere rather than widening the dialog. */
+.secretText {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
