@@ -90,8 +90,6 @@
 :where(.home) .footer-repo,
 :where(.home) .plain-link,
 :where(.home) .hero-actions,
-:where(.home) .code-title,
-:where(.home) .code-title > span,
 :where(.home) .command-line,
 :where(.home) .section-head,
 :where(.home) .card-title,
@@ -255,21 +253,6 @@
 
 /* Copy controls */
 
-:where(.home) .copy-wrap {
-  display: inline-flex;
-  position: relative;
-}
-
-:where(.home) .copy-button {
-  background: transparent;
-  border: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  color: inherit;
-}
-
 :where(.home) .hero-install .copy-button {
   height: 43px;
   padding: 0 12px;
@@ -289,25 +272,6 @@
   font-size: 12px;
   letter-spacing: -0.04em;
   color: var(--ds-color-text);
-}
-
-:where(.home) .copy-state {
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 7px);
-  transform: translateX(-50%);
-  z-index: 5;
-  padding: 4px 8px;
-  background: var(--ink);
-  border-radius: var(--ds-border-radius-sm);
-  color: var(--ds-slate-1);
-  white-space: nowrap;
-  font-size: 12px;
-}
-
-:where(.home) .copy-state.empty {
-  padding: 0;
-  pointer-events: none;
 }
 
 /* Assembly studies */
@@ -726,13 +690,11 @@
   overflow-wrap: anywhere;
 }
 
-:where(.home) .command-line > .copy-wrap,
-:where(.home) .code-title > .copy-wrap {
+:where(.home) .command-line > .copy-wrap {
   margin-left: auto;
 }
 
-:where(.home) .command-line .copy-button,
-:where(.home) .code-title .copy-button {
+:where(.home) .command-line .copy-button {
   width: 31px;
   height: 31px;
 }
@@ -742,51 +704,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: 12px 28px;
-}
-
-:where(.home) .code-sample {
-  border-radius: var(--ds-border-radius-md);
-  background: var(--ds-slate-dark-2);
-  color: var(--ds-slate-dark-12);
-  min-width: 0;
-}
-
-:where(.home) .code-title {
-  padding: 10px 17px;
-  border-bottom: 1px solid var(--ds-slate-dark-5);
-  font: 13px var(--mono);
-  color: var(--ds-slate-dark-11);
-}
-
-:where(.home) .code-title > span {
-  gap: 9px;
-}
-
-:where(.home) .code-sample pre {
-  padding: 17px 21px 22px;
-  font: 13px / 1.65 var(--mono);
-  overflow-x: auto;
-  tab-size: 2;
-}
-
-:where(.home) .code-sample pre:focus-visible {
-  outline-offset: -3px;
-}
-
-:where(.home) .code-sample code {
-  font: inherit;
-}
-
-:where(.home) .keyword {
-  color: var(--ds-indigo-8);
-}
-
-:where(.home) .string {
-  color: var(--ds-green-dark-11);
-}
-
-:where(.home) .name {
-  color: var(--ds-indigo-5);
 }
 
 /* Footer */
@@ -938,9 +855,6 @@
   :where(.home) .quickstart {
     grid-template-columns: 1fr;
     gap: 24px;
-  }
-  :where(.home) .code-sample pre {
-    font-size: 13px;
   }
 }
 

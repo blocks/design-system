@@ -2,7 +2,7 @@
 
 import { Terminal } from 'lucide-react'
 import { useState } from 'react'
-import { CopyButton } from './copy-button'
+import { CopyButton } from '../copy-button'
 import { installCommands, type PackageManager } from './content'
 
 const managers = Object.keys(installCommands) as PackageManager[]

@@ -1,11 +1,12 @@
 import { Badge, Button, Heading, Stack } from '@blocks/design-system'
 import release from '@blocks/design-system/package.json'
-import { BookOpen, Bot, CodeXml, Terminal } from 'lucide-react'
+import { BookOpen, Bot, Terminal } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import type { ComponentType, CSSProperties } from 'react'
 import { preload } from 'react-dom'
 import { BlocksLogo } from '../../components/blocks-logo'
+import { CodeBlock } from '../../components/code-block'
 import { AppearanceSpecimen } from '../../components/home/appearance-specimen'
 import {
   exampleFile,
@@ -17,7 +18,7 @@ import {
   studies,
   tagline,
 } from '../../components/home/content'
-import { CopyButton } from '../../components/home/copy-button'
+import { CopyButton } from '../../components/copy-button'
 import { InstallCommand } from '../../components/home/install-command'
 import { Study } from '../../components/home/study'
 import { repositoryUrl } from '../../site'
@@ -91,23 +92,6 @@ const samples: Record<(typeof references)[number]['id'], ComponentType> = {
   color: ColorSample,
   type: TypeSample,
   components: AppearanceSpecimen,
-}
-
-const keywords = /^(import|from|export|function|return)$/
-const names = /^(Actions|Stack|Button)$/
-
-/** The example, tokenized for color only: every character is the copied source. */
-function Highlight({ code }: { code: string }) {
-  const fragments = code.split(/('.*?'|".*?"|\b(?:import|from|export|function|return)\b|\b(?:Actions|Stack|Button)\b)/g)
-  return (
-    <code id="example-source">
-      {fragments.map((part, i) => {
-        const kind = /^['"]/.test(part) ? 'string' : keywords.test(part) ? 'keyword' : names.test(part) ? 'name' : undefined
-        // biome-ignore lint/suspicious/noArrayIndexKey: a fixed, static split of the source
-        return kind ? <span key={i} className={kind}>{part}</span> : part
-      })}
-    </code>
-  )
 }
 
 export default function Home() {
@@ -204,19 +188,7 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <figure className="code-sample" aria-labelledby="example-file">
-            <figcaption className="code-title">
-              <span id="example-file">
-                <CodeXml size={17} aria-hidden />
-                {exampleFile}
-              </span>
-              <CopyButton label="Copy React example" value={exampleSource} selects="example-source" />
-            </figcaption>
-            {/* biome-ignore lint/a11y/noNoninteractiveTabindex: the example scrolls sideways on a phone, so the keyboard must reach it */}
-            <pre tabIndex={0}>
-              <Highlight code={exampleSource} />
-            </pre>
-          </figure>
+          <CodeBlock code={exampleSource} language="tsx" title={exampleFile} copyLabel="Copy React example" />
         </section>
       </main>
       <footer className="home-footer">

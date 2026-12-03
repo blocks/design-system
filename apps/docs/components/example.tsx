@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react'
+import { CodeBlock } from './code-block'
+import { languageOfFile } from './highlight'
 
 export interface ExampleProps {
   /** Path under apps/docs/examples. remark-example reads it. */
@@ -22,9 +24,7 @@ export function Example({ src, title, preview, source }: ExampleProps) {
       <div className="example-preview">{preview}</div>
       <details className="example-source">
         <summary>Source · {src}</summary>
-        <pre>
-          <code>{source}</code>
-        </pre>
+        <CodeBlock code={source ?? ''} language={languageOfFile(src)} title={src} />
       </details>
       {title && <figcaption>{title}</figcaption>}
     </figure>
@@ -33,12 +33,5 @@ export function Example({ src, title, preview, source }: ExampleProps) {
 
 /** The text of a file under apps/docs/examples. In MDX write `<Source src="themes/build.ts" />`. */
 export function Source({ src, source }: { src: string; source?: string }) {
-  return (
-    <figure className="example" aria-label={`Source: ${src}`}>
-      <figcaption>{src}</figcaption>
-      <pre>
-        <code>{source}</code>
-      </pre>
-    </figure>
-  )
+  return <CodeBlock className="docs-code" code={source ?? ''} language={languageOfFile(src)} title={src} label={`Source: ${src}`} />
 }

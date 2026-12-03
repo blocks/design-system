@@ -151,8 +151,12 @@ code {
   padding: 0.5rem 1rem;
 }
 
-.example-source pre {
-  margin: 0.5rem 0 0;
+.example-source > figure {
+  margin-top: 0.5rem;
+}
+
+.docs-code {
+  margin-block: 1.25rem;
 }
 
 .example figcaption {

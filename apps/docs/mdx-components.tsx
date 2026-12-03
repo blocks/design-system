@@ -1,7 +1,8 @@
 import type { MDXComponents } from 'mdx/types'
 import Link from 'next/link'
-import type { ComponentPropsWithoutRef } from 'react'
+import { type ComponentPropsWithoutRef, isValidElement, type ReactNode } from 'react'
 import { DocsUrl, McpSetup } from './components/agent-setup'
+import { CodeBlock } from './components/code-block'
 import { Example, Source } from './components/example'
 import { PropsTable } from './components/props-table'
 import { ScalarTokenTables, SemanticColorTable } from './components/token-tables'
@@ -18,8 +19,18 @@ function Anchor({ href = '', ...props }: ComponentPropsWithoutRef<'a'>) {
   return <a href={href} {...props} />
 }
 
+/** A fenced code block, on the same highlighted panel as the examples. */
+function Pre({ children, ...props }: ComponentPropsWithoutRef<'pre'>) {
+  if (isValidElement<{ className?: string; children?: ReactNode }>(children) && typeof children.props.children === 'string') {
+    const language = /language-(\S+)/.exec(children.props.className ?? '')?.[1]
+    return <CodeBlock className="docs-code" code={children.props.children.replace(/\n$/, '')} language={language} />
+  }
+  return <pre {...props}>{children}</pre>
+}
+
 const components: MDXComponents = {
   a: Anchor,
+  pre: Pre,
   DocsUrl,
   Example,
   McpSetup,

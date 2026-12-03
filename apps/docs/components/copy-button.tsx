@@ -1,7 +1,8 @@
 'use client'
 
 import { Check, Copy } from 'lucide-react'
-import { type ReactNode, useEffect, useRef, useState } from 'react'
+import { type MouseEvent, type ReactNode, useEffect, useRef, useState } from 'react'
+import './copy-button.css'
 
 type CopyState = 'idle' | 'copied' | 'manual'
 
@@ -13,8 +14,8 @@ const messages: Record<CopyState, string> = {
 
 /**
  * Copies `value` and announces the result. When the clipboard refuses, it
- * selects the displayed text (`selects`, an element ID) so the reader can copy
- * it by hand.
+ * selects the displayed text so the reader can copy it by hand: the element
+ * `selects` names, or else the code in the button's figure.
  */
 export function CopyButton({
   value,
@@ -25,7 +26,7 @@ export function CopyButton({
 }: {
   value: string
   label: string
-  selects: string
+  selects?: string
   className?: string
   children?: ReactNode
 }) {
@@ -33,14 +34,15 @@ export function CopyButton({
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
   useEffect(() => () => clearTimeout(timer.current), [])
 
-  async function copy() {
+  async function copy(event: MouseEvent<HTMLButtonElement>) {
+    const button = event.currentTarget
     clearTimeout(timer.current)
     try {
       await navigator.clipboard.writeText(value)
       setState('copied')
       timer.current = setTimeout(() => setState('idle'), 2500)
     } catch {
-      const text = document.getElementById(selects)
+      const text = selects ? document.getElementById(selects) : button.closest('figure')?.querySelector('code')
       const selection = window.getSelection()
       if (text && selection) selection.selectAllChildren(text)
       setState('manual')
