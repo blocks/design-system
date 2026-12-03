@@ -1,4 +1,5 @@
 import { expect, type Page, test } from '@playwright/test'
+import { studies } from '../components/home/content'
 import { pressTab } from './keyboard'
 
 const heading = (page: Page) => page.getByRole('heading', { level: 1, name: /Build with\s*Blocks\./ })
@@ -6,24 +7,22 @@ const heading = (page: Page) => page.getByRole('heading', { level: 1, name: /Bui
 const style = (page: Page, selector: string, property: string) =>
   page.locator(selector).evaluate((element, name) => getComputedStyle(element).getPropertyValue(name), property)
 
-test('recompose cycles the assembly studies and wraps', async ({ page }) => {
+test('recompose cycles all the assembly studies and wraps', async ({ page }) => {
   await page.goto('/')
   const recompose = page.getByRole('button', { name: 'Recompose', exact: true })
   const study = page.getByRole('figure').filter({ has: recompose })
   const artwork = study.getByRole('img')
   const caption = study.locator('figcaption')
+  const total = String(studies.length).padStart(2, '0')
+  expect(studies.slice(0, 3).map((each) => each.name)).toEqual(['Interlock', 'Ascent', 'Counterweight'])
 
-  const expected = [
-    { counter: '01 / 03', name: 'Interlock', alt: /ivory arch bridges/, src: /study-1\.webp$/ },
-    { counter: '02 / 03', name: 'Ascent', alt: /pale staircase/, src: /study-2\.webp$/ },
-    { counter: '03 / 03', name: 'Counterweight', alt: /stacked ivory discs/, src: /study-3\.webp$/ },
-    { counter: '01 / 03', name: 'Interlock', alt: /ivory arch bridges/, src: /study-1\.webp$/ },
-  ]
-  for (const [step, state] of expected.entries()) {
+  // Every study, then back to the first: image, alt text, caption and counter change together.
+  for (const [step, expected] of [...studies, studies[0]].entries()) {
     if (step) await recompose.click()
-    await expect(caption).toHaveText(`${state.counter}${state.name}`)
-    await expect(artwork).toHaveAccessibleName(state.alt)
-    await expect(artwork).toHaveAttribute('src', state.src)
+    const number = String((step % studies.length) + 1).padStart(2, '0')
+    await expect(caption).toHaveText(`${number} / ${total}${expected.name}`)
+    await expect(artwork).toHaveAccessibleName(expected.alt)
+    await expect(artwork).toHaveAttribute('src', expected.src)
     // The artwork loads, at the panel's reserved size.
     await expect.poll(() => artwork.evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth)).toBe(960)
   }
