@@ -1,0 +1,21 @@
+export const metadata = { title: 'Setup wizard', description: 'A three-step workspace setup with a step indicator, per-step validation, a review summary and a finish confirmation.' }
+
+# Setup wizard
+
+A three-step workspace setup: name the workspace, invite the team, choose preferences, then review and finish. Each step uses `Field`, `Textarea`, `RadioGroup`, `Input.Select` and `Switch`; `Button`s move Back and Next, and a `toast` confirms the finished workspace.
+
+<Example src="recipes/setup-wizard.tsx" title="Set up your workspace" />
+
+## How it works
+
+- **The indicator is an ordered list.** The current step carries `aria-current="step"`, finished steps show a check and become buttons named “Edit Workspace (completed)” that jump back, and upcoming steps are plain text.
+- **Each step validates only itself.** Next checks the current step’s fields and moves focus to the first problem. Errors then follow the fields as they’re fixed.
+- **The URL shows its domain.** The workspace URL is derived from the name until the reader edits it, and its fixed `.ledger.example` suffix is the field’s `Field.Description`, joined to the input, so it’s announced with it and never wraps. A preview in the header shows the workspace’s initials, name and URL as they’re typed.
+- **Focus follows the step.** Each step’s heading says what the step does, with a line of context under it. The heading is keyed by the step, so it mounts fresh and takes focus after every move, but not on the page’s first render.
+- **The view choice is a plain group.** The default view is a labelled group with its own error text rather than a `Field`: a `Field` gives every `Radio` inside it the same accessible name. Each `Radio`’s label is styled as a card.
+
+## App-owned CSS
+
+The preview, the step indicator, the URL suffix, the view cards, the review list and the footer, which puts the primary action first and full width on a phone.
+
+<Source src="recipes/setup-wizard.module.css" />
