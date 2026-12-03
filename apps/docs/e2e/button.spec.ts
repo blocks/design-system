@@ -54,3 +54,28 @@ test('a full-width link button stays inside its card', async ({ page }) => {
   expect(linkBox.x).toBeGreaterThanOrEqual(cardBox.x)
   expect(linkBox.x + linkBox.width).toBeLessThanOrEqual(cardBox.x + cardBox.width)
 })
+
+// WCAG relative luminance of an `rgb()` or `color(srgb …)` computed color.
+function luminance(color: string) {
+  const numbers = color.match(/[\d.]+/g)?.map(Number) ?? []
+  const channels = color.startsWith('color(') ? numbers.slice(0, 3) : numbers.slice(0, 3).map((n) => n / 255)
+  const [r = 0, g = 0, b = 0] = channels.map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`a disabled primary button stays legible (${colorScheme} preference)`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme })
+    await page.goto('/recipes/comment-thread')
+    const comment = page.getByRole('button', { name: 'Comment', exact: true })
+    await expect(comment).toBeDisabled()
+
+    const { color, background, opacity } = await comment.evaluate((element) => {
+      const style = getComputedStyle(element)
+      return { color: style.color, background: style.backgroundColor, opacity: style.opacity }
+    })
+    expect(opacity).toBe('1')
+    const [light, dark] = [luminance(color), luminance(background)].sort((a, b) => b - a) as [number, number]
+    expect((light + 0.05) / (dark + 0.05)).toBeGreaterThanOrEqual(4.5)
+  })
+}

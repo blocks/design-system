@@ -19,10 +19,11 @@
     outline-offset: var(--ds-space-xs);
   }
 
+  /* Disabled reads as muted text on a neutral surface, like a disabled input, rather than a faded copy. */
   &:disabled,
   &[aria-disabled="true"] {
     cursor: not-allowed;
-    opacity: 0.5;
+    color: var(--ds-color-text-muted);
   }
 }
 
@@ -48,12 +49,20 @@
   color: var(--ds-color-text);
   background-color: var(--ds-color-surface);
 
-  &:hover:not(:disabled) {
+  &:hover:not(:disabled, [aria-disabled="true"]) {
     background-color: var(--ds-color-surface-hover);
   }
 
-  &:active:not(:disabled) {
+  &:active:not(:disabled, [aria-disabled="true"]) {
     background-color: var(--ds-color-surface-active);
+  }
+}
+
+.variant-base,
+.variant-primary {
+  &:disabled,
+  &[aria-disabled="true"] {
+    background-color: var(--ds-color-surface);
   }
 }
 
@@ -61,7 +70,7 @@
   color: var(--ds-color-accent-fg);
   background-color: var(--ds-color-accent);
 
-  &:hover:not(:disabled) {
+  &:hover:not(:disabled, [aria-disabled="true"]) {
     background-color: var(--ds-color-accent-hover);
   }
 }
@@ -72,7 +81,7 @@
   color: var(--ds-color-accent-text);
   background-color: transparent;
 
-  &:hover:not(:disabled) {
+  &:hover:not(:disabled, [aria-disabled="true"]) {
     text-decoration: underline;
   }
 }
@@ -82,9 +91,14 @@
   background-color: transparent;
   border-color: var(--ds-color-border);
 
-  &:hover:not(:disabled) {
+  &:hover:not(:disabled, [aria-disabled="true"]) {
     background-color: var(--ds-color-surface-hover);
     border-color: var(--ds-color-border-strong);
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    border-color: var(--ds-color-border-subtle);
   }
 }
 
