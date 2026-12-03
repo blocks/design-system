@@ -161,6 +161,7 @@ export const nav: NavSection[] = [
           { title: 'Comment thread', href: '/recipes/comment-thread' },
           { title: 'Chat conversation', href: '/recipes/chat-conversation' },
           { title: 'Email inbox', href: '/recipes/email-inbox' },
+          { title: 'Command palette', href: '/recipes/command-palette' },
         ],
       },
     ],

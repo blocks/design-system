@@ -1,0 +1,19 @@
+export const metadata = { title: 'Command palette', description: 'A ⌘K command palette in a Modal: a combobox search, grouped results filtered as you type, arrow-key selection and a toast for each command.' }
+
+# Command palette
+
+A ⌘K palette: the trigger shows the shortcut, ⌘K or Ctrl+K opens it from anywhere on the page, and a short Suggested list under it opens the palette with that command highlighted. Inside a `Modal`, a search box filters commands grouped under Navigation, Actions and Recent; the arrow keys move, Enter runs, and running a command closes the palette with a toast.
+
+<Example src="recipes/command-palette.tsx" title="Command palette" />
+
+## How it works
+
+- The input is a `combobox` that owns the keyboard. The highlighted command is announced through `aria-activedescendant`, so focus never leaves the input while you move through results, and the highlighted option scrolls into view.
+- Results are a `listbox` of `option`s in labelled `group`s. Options also respond to the pointer, and hovering one moves the highlight so mouse and keyboard never disagree.
+- `Modal.Content` drops its close button (`showCloseButton={false}`), since Escape closes the palette. A visually hidden `Modal.Header` still names the dialog “Command palette”, and the module moves the dialog up the screen so results grow downwards.
+- The shortcut listener is one `keydown` effect on `window`, removed on unmount. The trigger declares it with `aria-keyshortcuts`, and the hint row at the bottom is decoration for sighted users.
+- Shortcut hints mean nothing on a touch screen, so the ⌘K badge, the shortcut keys and the hint lines hide under `(hover: none), (pointer: coarse)`.
+
+## App-owned CSS
+
+<Source src="recipes/command-palette.module.css" />
