@@ -122,6 +122,7 @@ export const nav: NavSection[] = [
           { title: 'Setup wizard', href: '/recipes/setup-wizard' },
           { title: 'Cookie consent', href: '/recipes/cookie-consent' },
           { title: 'API keys', href: '/recipes/api-keys' },
+          { title: 'Hotel booking', href: '/recipes/hotel-booking' },
         ],
       },
       {

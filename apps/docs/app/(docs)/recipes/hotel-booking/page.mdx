@@ -1,0 +1,20 @@
+export const metadata = { title: 'Hotel booking', description: 'A lodge booking widget with date inputs, guest steppers, room cards with nightly prices and a live price breakdown.' }
+
+# Hotel booking
+
+A booking widget for a fictional mountain lodge: check-in and check-out `Input`s of type date, steppers for adults and children, a `RadioGroup` of rooms styled as selectable cards, and a price summary with nights × rate, a cleaning fee, tax and a total beside a Reserve `Button`.
+
+<Example src="recipes/hotel-booking.tsx" title="Alder Ridge Lodge" />
+
+## How it works
+
+- **Dates are read as UTC.** The night count comes from the inputs’ `YYYY-MM-DD` values parsed with `Date.UTC`, so time zones and daylight saving can’t change it, and nothing reads the current date during render. Check-out’s `min` follows check-in, and an invalid range marks the input and explains itself.
+- **Steppers keep focus at their limits.** Each stepper is a labelled `<fieldset>`; at a limit its button is `aria-disabled` rather than `disabled`, so focus doesn’t vanish. The count is an `<output>`, announced with its noun, “3 adults”.
+- **Rooms that can’t fit are disabled and say so.** Growing the party past a room’s size moves the booking to the smallest room that fits, and the smaller rooms explain why they’re unavailable.
+- **The summary reflows.** A container query puts the summary in a sticky column beside the form when there’s room, and under it on a phone.
+
+## App-owned CSS
+
+The two-column layout, steppers, room cards and the price breakdown.
+
+<Source src="recipes/hotel-booking.module.css" />

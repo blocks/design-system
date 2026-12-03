@@ -1,0 +1,212 @@
+/* The booking form beside its price summary, room cards and a guest stepper. */
+
+.booking {
+  container-type: inline-size;
+}
+
+.layout {
+  display: grid;
+  gap: var(--ds-space-xl);
+  align-items: start;
+}
+
+@container (min-width: 38rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 17rem;
+  }
+
+  .summary {
+    position: sticky;
+    top: var(--ds-space-xxl);
+  }
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--ds-control-height-lg);
+  height: var(--ds-control-height-lg);
+  color: var(--ds-color-accent-fg);
+  background: var(--ds-color-accent);
+  border-radius: var(--ds-border-radius-md);
+}
+
+.star {
+  color: var(--ds-color-warning);
+  fill: currentColor;
+  vertical-align: -1px;
+}
+
+.dates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ds-space-lg);
+
+  /* Grid items and date inputs default to their content's width; let them
+     shrink so the row lines up with the cards below. */
+  & > div {
+    display: grid;
+    min-width: 0;
+  }
+
+  & input {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+.dateError {
+  grid-column: 1 / -1;
+}
+
+.guests {
+  display: grid;
+  gap: var(--ds-space-md);
+  padding: var(--ds-space-md) var(--ds-space-lg);
+  border: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-border-radius-md);
+}
+
+.stepper {
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-lg);
+}
+
+.stepperControls {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-md);
+
+  /* Round icon buttons: as wide as they are tall. */
+  & > button {
+    width: var(--ds-control-height-sm);
+    padding-inline: 0;
+  }
+}
+
+.count {
+  min-width: var(--ds-space-lg);
+  font-weight: var(--ds-font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Each Radio's label becomes a selectable card. */
+.rooms > label {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-md);
+  padding: var(--ds-space-md) var(--ds-space-lg);
+  border: var(--ds-border-width-sm) solid var(--ds-color-border);
+  border-radius: var(--ds-border-radius-md);
+  transition:
+    border-color var(--ds-duration-fast) var(--ds-easing-standard),
+    background-color var(--ds-duration-fast) var(--ds-easing-standard);
+
+  &:hover:not(:has([data-disabled])) {
+    border-color: var(--ds-color-border-strong);
+  }
+
+  &:has([data-checked]) {
+    background: var(--ds-color-accent-subtle);
+    border-color: var(--ds-color-accent);
+  }
+}
+
+.roomText {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.roomName {
+  font-weight: var(--ds-font-weight-semibold);
+}
+
+.roomMeta {
+  font-size: var(--ds-font-size-xs);
+  color: var(--ds-color-text-muted);
+}
+
+.roomPrice {
+  font-size: var(--ds-font-size-xs);
+  color: var(--ds-color-text-muted);
+  white-space: nowrap;
+
+  & strong {
+    display: block;
+    font-size: var(--ds-font-size-sm);
+    color: var(--ds-color-text);
+    text-align: right;
+  }
+}
+
+.summary {
+  display: grid;
+  gap: var(--ds-space-md);
+  padding: var(--ds-space-lg);
+  background: var(--ds-color-bg);
+  border: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-border-radius-xl);
+  box-shadow: var(--ds-shadow-md);
+}
+
+.breakdown {
+  display: grid;
+  gap: var(--ds-space-sm);
+  margin: var(--ds-space-sm) 0;
+  font-size: var(--ds-font-size-sm);
+
+  & div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--ds-space-md);
+  }
+
+  & dt {
+    color: var(--ds-color-text-muted);
+  }
+
+  & dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.total {
+  padding-top: var(--ds-space-md);
+  margin-top: var(--ds-space-sm);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-semibold);
+  border-top: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+
+  & dt {
+    color: var(--ds-color-text);
+  }
+}
+
+.centered {
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rooms > label {
+    transition: none;
+  }
+}
