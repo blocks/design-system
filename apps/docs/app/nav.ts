@@ -189,6 +189,7 @@ export const nav: NavSection[] = [
           { title: 'Habit heatmap', href: '/recipes/habit-heatmap' },
           { title: 'Seat picker', href: '/recipes/seat-picker' },
           { title: 'Departures board', href: '/recipes/departures-board' },
+          { title: 'Now playing', href: '/recipes/now-playing' },
         ],
       },
     ],

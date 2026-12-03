@@ -1,0 +1,270 @@
+/* A music player: generated cover art, token-colored range inputs and a queue. */
+
+.player {
+  container-type: inline-size;
+  display: grid;
+  gap: var(--ds-space-lg);
+  max-width: 36rem;
+  padding: clamp(var(--ds-space-md), 4cqi, var(--ds-space-lg));
+  border: 1px solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-border-radius-xxl);
+  background: linear-gradient(160deg, var(--ds-color-surface), var(--ds-color-bg));
+  box-shadow: var(--ds-shadow-md);
+}
+
+.now {
+  display: grid;
+  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+  gap: var(--ds-space-lg);
+  align-items: center;
+}
+
+/* Cover art from two tokens: a soft sunset of circles over a horizon. */
+.cover,
+.thumb {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: var(--ds-border-radius-xl);
+  background:
+    /* The sun stays light in both themes: a fixed step of the slate scale. */
+    radial-gradient(circle at 70% 32%, color-mix(in srgb, var(--ds-slate-1) 90%, transparent) 0 11%, transparent 11.5%),
+    radial-gradient(circle at 70% 32%, color-mix(in srgb, var(--ds-slate-1) 30%, transparent) 0 19%, transparent 19.5%),
+    linear-gradient(to bottom, transparent 62%, color-mix(in srgb, var(--to) 70%, var(--ds-color-text)) 62% 66%, transparent 66%),
+    linear-gradient(155deg, var(--from), var(--to));
+  box-shadow: var(--ds-shadow-md);
+}
+
+.thumb {
+  width: 2.5rem;
+  flex: none;
+  border-radius: var(--ds-border-radius-sm);
+  box-shadow: none;
+}
+
+.controls {
+  min-width: 0;
+}
+
+.eyebrow {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.time {
+  font-variant-numeric: tabular-nums;
+}
+
+.scrubber {
+  display: grid;
+  gap: var(--ds-space-xxs);
+}
+
+/* A range input drawn from tokens: filled track to the thumb. */
+.range {
+  --fill: 0%;
+  appearance: none;
+  width: 100%;
+  height: 1rem;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: var(--ds-border-radius-pill);
+  background: linear-gradient(to right, var(--ds-color-accent) var(--fill), var(--ds-color-border) var(--fill));
+}
+
+.range::-moz-range-track {
+  height: 4px;
+  border-radius: var(--ds-border-radius-pill);
+  background: linear-gradient(to right, var(--ds-color-accent) var(--fill), var(--ds-color-border) var(--fill));
+}
+
+.range::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--ds-color-text);
+  box-shadow: var(--ds-shadow-sm);
+}
+
+.range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ds-color-text);
+}
+
+.range:focus-visible {
+  outline: 2px solid var(--ds-color-focus-ring);
+  outline-offset: 4px;
+  border-radius: var(--ds-border-radius-sm);
+}
+
+/* Borderless icon buttons of one size around the filled play button. */
+.transport {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  justify-content: center;
+  border-color: transparent;
+  color: var(--ds-color-text-muted);
+}
+
+.transport:hover {
+  color: var(--ds-color-text);
+}
+
+.transport[aria-pressed='true'] {
+  color: var(--ds-color-accent-text);
+  background: var(--ds-color-accent-subtle);
+}
+
+.play {
+  width: 3.25rem;
+  height: 3.25rem;
+  padding: 0;
+  justify-content: center;
+}
+
+.volume {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-sm);
+  color: var(--ds-color-text-muted);
+}
+
+.queue {
+  display: grid;
+  gap: var(--ds-space-xs);
+  padding-top: var(--ds-space-md);
+  border-top: 1px solid var(--ds-color-border-subtle);
+}
+
+.list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-md);
+  width: 100%;
+  padding: var(--ds-space-xs);
+  border: 0;
+  border-radius: var(--ds-border-radius-md);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.item:hover {
+  background: var(--ds-color-surface-hover);
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--ds-color-focus-ring);
+  outline-offset: -2px;
+}
+
+.itemText {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  gap: var(--ds-space-sm);
+  min-width: 0;
+}
+
+.itemTitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: var(--ds-font-weight-medium);
+}
+
+.itemMeta {
+  color: var(--ds-color-text-muted);
+  font-size: var(--ds-font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The equalizer beside the eyebrow. */
+.bars {
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.bars span {
+  width: 2px;
+  height: 30%;
+  border-radius: 2px;
+  background: var(--ds-color-accent);
+  transition: height 200ms;
+}
+
+.dancing span {
+  animation: dance 900ms ease-in-out infinite alternate;
+}
+
+.dancing span:nth-child(2) {
+  animation-delay: -300ms;
+}
+
+.dancing span:nth-child(3) {
+  animation-delay: -600ms;
+}
+
+.dancing span:nth-child(4) {
+  animation-delay: -150ms;
+}
+
+@keyframes dance {
+  from {
+    height: 20%;
+  }
+  to {
+    height: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dancing span {
+    animation: none;
+    height: 70%;
+  }
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A phone: the cover sits above the controls. */
+@container (max-width: 30rem) {
+  .now {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cover {
+    width: min(100%, 15rem);
+    justify-self: center;
+  }
+}

@@ -1,0 +1,18 @@
+export const metadata = { title: 'Now playing', description: 'A music player card with generated cover art, a working scrubber, playback toggles and an up-next queue.' }
+
+# Now playing
+
+A music player for a fictional album: cover art drawn from tokens, a seek bar that advances while the track plays, shuffle and repeat toggles, volume, and a queue you can jump into. The controls are `Button`s with `aria-pressed` for the toggles; the rest is app-owned markup.
+
+<Example src="recipes/now-playing.tsx" title="Low Tide Signals" />
+
+## How it works
+
+- Playback is one interval, started and cleared by an effect while `playing` is true; at the end of a track it repeats or moves on.
+- The seek and volume bars are native range inputs, so they work with arrow keys and screen readers. `aria-valuetext` reads "1:02 of 3:34" rather than a bare number.
+- Every cover is the same CSS drawing with two color tokens in custom properties, so the art follows light and dark themes with no images.
+- A visually hidden status says "Playing Harbor Lights" or "Paused" when playback changes. The dancing bars are decoration and hold still under `prefers-reduced-motion`.
+
+## App-owned CSS
+
+<Source src="recipes/now-playing.module.css" />
