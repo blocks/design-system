@@ -184,6 +184,7 @@ export const nav: NavSection[] = [
         items: [
           { title: 'Recipe card', href: '/recipes/recipe-card' },
           { title: 'Nutrition label', href: '/recipes/nutrition-label' },
+          { title: 'Boarding pass', href: '/recipes/boarding-pass' },
         ],
       },
     ],

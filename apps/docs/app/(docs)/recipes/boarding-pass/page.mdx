@@ -1,0 +1,19 @@
+export const metadata = { title: 'Boarding pass', description: 'A flight boarding pass with big airport codes, a perforated tear line and a drawn barcode.' }
+
+# Boarding pass
+
+A boarding pass for a fictional airline: a branded header, big airport codes with the flight path between them, the passenger and gate details, a perforated tear line and a stub with a barcode. `Badge`, `Text`, `Stack`, `Button` and `toastSuccess` come from the system; the pass itself is app-owned CSS on tokens.
+
+<Example src="recipes/boarding-pass.tsx" title="PDX to KEF, Halcyon Skyways" />
+
+## How it works
+
+- The notches are not drawn on top of the pass. The tear strip’s two radial gradients paint the pass color everywhere except a circle at each end, so whatever is behind the pass shows through in either theme.
+- The route reads in order for a screen reader (“PDX Portland Departs 19:05 to KEF Reykjavík Arrives 06:40 +1”); the plane icon is decorative and a visually hidden “to” joins the two airports. The details are a description list.
+- The barcode is an SVG of bars whose widths come from the booking code, so it is identical on the server and the client. It has `role="img"` and a label, and `data-ds-theme="light"` keeps it black bars on a white plate in either theme, as a scanner expects.
+- “Add to wallet” becomes “In Wallet” with `aria-disabled` rather than `disabled`, so keyboard focus stays on the button after the toast.
+- When the pass is narrow, a container query steps the airport codes and airline name down a size and shortens the header label to “Boarding” (the heading’s accessible name stays “Boarding pass”).
+
+## App-owned CSS
+
+<Source src="recipes/boarding-pass.module.css" />

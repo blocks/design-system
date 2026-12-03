@@ -1,0 +1,218 @@
+/*
+ * The pass is two panels with a tear strip between them. The strip's
+ * background stops short of two circles at its ends, so the page shows
+ * through as notches.
+ */
+.pass {
+  --paper: var(--ds-color-accent-subtle);
+  --notch: var(--ds-space-md);
+
+  container-type: inline-size;
+  max-width: calc(var(--ds-space-xxxl) * 3.5);
+  margin-inline: auto;
+  color: var(--ds-color-text);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-md);
+  padding: var(--ds-space-md) var(--ds-space-lg);
+  color: var(--ds-color-accent-fg);
+  background-color: var(--ds-color-accent);
+  border-radius: var(--ds-border-radius-xl) var(--ds-border-radius-xl) 0 0;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: var(--ds-control-height-sm);
+  aspect-ratio: 1;
+  background-color: color-mix(in srgb, var(--ds-color-accent-fg) 20%, transparent);
+  border-radius: var(--ds-border-radius-circle);
+
+  & svg {
+    rotate: -45deg;
+  }
+}
+
+.airline {
+  font-weight: var(--ds-font-weight-bold);
+  white-space: nowrap;
+}
+
+.eyebrow {
+  white-space: nowrap;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-lg);
+  padding: var(--ds-space-lg);
+  background-color: var(--paper);
+}
+
+/* Route: two airports and the flight path between them. */
+.route {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--ds-space-md);
+
+  & > div:not(.flightPath) {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.arrival {
+  text-align: right;
+}
+
+.code {
+  font-size: var(--ds-font-size-xxxl);
+  font-weight: var(--ds-font-weight-bold);
+  line-height: var(--ds-line-height-heading);
+  font-variant-numeric: tabular-nums;
+}
+
+.city {
+  font-weight: var(--ds-font-weight-medium);
+}
+
+.time {
+  font-size: var(--ds-font-size-sm);
+  color: var(--ds-color-text-muted);
+
+  & abbr {
+    text-decoration: none;
+    color: var(--ds-color-accent-text);
+    font-weight: var(--ds-font-weight-semibold);
+  }
+}
+
+.flightPath {
+  position: relative;
+  display: grid;
+  place-items: center;
+  color: var(--ds-color-accent-text);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    border-top: var(--ds-border-width-md) dotted var(--ds-color-border-strong);
+  }
+
+  & svg {
+    position: relative;
+    padding: var(--ds-space-sm);
+    background-color: var(--paper);
+    border-radius: var(--ds-border-radius-circle);
+    box-sizing: content-box;
+    rotate: 45deg;
+  }
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ds-space-md) var(--ds-space-lg);
+  margin: 0;
+
+  & [data-wide] {
+    grid-column: span 2;
+  }
+
+  & dt {
+    font-size: var(--ds-font-size-xs);
+    color: var(--ds-color-text-muted);
+    text-transform: uppercase;
+  }
+
+  & dd {
+    margin: 0;
+    font-size: var(--ds-font-size-lg);
+    font-weight: var(--ds-font-weight-semibold);
+    white-space: nowrap;
+  }
+}
+
+@container (max-width: 22rem) {
+  .code {
+    font-size: var(--ds-font-size-xxl);
+  }
+
+  .details dd {
+    font-size: var(--ds-font-size-md);
+  }
+
+  .airline {
+    font-size: var(--ds-font-size-sm);
+  }
+
+  /* "Boarding pass" reads "Boarding" here; the heading's name stays whole. */
+  .wideOnly {
+    position: absolute;
+    width: var(--ds-space-xxs);
+    height: var(--ds-space-xxs);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* The perforation: notched ends and a dashed line across. */
+.tear {
+  position: relative;
+  height: calc(var(--notch) * 2);
+  background:
+    radial-gradient(circle at 0 50%, transparent var(--notch), var(--paper) calc(var(--notch) + var(--ds-space-xxs))) left / 50% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent var(--notch), var(--paper) calc(var(--notch) + var(--ds-space-xxs))) right / 50% 100% no-repeat;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 50% calc(var(--notch) + var(--ds-space-sm)) auto;
+    border-top: var(--ds-border-width-md) dashed var(--ds-color-border);
+  }
+}
+
+.stub {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-md);
+  padding: var(--ds-space-md) var(--ds-space-lg) var(--ds-space-lg);
+  background-color: var(--paper);
+  border-radius: 0 0 var(--ds-border-radius-xl) var(--ds-border-radius-xl);
+}
+
+.barcode {
+  display: block;
+  width: 100%;
+  height: calc(var(--ds-space-xl) + var(--ds-space-lg));
+  padding: var(--ds-space-sm);
+  /* The barcode keeps the light theme (data-ds-theme): black bars on a white plate. */
+  fill: var(--ds-color-text);
+  background-color: var(--ds-color-bg);
+  border-radius: var(--ds-border-radius-sm);
+}
+
+.confirmation {
+  font-family: var(--ds-font-monospace);
+  font-weight: var(--ds-font-weight-semibold);
+  color: var(--ds-color-text);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: var(--ds-space-xxs);
+  height: var(--ds-space-xxs);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
