@@ -175,6 +175,7 @@ export const nav: NavSection[] = [
           { title: 'Article index', href: '/recipes/article-index' },
           { title: 'Changelog', href: '/recipes/changelog' },
           { title: 'Site footer', href: '/recipes/site-footer' },
+          { title: 'Onboarding checklist', href: '/recipes/onboarding-checklist' },
         ],
       },
     ],

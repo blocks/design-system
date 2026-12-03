@@ -1,0 +1,18 @@
+export const metadata = { title: 'Onboarding checklist', description: 'A “Get started” card with a progress ring, expandable setup tasks and a celebratory done state.' }
+
+# Onboarding checklist
+
+A “Get started” card for a new workspace: a progress ring and the time left, five tasks that each open to a short how-to and a call to action, and a done state once the last one lands. `Card`, `Stack`, `Heading`, `Button`, `Link` and `toastSuccess` compose it; the ring and task rows are app-owned.
+
+<Example src="recipes/onboarding-checklist.tsx" title="Set up Harbor" />
+
+## How it works
+
+- The ring is a `progressbar` with an `aria-valuetext` (“2 of 5 tasks done”); the SVG arc beside the visible fraction is decoration, drawn with `pathLength="100"` so the dash length is the percentage.
+- Each task is a disclosure: a native button with `aria-expanded` and `aria-controls` over a panel. One task is open at a time, and finishing one opens the next task still to do. Done tasks carry “done” in their accessible name, not only a green check and a strikethrough.
+- When the content under the reader’s focus is replaced (finishing the last task, dismissing the card, bringing it back) focus moves to the new heading or button rather than falling to the page.
+- The confetti only plays without `prefers-reduced-motion`, and it is `aria-hidden`.
+
+## App-owned CSS
+
+<Source src="recipes/onboarding-checklist.module.css" />

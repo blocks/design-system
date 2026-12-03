@@ -1,0 +1,287 @@
+.card {
+  container-type: inline-size;
+  overflow: hidden;
+  background-color: var(--ds-color-bg);
+  box-shadow: var(--ds-shadow-sm);
+}
+
+/* Header: the ring, the title and a quiet close button aligned to the title's top. */
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-lg);
+  padding: var(--ds-space-lg);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.close {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  align-self: start;
+  width: var(--ds-control-height-sm);
+  height: var(--ds-control-height-sm);
+  padding: 0;
+  color: var(--ds-color-text-muted);
+  background: transparent;
+  border: none;
+  border-radius: var(--ds-border-radius-md);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--ds-color-text);
+    background-color: var(--ds-color-surface-hover);
+  }
+
+  &:focus-visible {
+    outline: var(--ds-border-width-md) solid var(--ds-color-focus-ring);
+  }
+}
+
+/* Progress ring: a track and an arc drawn with pathLength="100". */
+.ring {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: calc(var(--ds-space-xl) * 1.75);
+  aspect-ratio: 1;
+}
+
+.ring svg {
+  position: absolute;
+  inset: 0;
+  rotate: -90deg;
+}
+
+.track,
+.fill {
+  fill: none;
+  stroke-width: 3;
+}
+
+.track {
+  stroke: var(--ds-color-surface-active);
+}
+
+.fill {
+  stroke: var(--ds-color-success);
+  stroke-linecap: round;
+  transition: stroke-dasharray var(--ds-duration-slow) var(--ds-easing-emphasized);
+}
+
+.fraction {
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+@container (max-width: 26rem) {
+  .header {
+    gap: var(--ds-space-md);
+    padding: var(--ds-space-md) var(--ds-space-md) var(--ds-space-md) var(--ds-space-lg);
+  }
+
+  .ring {
+    width: calc(var(--ds-space-xl) + var(--ds-space-sm));
+  }
+
+  .fraction {
+    font-size: var(--ds-font-size-xxs);
+  }
+}
+
+/* Tasks */
+.tasks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+}
+
+.task + .task {
+  border-top: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+}
+
+.task[data-open] {
+  background-color: var(--ds-color-bg-subtle);
+}
+
+.toggle {
+  --first-line: calc(var(--ds-font-size-md) * var(--ds-line-height-body));
+
+  display: flex;
+  align-items: start;
+  gap: var(--ds-space-md);
+  width: 100%;
+  padding: calc(var(--ds-space-md) + var(--ds-space-sm)) var(--ds-space-lg);
+  font: inherit;
+  color: var(--ds-color-text);
+  text-align: left;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--ds-color-surface-hover);
+  }
+
+  &:focus-visible {
+    outline: var(--ds-border-width-md) solid var(--ds-color-focus-ring);
+    outline-offset: calc(var(--ds-border-width-md) * -1);
+  }
+
+  & > :nth-child(2) {
+    flex: 1;
+  }
+}
+
+.status {
+  flex-shrink: 0;
+  margin-top: calc((var(--first-line) - var(--ds-icon-size-md)) / 2);
+  color: var(--ds-color-border);
+  transition: color var(--ds-duration-normal) var(--ds-easing-standard);
+
+  &[data-done] {
+    color: var(--ds-color-success);
+  }
+}
+
+.doneTitle {
+  color: var(--ds-color-text-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--ds-color-border-strong);
+}
+
+.minutes {
+  flex-shrink: 0;
+  margin-top: calc((var(--first-line) - var(--ds-font-size-xs) * var(--ds-line-height-body)) / 2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.chevron {
+  flex-shrink: 0;
+  margin-top: calc((var(--first-line) - var(--ds-icon-size-sm)) / 2);
+  color: var(--ds-color-text-muted);
+  transition: rotate var(--ds-duration-normal) var(--ds-easing-standard);
+}
+
+.toggle[aria-expanded="true"] .chevron {
+  rotate: 180deg;
+}
+
+.panel:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: var(--ds-space-md);
+  padding: 0 var(--ds-space-lg) var(--ds-space-lg) calc(var(--ds-space-lg) + var(--ds-icon-size-md) + var(--ds-space-md));
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: var(--ds-space-xxs);
+  height: var(--ds-space-xxs);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Done state */
+.celebration {
+  position: relative;
+  overflow: hidden;
+  border-top: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  background: radial-gradient(circle at 50% 0%, var(--ds-color-accent-subtle), transparent 70%);
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  border-radius: var(--ds-border-radius-circle);
+  animation: pop var(--ds-duration-slow) var(--ds-easing-emphasized) both;
+}
+
+.confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.confetti i {
+  position: absolute;
+  top: -5%;
+  left: calc(var(--x) * 1%);
+  width: var(--ds-space-md);
+  height: calc(var(--ds-space-sm) + var(--ds-space-xs));
+  border-radius: var(--ds-border-radius-sm);
+  background-color: var(--piece);
+  opacity: 0;
+  animation: fall calc(var(--ds-duration-slow) * 6) var(--ds-easing-standard) calc(var(--delay) * var(--ds-duration-fast)) both;
+}
+
+.confetti i:nth-child(4n + 1) {
+  --piece: var(--ds-color-accent);
+}
+
+.confetti i:nth-child(4n + 2) {
+  --piece: var(--ds-color-success);
+}
+
+.confetti i:nth-child(4n + 3) {
+  --piece: var(--ds-color-warning);
+}
+
+.confetti i:nth-child(4n + 4) {
+  --piece: var(--ds-color-info);
+}
+
+.confetti i:nth-child(1) { --x: 8; --delay: 0; }
+.confetti i:nth-child(2) { --x: 17; --delay: 3; }
+.confetti i:nth-child(3) { --x: 26; --delay: 1; }
+.confetti i:nth-child(4) { --x: 35; --delay: 4; }
+.confetti i:nth-child(5) { --x: 44; --delay: 2; }
+.confetti i:nth-child(6) { --x: 53; --delay: 5; }
+.confetti i:nth-child(7) { --x: 62; --delay: 1; }
+.confetti i:nth-child(8) { --x: 71; --delay: 3; }
+.confetti i:nth-child(9) { --x: 80; --delay: 0; }
+.confetti i:nth-child(10) { --x: 89; --delay: 4; }
+.confetti i:nth-child(11) { --x: 13; --delay: 6; }
+.confetti i:nth-child(12) { --x: 76; --delay: 6; }
+
+@keyframes fall {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(0turn);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(calc(var(--ds-space-xxxl) * 1.75)) rotate(1.5turn);
+  }
+}
+
+@keyframes pop {
+  from {
+    scale: 0.6;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti {
+    display: none;
+  }
+
+  .badge,
+  .fill,
+  .status,
+  .chevron {
+    animation: none;
+    transition: none;
+  }
+}
