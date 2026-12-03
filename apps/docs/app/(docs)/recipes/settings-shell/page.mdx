@@ -1,0 +1,18 @@
+export const metadata = { title: 'Settings shell', description: 'Workspace settings with a section nav that becomes a Select on a phone, realistic forms and a typed delete confirmation.' }
+
+# Settings shell
+
+Workspace settings in five sections: a `NavList` beside the panel on wide screens and a `Select` above it on narrow ones, with `Field`, `Switch`, `Table` and `Card` in the panels and a `Modal` that asks for the workspace name before deleting it.
+
+<Example src="recipes/settings-shell.tsx" title="Fernhill Labs settings" />
+
+## How it works
+
+- The NavList items render as buttons (`as="button"`) and `active` marks the current section with `aria-current`. The phone `Select` sets the same state, so switching between widths never loses your place.
+- The shell swaps the NavList for the Select with a container query on its own width, so it adapts to the column it sits in rather than the viewport.
+- Forms validate on submit with `Field.Error`: a pattern for the workspace URL, `type="email"` plus a `validate` function that rejects existing members for invites. Saving renames the workspace everywhere, including the confirmation phrase in the Danger zone.
+- The destructive button is the primary `Button` with `--ds-color-accent` re-pointed at `--ds-color-danger` for that one element. Delete stays disabled until the typed name matches exactly, and closing the dialog clears what was typed.
+
+## App-owned CSS
+
+<Source src="recipes/settings-shell.module.css" />

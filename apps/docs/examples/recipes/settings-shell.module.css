@@ -1,0 +1,147 @@
+/* The shell answers to its own width, not the viewport's. */
+.shell {
+  container-type: inline-size;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  background-color: var(--ds-color-bg);
+  border: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-border-radius-xl);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-md);
+  padding: var(--ds-space-lg);
+  border-bottom: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+}
+
+.nav {
+  display: none;
+}
+
+.picker {
+  padding: var(--ds-space-lg) var(--ds-space-lg) 0;
+}
+
+.panel {
+  min-width: 0;
+  padding: var(--ds-space-lg);
+}
+
+@container (min-width: 34rem) {
+  .layout {
+    grid-template-columns: calc(var(--ds-space-xxl) * 2.5) minmax(0, 1fr);
+  }
+
+  .header {
+    grid-column: 1 / -1;
+  }
+
+  .nav {
+    display: block;
+    padding: var(--ds-space-md);
+    background-color: var(--ds-color-bg-subtle);
+    border-right: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  }
+
+  .picker {
+    display: none;
+  }
+
+  .panel {
+    padding: var(--ds-space-lg) var(--ds-space-xl) var(--ds-space-xl);
+  }
+}
+
+.navItem {
+  gap: var(--ds-space-md);
+  padding-block: var(--ds-space-sm);
+}
+
+.avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--ds-control-height-lg);
+  aspect-ratio: 1;
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-semibold);
+  color: var(--ds-color-accent-fg);
+  background-color: var(--ds-color-accent);
+  border-radius: var(--ds-border-radius-md);
+
+  &[data-size="sm"] {
+    width: var(--ds-control-height-md);
+    font-size: var(--ds-font-size-xs);
+    color: var(--ds-color-accent-text);
+    background-color: var(--ds-color-accent-subtle);
+    border-radius: var(--ds-border-radius-circle);
+  }
+}
+
+.appMark {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--ds-control-height-md);
+  aspect-ratio: 1;
+  font-weight: var(--ds-font-weight-bold);
+  color: var(--ds-color-text-muted);
+  background-color: var(--ds-color-surface);
+  border: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-border-radius-md);
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-md);
+  padding-block: var(--ds-space-md);
+
+  & + & {
+    border-top: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  }
+}
+
+.truncate {
+  min-width: 0;
+
+  & > * {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+.grow {
+  flex: 1;
+  min-width: calc(var(--ds-space-xxxl) * 1.5);
+}
+
+.separator {
+  margin-block: var(--ds-space-lg);
+}
+
+.inlineIcon {
+  vertical-align: text-bottom;
+  color: var(--ds-color-text-muted);
+}
+
+/* A destructive action: the primary button with its accent pointed at danger. */
+.destructive {
+  --ds-color-accent: var(--ds-color-danger);
+  --ds-color-accent-hover: var(--ds-color-danger-hover);
+  --ds-color-accent-fg: var(--ds-color-danger-fg);
+}
