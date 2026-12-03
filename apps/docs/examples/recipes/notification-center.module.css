@@ -1,0 +1,245 @@
+.bar {
+  container-type: inline-size;
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-md);
+  padding: var(--ds-space-sm) var(--ds-space-md) var(--ds-space-sm) var(--ds-space-lg);
+  background-color: var(--ds-color-bg-subtle);
+  border: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-border-radius-xl);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-md);
+  font-weight: var(--ds-font-weight-semibold);
+  color: var(--ds-color-text);
+  text-decoration: none;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  inline-size: var(--ds-control-height-sm);
+  block-size: var(--ds-control-height-sm);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-bold);
+  color: var(--ds-color-accent-fg);
+  background-color: var(--ds-color-accent);
+  border-radius: var(--ds-border-radius-md);
+}
+
+/* The nav takes the free space, which pushes the bell and avatar to the end */
+.nav {
+  display: flex;
+  flex: 1;
+  gap: var(--ds-space-xs);
+  margin-left: var(--ds-space-md);
+
+  & a {
+    padding: var(--ds-space-sm) var(--ds-space-md);
+    font-size: var(--ds-font-size-sm);
+    color: var(--ds-color-text-muted);
+    text-decoration: none;
+    border-radius: var(--ds-border-radius-md);
+
+    &:hover {
+      color: var(--ds-color-text);
+      background-color: var(--ds-color-surface-hover);
+    }
+
+    &[aria-current='page'] {
+      font-weight: var(--ds-font-weight-medium);
+      color: var(--ds-color-text);
+      background-color: var(--ds-color-surface);
+    }
+  }
+}
+
+/* On a phone the bar keeps the brand, the bell and the account */
+@container (width < 30rem) {
+  .nav {
+    display: none;
+  }
+
+  .brand {
+    margin-right: auto;
+  }
+}
+
+.brand,
+.nav a,
+.me {
+  &:focus-visible {
+    outline: var(--ds-border-width-md) solid var(--ds-color-focus-ring);
+    outline-offset: var(--ds-space-xs);
+  }
+}
+
+.me {
+  display: grid;
+  place-items: center;
+  inline-size: var(--ds-control-height-md);
+  block-size: var(--ds-control-height-md);
+  font-size: var(--ds-font-size-xs);
+  font-weight: var(--ds-font-weight-semibold);
+  color: var(--ds-color-text);
+  text-decoration: none;
+  background-color: var(--ds-color-surface-active);
+  border-radius: var(--ds-border-radius-circle);
+}
+
+.bell {
+  position: relative;
+  inline-size: var(--ds-control-height-lg);
+  min-block-size: var(--ds-control-height-lg);
+  padding: 0;
+}
+
+/* The count sits on the button's corner, clear of the bell, ringed in the bar's color */
+.count {
+  position: absolute;
+  top: 0;
+  right: 0;
+  translate: 25% -25%;
+  min-inline-size: var(--ds-space-lg);
+  justify-content: center;
+  padding: 0 var(--ds-space-sm);
+  font-size: var(--ds-font-size-xxs);
+  box-shadow: 0 0 0 var(--ds-border-width-md) var(--ds-color-bg-subtle);
+}
+
+.panel {
+  display: grid;
+  gap: var(--ds-space-md);
+  inline-size: 24rem;
+  padding: var(--ds-space-lg) 0 0;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ds-space-md);
+  padding: 0 var(--ds-space-lg);
+}
+
+.tabs {
+  padding: 0 var(--ds-space-md);
+}
+
+.tabPanel {
+  max-block-size: 20rem;
+  overflow-y: auto;
+  outline: none;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--ds-space-md);
+  padding: var(--ds-space-md) var(--ds-space-md) var(--ds-space-md) var(--ds-space-lg);
+
+  & + & {
+    border-top: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  }
+
+  &[data-unread] {
+    background-color: color-mix(in srgb, var(--ds-color-accent-subtle) 45%, transparent);
+  }
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  inline-size: var(--ds-control-height-md);
+  block-size: var(--ds-control-height-md);
+  font-size: var(--ds-font-size-xs);
+  font-weight: var(--ds-font-weight-semibold);
+  color: var(--ds-color-accent-text);
+  background-color: var(--ds-color-accent-subtle);
+  border-radius: var(--ds-border-radius-circle);
+}
+
+.text {
+  display: grid;
+  gap: var(--ds-space-xs);
+
+  & strong {
+    font-weight: var(--ds-font-weight-semibold);
+  }
+}
+
+/* The unread dot is the toggle: filled when unread, a ring on hover when read */
+.toggle {
+  display: grid;
+  place-items: center;
+  inline-size: var(--ds-control-height-sm);
+  block-size: var(--ds-control-height-sm);
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: var(--ds-border-radius-circle);
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--ds-color-surface-hover);
+  }
+
+  &:focus-visible {
+    outline: var(--ds-border-width-md) solid var(--ds-color-focus-ring);
+  }
+}
+
+.dot {
+  inline-size: var(--ds-space-md);
+  block-size: var(--ds-space-md);
+  border: var(--ds-border-width-md) solid transparent;
+  border-radius: var(--ds-border-radius-circle);
+
+  .item[data-unread] & {
+    background-color: var(--ds-color-accent);
+  }
+
+  .item:not([data-unread]) .toggle:is(:hover, :focus-visible) & {
+    border-color: var(--ds-color-border-strong);
+  }
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--ds-space-sm);
+  padding: var(--ds-space-xl) var(--ds-space-lg);
+  text-align: center;
+  color: var(--ds-color-text-muted);
+}
+
+.foot {
+  padding: var(--ds-space-md) var(--ds-space-lg);
+  background-color: var(--ds-color-bg-subtle);
+  border-top: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+}
+
+.settings {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-sm);
+}
+
+.srOnly {
+  position: absolute;
+  inline-size: var(--ds-space-xxs);
+  block-size: var(--ds-space-xxs);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

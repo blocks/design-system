@@ -1,0 +1,19 @@
+export const metadata = { title: 'Notification center', description: 'A bell with an unread count that opens a Popover of notifications filtered by Tabs, with per-item and mark-all read controls.' }
+
+# Notification center
+
+A bell in an app bar, beside the product’s sections and the account, with an unread count on the bell’s corner. It opens a `Popover` with `Tabs` for All, Mentions and Unread, notifications with an initials avatar, text, time and an unread dot, a Mark all as read button and a link to notification settings. Each tab has its own empty state.
+
+<Example src="recipes/notification-center.tsx" title="Fieldnote notifications" />
+
+## How it works
+
+- The count is part of the bell’s accessible name (“Notifications, 3 unread”), so the `Badge` on the bell is `aria-hidden` rather than read twice.
+- The unread dot is a button: it marks an item read, or unread again, and its label says which. On the Unread tab a read item leaves the list, so focus goes back to the tab instead of being lost.
+- All three tabs filter one list held in state, so marking something read updates every tab, the count on the Unread tab and the bell at once.
+- On a phone the bar drops its section links with a container query and keeps the brand, the bell and the account.
+- The panel is `Popover.Content` with its padding moved inside, so the list rows and the settings footer can run edge to edge.
+
+## App-owned CSS
+
+<Source src="recipes/notification-center.module.css" />
