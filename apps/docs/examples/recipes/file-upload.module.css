@@ -1,0 +1,184 @@
+/* The drop zone, file rows and their progress bars. */
+
+.dropzone {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--ds-space-sm);
+  padding: var(--ds-space-xl) var(--ds-space-lg);
+  text-align: center;
+  background: var(--ds-color-bg-subtle);
+  border: var(--ds-border-width-md) dashed var(--ds-color-border);
+  border-radius: var(--ds-border-radius-xl);
+  cursor: pointer;
+  transition:
+    border-color var(--ds-duration-fast) var(--ds-easing-standard),
+    background-color var(--ds-duration-fast) var(--ds-easing-standard);
+
+  &:hover {
+    border-color: var(--ds-color-border-strong);
+  }
+
+  /* The hidden input has focus; the zone draws the ring. */
+  &:has(input:focus-visible) {
+    outline: var(--ds-border-width-md) solid var(--ds-color-focus-ring);
+    outline-offset: var(--ds-border-width-md);
+  }
+
+  &[data-dragging] {
+    background: var(--ds-color-accent-subtle);
+    border-color: var(--ds-color-accent);
+  }
+}
+
+.dropIcon {
+  display: grid;
+  place-items: center;
+  width: var(--ds-control-height-lg);
+  height: var(--ds-control-height-lg);
+  margin-bottom: var(--ds-space-sm);
+  color: var(--ds-color-accent-text);
+  background: var(--ds-color-bg);
+  border: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-border-radius-circle);
+}
+
+.browse {
+  color: var(--ds-color-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.files {
+  display: grid;
+  gap: var(--ds-space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.file {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-md);
+  padding: var(--ds-space-md);
+  border: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-border-radius-md);
+
+  &[data-status="too-large"] {
+    background: var(--ds-color-danger-subtle);
+    border-color: color-mix(in srgb, var(--ds-color-danger) 40%, transparent);
+  }
+}
+
+.fileIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--ds-control-height-lg);
+  height: var(--ds-control-height-lg);
+  color: var(--ds-color-text-muted);
+  background: var(--ds-color-bg-subtle);
+  border-radius: var(--ds-border-radius-md);
+
+  [data-status="too-large"] & {
+    color: var(--ds-color-danger-text);
+    background: var(--ds-color-bg);
+  }
+}
+
+.fileBody {
+  display: grid;
+  gap: var(--ds-space-xs);
+  flex: 1;
+  min-width: 0;
+}
+
+.fileName {
+  display: flex;
+  min-width: 0;
+  white-space: nowrap;
+
+  & span:last-child {
+    flex: none;
+  }
+}
+
+/* The name's base truncates; its extension stays visible. */
+.base {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The icon lines up with the first line when the status wraps. */
+.status {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--ds-space-sm);
+
+  & svg {
+    flex: none;
+    margin-top: calc(var(--ds-space-xs) * 1.5);
+  }
+}
+
+.remove {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--ds-control-height-sm);
+  height: var(--ds-control-height-sm);
+  padding: 0;
+  color: var(--ds-color-text-muted);
+  background: transparent;
+  border: var(--ds-border-width-sm) solid transparent;
+  border-radius: var(--ds-border-radius-sm);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--ds-color-text);
+    background: var(--ds-color-surface-hover);
+  }
+
+  &:focus-visible {
+    outline: var(--ds-border-width-md) solid var(--ds-color-focus-ring);
+  }
+
+  /* The rejected file's remove is the row's one action, so it keeps a frame. */
+  [data-status="too-large"] & {
+    color: var(--ds-color-danger-text);
+    background: var(--ds-color-bg);
+    border-color: color-mix(in srgb, var(--ds-color-danger) 40%, transparent);
+  }
+}
+
+.progress {
+  height: var(--ds-space-sm);
+  overflow: hidden;
+  background: var(--ds-color-border-subtle);
+  border-radius: var(--ds-border-radius-pill);
+
+  & span {
+    display: block;
+    height: 100%;
+    background: var(--ds-color-accent);
+    border-radius: inherit;
+    transition: inline-size var(--ds-duration-normal) var(--ds-easing-linear);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dropzone,
+  .progress span {
+    transition: none;
+  }
+}

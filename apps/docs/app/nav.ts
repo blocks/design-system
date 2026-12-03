@@ -123,6 +123,7 @@ export const nav: NavSection[] = [
           { title: 'Cookie consent', href: '/recipes/cookie-consent' },
           { title: 'API keys', href: '/recipes/api-keys' },
           { title: 'Hotel booking', href: '/recipes/hotel-booking' },
+          { title: 'File upload', href: '/recipes/file-upload' },
         ],
       },
       {

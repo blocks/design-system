@@ -1,0 +1,22 @@
+export const metadata = { title: 'File upload', description: 'A drag-and-drop zone backed by a real file input, with file rows, simulated progress, remove buttons and an error for a file over the size limit.' }
+
+# File upload
+
+A drop zone that is also a real file input, and a list of chosen files with a type icon, size, simulated progress with a `Spinner`, and a quiet remove button. A file over the 10 MB limit shows an error row, and an “Upload 3 files” `Button` counts only the files that can go.
+
+<Example src="recipes/file-upload.tsx" title="Upload survey files" />
+
+## How it works
+
+- **The drop zone is a label.** The file input is visually hidden inside it, so clicking, Enter or Space opens the picker and the zone draws the input’s focus ring with `:has(:focus-visible)`. Dropped files and chosen files go through the same function.
+- **Progress is simulated with one interval.** An effect starts a single `setInterval` while anything is uploading and clears it when the last file finishes or the component unmounts. Each bar is a `role="progressbar"` with its value; the spinner beside it is decorative.
+- **Changes are announced.** A polite live region reports files added (and how many were over the limit) and removed. Removing a row moves focus to a neighbouring row’s button, or back to the drop zone.
+- **Errors don’t rely on color.** The oversized file has an alert icon and says “Over the 10 MB limit” in words, the summary reads “0 of 3 uploaded · 1 can’t be uploaded”, and the Upload button counts only the files that can go. It stays `aria-disabled`, not `disabled`, while uploading so focus stays on it.
+
+- **Long names keep their extension.** The name is split at its last dot and only the base truncates, so “north-ridge-permit-appli… .pdf” still says what kind of file it is. The remove buttons are borderless icon buttons; the oversized file’s keeps a frame, since removing it is that row’s only next step.
+
+## App-owned CSS
+
+The drop zone, file rows, quiet remove buttons and progress bars.
+
+<Source src="recipes/file-upload.module.css" />
