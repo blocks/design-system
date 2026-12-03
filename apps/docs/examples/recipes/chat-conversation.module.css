@@ -168,9 +168,8 @@
   white-space: nowrap;
 }
 
-/* An icon-only link button. Links are content-box, so size it explicitly. */
+/* An icon-only link button, square at the small control height. */
 .attachment .download {
-  box-sizing: border-box;
   flex-shrink: 0;
   width: var(--ds-control-height-sm);
   padding: 0;

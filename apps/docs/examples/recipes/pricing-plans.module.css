@@ -78,9 +78,8 @@
   color: var(--ds-color-success-text);
 }
 
-/* A Button rendered as a link is content-box; keep it inside the card. */
+/* The call to action fills its card. */
 .cta {
-  box-sizing: border-box;
   width: 100%;
 }
 

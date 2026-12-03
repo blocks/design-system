@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixes
+
+- Button is `border-box`, so a full-width Button rendered as a link (`as="a"` or a router link) stays inside its container instead of overflowing by its padding and border.
+
 ## 0.0.1
 
 The first release of `@blocks/design-system`, extracted from June’s design system with Snotel’s reset, Fundfolio’s Table and Board’s CSS-only use.

@@ -43,3 +43,14 @@ test('a link styled as a button navigates', async ({ page }) => {
   await link.click()
   await expect(page).toHaveURL('/components/button#variants')
 })
+
+test('a full-width link button stays inside its card', async ({ page }) => {
+  await page.goto('/recipes/pricing-plans')
+  const card = page.getByRole('article', { name: 'Enterprise' })
+  const cardBox = await card.boundingBox()
+  const linkBox = await card.getByRole('link', { name: 'Contact us' }).boundingBox()
+  if (!cardBox || !linkBox) throw new Error('The Enterprise card and its link should render')
+  // Border-box: width 100% includes the padding and border, so the link ends inside the card.
+  expect(linkBox.x).toBeGreaterThanOrEqual(cardBox.x)
+  expect(linkBox.x + linkBox.width).toBeLessThanOrEqual(cardBox.x + cardBox.width)
+})
