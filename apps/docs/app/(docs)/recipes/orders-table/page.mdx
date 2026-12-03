@@ -1,0 +1,21 @@
+export const metadata = { title: 'Orders table', description: 'An orders admin table with search, a status filter, sortable columns, row selection with bulk actions, row menus and pagination.' }
+
+# Orders table
+
+An orders admin view: an `Input` that searches by customer or order number, a status `Select`, sortable column headers, `Checkbox` selection with a select-all that goes indeterminate, a bulk action bar, status `Badge`s, a row `Menu` and a pagination footer, all inside a `TableContainer`.
+
+<Example src="recipes/orders-table.tsx" title="Juniper & Rye orders" />
+
+## How it works
+
+- **Sorting is announced.** Each sortable `TableHead` carries `aria-sort`, and the control inside it is a real `<button>`, so a screen reader hears both the column’s current order and that it can be changed. The arrow icon only repeats what `aria-sort` already says.
+- **Selection is per page.** The header checkbox selects or clears the rows you can see and shows `indeterminate` when only some are checked. Changing the search or status filter clears the selection and returns to the first page, so a bulk action never touches rows you can no longer see.
+- **Bulk actions appear only when they apply.** The bar is a `role="toolbar"` with a live count. “Mark fulfilled” changes paid orders and confirms with a toast; the same action is in each row’s menu, disabled when the order isn’t paid.
+- **Numbers line up.** Totals are right-aligned with tabular numerals, header included, and the range in the footer (“1–8 of 42”) is a polite live region.
+- **Phones get a list, not a sliver of a table.** Below 34rem a container query turns each row into a two-line item: order number and customer on the left, status and total on the right, the menu at the end. The header row becomes a bar of select-all and sort buttons, so nothing important is ever scrolled out of view.
+
+## App-owned CSS
+
+The search icon, the sort buttons, the bulk bar, the selected-row tint and the narrow-screen row layout.
+
+<Source src="recipes/orders-table.module.css" />

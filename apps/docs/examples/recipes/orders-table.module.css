@@ -1,0 +1,178 @@
+.search {
+  min-width: min(100%, 14rem);
+}
+
+.searchField {
+  position: relative;
+}
+
+.searchIcon {
+  position: absolute;
+  top: 50%;
+  left: var(--ds-space-md);
+  color: var(--ds-color-text-muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  padding-left: calc(var(--ds-space-md) + var(--ds-space-lg) + var(--ds-space-sm));
+}
+
+.statusTrigger {
+  min-width: 10rem;
+}
+
+/* The bulk bar takes the accent's quiet tint so it reads as a mode, not a row. */
+.bulkBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-md);
+  padding: var(--ds-space-md) var(--ds-space-lg);
+  border: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-border-radius-md);
+  background-color: var(--ds-color-accent-subtle);
+}
+
+.sortButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-sm);
+  margin: calc(var(--ds-space-xs) * -1);
+  padding: var(--ds-space-xs);
+  border: none;
+  border-radius: var(--ds-border-radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+
+  &[data-align="right"] {
+    flex-direction: row-reverse;
+  }
+
+  &:hover {
+    color: var(--ds-color-text);
+  }
+
+  &:focus-visible {
+    outline: var(--ds-border-width-md) solid var(--ds-color-focus-ring);
+  }
+}
+
+.checkCell {
+  width: var(--ds-space-xl);
+  vertical-align: middle;
+
+  /* A block-level box centres on the row instead of sitting on the text baseline. */
+  & > :first-child {
+    display: flex;
+  }
+}
+
+/* The system's header cells align left; numeric columns align right. */
+th.alignEnd {
+  text-align: right;
+}
+
+.row[data-selected] {
+  background-color: var(--ds-color-selected);
+}
+
+.numeric {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* Positioned, so visually hidden text in the cells scrolls with the table instead of widening the page. */
+.scroller {
+  position: relative;
+}
+
+/* The table lays out by its own width. */
+.orders {
+  container-type: inline-size;
+}
+
+/*
+ * On a narrow container each order becomes a two-line item: number and
+ * customer on the left, status and total on the right, its menu at the end.
+ * The header row turns into a bar of select-all and sort buttons.
+ */
+@container (max-width: 34rem) {
+  .table,
+  .table > thead,
+  .body {
+    display: block;
+  }
+
+  .headRow {
+    display: flex;
+    align-items: center;
+    gap: var(--ds-space-md);
+    padding: var(--ds-space-sm);
+
+    & > th {
+      padding: var(--ds-space-xs) 0;
+    }
+
+    & > th.alignEnd {
+      margin-left: auto;
+    }
+  }
+
+  .wideOnly,
+  .cellPlaced {
+    display: none;
+  }
+
+  .row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: var(--ds-space-xxs) var(--ds-space-md);
+    padding: var(--ds-space-md) var(--ds-space-sm);
+
+    & > td,
+    & > th {
+      padding: 0;
+    }
+  }
+
+  .cellCheck {
+    grid-row: 1 / 3;
+  }
+
+  .cellId {
+    grid-area: 1 / 2;
+  }
+
+  .cellCustomer {
+    grid-area: 2 / 2;
+    overflow: hidden;
+    color: var(--ds-color-text-muted);
+    text-overflow: ellipsis;
+  }
+
+  .cellStatus {
+    grid-area: 1 / 3;
+    justify-self: end;
+  }
+
+  .cellTotal {
+    grid-area: 2 / 3;
+    justify-self: end;
+  }
+
+  .cellActions {
+    grid-row: 1 / 3;
+    grid-column: 4;
+  }
+}
