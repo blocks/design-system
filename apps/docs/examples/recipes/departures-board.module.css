@@ -1,0 +1,220 @@
+/* A station departures board: the dark theme's tokens, split-flap tiles for times and platforms. */
+
+.board {
+  container-type: inline-size;
+  display: grid;
+  gap: var(--ds-space-md);
+  padding: var(--ds-space-lg);
+  border-radius: var(--ds-border-radius-xl);
+  background: var(--ds-color-bg);
+  color: var(--ds-color-text);
+  box-shadow: var(--ds-shadow-lg);
+}
+
+.icon {
+  color: var(--ds-color-warning);
+  flex: none;
+}
+
+.station {
+  margin: 0;
+  font: var(--ds-font-weight-bold) var(--ds-font-size-lg) / 1.2 var(--ds-font-heading);
+  letter-spacing: -0.01em;
+}
+
+.caption {
+  text-align: start;
+  padding-bottom: var(--ds-space-xs);
+  font-size: var(--ds-font-size-xs);
+  font-weight: var(--ds-font-weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ds-color-text-muted);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table thead th {
+  padding: 0 var(--ds-space-xs) var(--ds-space-xs);
+  white-space: nowrap;
+  font-size: var(--ds-font-size-xs);
+  font-weight: var(--ds-font-weight-medium);
+  color: var(--ds-color-text-muted);
+  text-align: start;
+}
+
+.table abbr {
+  text-decoration: none;
+}
+
+.table tbody th,
+.table tbody td {
+  padding: var(--ds-space-sm) var(--ds-space-xs);
+  border-top: 1px solid var(--ds-color-border-subtle);
+  vertical-align: middle;
+  text-align: start;
+  font-weight: inherit;
+}
+
+.platform {
+  text-align: center;
+}
+
+.table .platform {
+  text-align: center;
+}
+
+.table .status {
+  text-align: end;
+  white-space: nowrap;
+}
+
+.flaps {
+  display: inline-flex;
+  gap: 2px;
+  font: var(--ds-font-weight-semibold) var(--ds-font-size-md) / 1 var(--ds-font-monospace);
+}
+
+.flap {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.15em;
+  padding: 0.28em 0.12em;
+  border-radius: var(--ds-border-radius-sm);
+  /* The split: a hairline across the middle of each tile. */
+  background:
+    linear-gradient(to bottom, transparent calc(50% - 0.5px), var(--ds-color-bg) calc(50% - 0.5px) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+    linear-gradient(to bottom, var(--ds-color-surface-hover), var(--ds-color-surface));
+  color: var(--ds-color-warning-text);
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--ds-color-bg) 60%, transparent);
+  animation: flip 360ms cubic-bezier(0.3, 0.7, 0.4, 1) both;
+  transform-origin: 50% 50%;
+}
+
+.colon {
+  align-self: center;
+  color: var(--ds-color-warning-text);
+}
+
+.muted .flap,
+.muted .colon {
+  color: var(--ds-color-text-muted);
+}
+
+@keyframes flip {
+  from {
+    transform: perspective(200px) rotateX(-90deg);
+    opacity: 0.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flap {
+    animation: none;
+  }
+}
+
+.destination {
+  display: block;
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-semibold);
+  color: var(--ds-color-warning-text);
+}
+
+.via {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--ds-font-size-xs);
+  color: var(--ds-color-text-muted);
+}
+
+.cancelled .destination {
+  color: var(--ds-color-text-muted);
+  text-decoration: line-through;
+}
+
+.empty {
+  padding: var(--ds-space-lg) var(--ds-space-xs);
+  color: var(--ds-color-text-muted);
+  text-align: center;
+}
+
+.notice {
+  display: flex;
+  gap: var(--ds-space-xs);
+  align-items: flex-start;
+  margin: 0;
+  padding: var(--ds-space-sm) var(--ds-space-md);
+  border-radius: var(--ds-border-radius-md);
+  background: var(--ds-color-warning-subtle);
+  color: var(--ds-color-warning-text);
+  font-size: var(--ds-font-size-sm);
+}
+
+.notice svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Shown only on a phone, where the platform column is dropped. */
+.platformInline {
+  display: none;
+}
+
+/* A phone: the platform joins the route line, so destinations keep the width and wrap whole. */
+@container (max-width: 420px) {
+  .board {
+    padding: var(--ds-space-md);
+  }
+
+  .flaps {
+    gap: 1px;
+    font-size: var(--ds-font-size-sm);
+  }
+
+  .flap {
+    min-width: 1em;
+    padding-inline: 0.06em;
+  }
+
+  .table .platform {
+    display: none;
+  }
+
+  .platformInline {
+    display: inline;
+    color: var(--ds-color-text);
+    font-weight: var(--ds-font-weight-medium);
+  }
+
+  .destination {
+    font-size: var(--ds-font-size-sm);
+  }
+
+  .stops {
+    display: none;
+  }
+
+  .via {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .table tbody td:nth-child(2) {
+    max-width: 0;
+    width: 100%;
+  }
+}

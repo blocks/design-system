@@ -1,0 +1,19 @@
+export const metadata = { title: 'Departures board', description: 'A station departures board with split-flap times, line filtering and live status.' }
+
+# Departures board
+
+A train station's next departures on a dark board: split-flap tiles for times and platforms, destinations in amber, and status as `Badge` tones. A `Select` filters by line and Refresh sends the first train on its way, flipping the board.
+
+<Example src="recipes/departures-board.tsx" title="Larch Street departures" />
+
+## How it works
+
+- It is a real `<table>` with a caption and row headers, so a screen reader hears "08:41, Harbor Point, platform 2, Boarding". The tiles are decoration (`aria-hidden`); each cell also carries its text once, visually hidden.
+- `data-ds-theme="dark"` makes the board dark on any page, and the `Select` mounts its list inside the board (`container`) so the list is dark too.
+- Status is never color alone: each `Badge` says On time, Exp. 08:55 or Cancelled, and a cancelled row is also struck through.
+- Remounting the rows replays the flip. The animation stops under `prefers-reduced-motion`.
+- On a phone a container query drops the platform column and shortens the route line to the platform and line ("Plat. 2 · Coastal"), so destinations keep their width and wrap whole rather than truncate.
+
+## App-owned CSS
+
+<Source src="recipes/departures-board.module.css" />
