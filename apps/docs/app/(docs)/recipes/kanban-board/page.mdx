@@ -1,0 +1,20 @@
+export const metadata = { title: 'Kanban board', description: 'A four-column sprint board with counts, a work-in-progress warning, rich cards and keyboard moves through each card’s Menu.' }
+
+# Kanban board
+
+A sprint board with four columns and their counts, a work-in-progress limit that warns when a column runs over, and cards with labels as `Badge`s, assignee avatars, due dates and comment counts. Each card’s `Menu` moves it to another column, so the board works by keyboard without a drag library.
+
+<Example src="recipes/kanban-board.tsx" title="Sprint 14" />
+
+## How it works
+
+- **Moving is a menu action.** “Move to” lists the other columns. Moving re-renders the card in its new column, so focus follows it to the card’s menu button there, and a toast confirms where it went.
+- **Limits are stated, not just tinted.** A column over its limit shows its count as “4 / 3”, a warning icon and “Over the work-in-progress limit”, and the column border picks up the warning color. Overdue dates turn red and also say “Overdue”.
+- **Cards make sense when read aloud.** Each card is an `article` labelled by its title. Icons are hidden; visually hidden text supplies “Due”, “comments” and “Assigned to”.
+- **The board scrolls inside itself.** Columns are sized so three fit and the fourth peeks in at the edge, which says there’s more. The board is a focusable, labelled region with a visible scrollbar and scroll snapping, so it never widens the page. Each card’s menu is a compact, borderless icon button that leaves the title its room.
+
+## App-owned CSS
+
+The scrolling board, columns, cards and stacked avatars.
+
+<Source src="recipes/kanban-board.module.css" />

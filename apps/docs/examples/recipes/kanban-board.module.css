@@ -1,0 +1,125 @@
+.kanban {
+  container-type: inline-size;
+}
+
+/*
+ * Columns are sized so three fit and the fourth visibly peeks in at the edge,
+ * which says "scroll for more" without a fade. On a phone they keep a readable
+ * minimum and the next column peeks the same way.
+ */
+.board {
+  /* Positioned, so visually hidden text scrolls with the content instead of widening the page. */
+  position: relative;
+  display: grid;
+  grid-auto-columns: minmax(11rem, calc((100% - 3 * var(--ds-space-md)) / 3.35));
+  grid-auto-flow: column;
+  gap: var(--ds-space-md);
+  padding-bottom: var(--ds-space-md);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-color: var(--ds-color-border-strong) transparent;
+  scrollbar-width: thin;
+
+  &:focus-visible {
+    outline: var(--ds-border-width-md) solid var(--ds-color-focus-ring);
+    outline-offset: var(--ds-border-width-md);
+  }
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-md);
+  padding: var(--ds-space-md);
+  border: var(--ds-border-width-sm) solid transparent;
+  border-radius: var(--ds-border-radius-xl);
+  background-color: var(--ds-color-bg-subtle);
+  scroll-snap-align: start;
+
+  &[data-over-limit] {
+    border-color: color-mix(in srgb, var(--ds-color-warning) 45%, transparent);
+  }
+}
+
+.count {
+  font-variant-numeric: tabular-nums;
+}
+
+.warning,
+.metaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-sm);
+}
+
+.warning {
+  padding-inline: var(--ds-space-sm);
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-md);
+  padding: calc(var(--ds-space-md) + var(--ds-space-sm));
+  border: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-border-radius-md);
+  background-color: var(--ds-color-bg);
+  box-shadow: var(--ds-shadow-sm);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-md);
+}
+
+.assignees {
+  display: flex;
+  margin-left: auto;
+}
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--ds-space-xl) - var(--ds-space-sm));
+  height: calc(var(--ds-space-xl) - var(--ds-space-sm));
+  border: var(--ds-border-width-md) solid var(--ds-color-bg);
+  border-radius: var(--ds-border-radius-circle);
+  background-color: var(--ds-color-accent-subtle);
+  color: var(--ds-color-accent-text);
+  font-size: var(--ds-font-size-xs);
+  font-weight: var(--ds-font-weight-semibold);
+
+  & + & {
+    margin-left: calc(var(--ds-space-md) * -1);
+  }
+}
+
+/* A compact, borderless icon button so the menu doesn't crowd the title. */
+button.iconButton {
+  width: calc(var(--ds-space-lg) + var(--ds-space-md));
+  min-height: calc(var(--ds-space-lg) + var(--ds-space-md));
+  margin: calc(var(--ds-space-xs) * -1) calc(var(--ds-space-sm) * -1) 0 0;
+  padding: 0;
+  border-color: transparent;
+  color: var(--ds-color-text-muted);
+}
+
+/* On a phone one column reads comfortably and the next peeks in. */
+@container (max-width: 30rem) {
+  .board {
+    grid-auto-columns: 82%;
+  }
+}
