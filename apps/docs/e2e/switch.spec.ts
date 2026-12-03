@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { contrast, luminance } from './contrast'
 
 test('toggle a setting and save its new value', async ({ page }) => {
   await page.goto('/components/switch')
@@ -35,3 +36,25 @@ test('a controlled switch reflects its state', async ({ page }) => {
   await expect(digest).toBeChecked()
   await expect(status).toHaveText('Digest emails are on.')
 })
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test(`the thumb is lighter than its track, on and off (${colorScheme} preference)`, async ({ page }) => {
+    // Reduced motion turns off the track's color transition, so each reading is final.
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
+    await page.goto('/components/switch')
+    const digest = page.getByRole('switch', { name: 'Weekly snow digest' })
+    const colors = () =>
+      digest.evaluate((track) => [
+        getComputedStyle(track).backgroundColor,
+        getComputedStyle(track.firstElementChild as Element).backgroundColor,
+      ])
+
+    // A thumb darker than its track reads as a hole. On the accent it needs 3:1 non-text contrast.
+    for (let turn = 0; turn < 2; turn++) {
+      const [track = '', thumb = ''] = await colors()
+      expect(luminance(thumb)).toBeGreaterThan(luminance(track))
+      if (await digest.isChecked()) expect(contrast(track, thumb)).toBeGreaterThanOrEqual(3)
+      await digest.click()
+    }
+  })
+}

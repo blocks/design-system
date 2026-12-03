@@ -114,10 +114,11 @@
   }
 }
 
+/* The thumb is the track's foreground: light on the gray and accent tracks in both themes. */
 .thumb {
   width: var(--ds-icon-size-sm);
   height: var(--ds-icon-size-sm);
-  background-color: var(--ds-color-bg);
+  background-color: var(--ds-color-accent-fg);
   border-radius: var(--ds-border-radius-circle);
   box-shadow: var(--ds-shadow-sm);
   transition: translate var(--ds-duration-fast) var(--ds-easing-standard);
