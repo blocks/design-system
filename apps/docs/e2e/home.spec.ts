@@ -214,3 +214,14 @@ test('the landing page describes itself to agents', async ({ page, request }) =>
   expect(markdown).toContain('<Button variant="primary">Save</Button>')
   expect(markdown).toMatch(/\[Using the docs from an agent\]\(https?:\/\/[^)]+\/agents\.md\)/)
 })
+
+test('the landing page and the docs show the Blocks favicon', async ({ page, request }) => {
+  for (const path of ['/', '/getting-started/installation']) {
+    await page.goto(path)
+    const href = await page.locator('head link[rel="icon"]').getAttribute('href')
+    expect(href, path).toMatch(/^\/icon\.png/)
+    const icon = await request.get(href ?? '')
+    expect(icon.status(), path).toBe(200)
+    expect(icon.headers()['content-type']).toBe('image/png')
+  }
+})
