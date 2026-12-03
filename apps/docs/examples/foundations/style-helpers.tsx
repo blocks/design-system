@@ -1,4 +1,4 @@
-// June's style helpers return class names from the tokens, for elements the
+// The style helpers return class names from the tokens, for elements the
 // package doesn't wrap. None calls a React hook, so they work on the server.
 import {
   clsx,

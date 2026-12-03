@@ -2,8 +2,6 @@
  * Opt-in global reset: import "@blocks/design-system/reset.css" after
  * "@blocks/design-system/styles.css". styles.css only defines tokens and
  * component classes, so it never restyles elements on its own.
- * From johno/june@d22e27b3 src/shared/reset.css with the focus and
- * reduced-motion rules from johno/snotel@4195a1ef src/shared/reset.css.
  */
 
 *,

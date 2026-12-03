@@ -13,7 +13,7 @@
 
 ## 0.0.1
 
-The first release of `@blocks/design-system`, extracted from June’s design system with Snotel’s reset, Fundfolio’s Table and Board’s CSS-only use.
+The first release of `@blocks/design-system`.
 
 ### Entry points
 
@@ -23,16 +23,16 @@ The first release of `@blocks/design-system`, extracted from June’s design sys
 
 ### Components
 
-Box, Stack, Grid, Measure, Text, Heading, Body, BodySmall, Prose, Code, Pre, Link, Button, Card, Badge, Spinner, Label, Input (Select, Wrap, Label), Textarea, Table (with TableContainer), Breadcrumb, Sidebar, Field, Checkbox, RadioGroup and Radio, Switch, Select, Separator, NavList, Tabs, Modal, Popover, Tooltip, Menu, Toaster and the toast helpers, AppLayout and SidebarToggle; June’s style helpers (`clsx`, `cva`, `useBorderRadius`, `useBorderStyle`, `useFontFamily`, `useFontWeight`, `useMargin`, `usePadding`, `useControlClassName`).
+Box, Stack, Grid, Measure, Text, Heading, Body, BodySmall, Prose, Code, Pre, Link, Button, Card, Badge, Spinner, Label, Input (Select, Wrap, Label), Textarea, Table (with TableContainer), Breadcrumb, Sidebar, Field, Checkbox, RadioGroup and Radio, Switch, Select, Separator, NavList, Tabs, Modal, Popover, Tooltip, Menu, Toaster and the toast helpers, AppLayout and SidebarToggle; the style helpers (`clsx`, `cva`, `useBorderRadius`, `useBorderStyle`, `useFontFamily`, `useFontWeight`, `useMargin`, `usePadding`, `useControlClassName`).
 
-### Changes from June
+### Highlights
 
 - Geist is opt-in through `fonts/geist.css`; the default stacks are system fonts.
 - Themes: `data-ds-theme="light" | "dark" | "system"` on any element; popups take a `container` to stay inside a themed subtree.
 - Heading uses `--ds-font-heading`. Grid column counts are responsive. Measure and Prose keep `as`. Card’s `padding` replaces its default.
 - Menu link items close the menu. Popups stack above the dialog that opened them.
 - AppLayout is a closed, inert drawer below 48rem with focus management; its parts don’t need the reset.
-- `tokens` and `cssVarName` moved to `/tokens`. `Trace` stays in June.
+- `tokens` and `cssVarName` come from `/tokens`, so token data never pulls in React.
 
 ### Requirements
 

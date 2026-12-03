@@ -28,7 +28,7 @@ interface Item {
   urgent: boolean
 }
 
-// A Board item: views by keyboard, an edit dialog with a validated form, a
+// An item on a project board: views by keyboard, an edit dialog with a validated form, a
 // cancel that never submits, and a notice when the save lands.
 export default function BoardItemEdit() {
   const [item, setItem] = useState<Item>({ title: 'Write release notes', column: 'doing', urgent: false })

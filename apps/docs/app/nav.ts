@@ -194,10 +194,6 @@ export const nav: NavSection[] = [
       },
     ],
   },
-  {
-    title: 'Migration',
-    items: [{ title: 'Migration', href: '/migration' }],
-  },
 ]
 
 export const pages: NavItem[] = nav.flatMap((section) => [

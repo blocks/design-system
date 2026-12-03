@@ -6,7 +6,6 @@ import { systemMono, systemSans } from "./values.js";
  * whose metrics match them so the swap doesn't shift layout. `src` names the
  * files in the package's fonts/ directory: pass `assetBaseUrl` to
  * `renderTokensCss` when the stylesheet lives elsewhere.
- * From johno/june@d22e27b3 packages/design-system/src/tokens/index.ts.
  */
 export const geistFontFaces = [
   { family: "Geist", src: 'url("Geist-Variable.woff2") format("woff2")', weight: "100 900" },

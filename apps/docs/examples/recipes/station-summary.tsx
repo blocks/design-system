@@ -21,9 +21,9 @@ const observations = [
   { time: '04:00', depth: '83 in', swe: '31.1 in', temp: '−5 °C' },
 ]
 
-// A Snotel-style station summary from Server Components only: an article
-// with a description list of key readings (app-owned markup, the Datum
-// pattern) and a captioned table of observations.
+// A mountain weather station summary from Server Components only: an
+// article with a description list of key readings (app-owned markup) and a
+// captioned table of observations.
 export default function StationSummary() {
   return (
     <Measure as="article" size="lg" marginX="none" aria-labelledby="station-summary-title">
@@ -73,7 +73,7 @@ export default function StationSummary() {
           </Table>
         </TableContainer>
         <BodySmall color="text-muted" margin="none">
-          Data: <Link href="#snotel-651">SNOTEL 651:OR:SNTL</Link>
+          Data: <Link href="#station-651">Station 651 hourly feed</Link>
         </BodySmall>
       </Stack>
     </Measure>

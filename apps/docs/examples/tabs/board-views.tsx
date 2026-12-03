@@ -4,7 +4,7 @@ import { Tabs, TabsList, TabsPanel, TabsTab } from '@blocks/design-system'
 export default function BoardViews() {
   return (
     <Tabs defaultValue="list">
-      {/* Board activates a view as soon as an arrow key reaches it. */}
+      {/* A view activates as soon as an arrow key reaches it. */}
       <TabsList aria-label="Board views" activateOnFocus>
         <TabsTab value="list">List</TabsTab>
         <TabsTab value="board">Board</TabsTab>

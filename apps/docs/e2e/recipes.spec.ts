@@ -1,7 +1,7 @@
 import { enterDocs, followDocsLink } from './docs-nav'
 import { expect, test } from '@playwright/test'
 
-test('edit Board preferences from the recipe', async ({ page }) => {
+test('edit a board item from the recipe', async ({ page }) => {
   await enterDocs(page)
   await followDocsLink(page, 'Board item edit')
   await expect(page).toHaveURL('/recipes/board-item-edit')
@@ -58,8 +58,8 @@ for (const { name, width } of [
       '84 in',
     )
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
-    await station.getByRole('link', { name: 'SNOTEL 651:OR:SNTL' }).click()
-    await expect(page).toHaveURL(/#snotel-651$/)
+    await station.getByRole('link', { name: 'Station 651 hourly feed' }).click()
+    await expect(page).toHaveURL(/#station-651$/)
     await page.goBack()
     await expect(page).toHaveURL('/recipes/station-summary')
   })
@@ -91,12 +91,4 @@ test('inspect a setting in a themed panel', async ({ page }) => {
   expect(await inspector.evaluate((element, popup) => element.contains(popup), await about.elementHandle())).toBe(true)
   await page.keyboard.press('Escape')
   await expect(inspector.getByRole('button', { name: 'About size' })).toBeFocused()
-})
-
-test('the migration guide maps old June URLs', async ({ page }) => {
-  await enterDocs(page)
-  await followDocsLink(page, 'Migration')
-  await expect(page.getByRole('heading', { level: 1, name: 'Migration' })).toBeVisible()
-  const urls = page.getByRole('table').filter({ hasText: '/design-system/layout/box' })
-  await expect(urls.getByRole('row', { name: /\/design-system\/forms\/select \/components\/select/ })).toBeVisible()
 })

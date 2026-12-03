@@ -1,6 +1,6 @@
 'use client'
 
-// The same shell from client-authored code, with June's dot API.
+// The same shell from client-authored code, with the dot API.
 import { AppLayout, SidebarToggle } from '@blocks/design-system'
 import type { ReactNode } from 'react'
 

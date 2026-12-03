@@ -13,7 +13,7 @@ test('a reader learns typography from its reference page', async ({ page }) => {
   await expect(levels.getByRole('heading')).toHaveCount(2)
   await expect(levels.getByText('A heading style on a span').first()).toBeVisible()
 
-  await expect(page.getByText('SNOTEL 651:OR:SNTL').first()).toHaveCSS('font-family', /monospace/)
+  await expect(page.getByText('STN-651 · 05:00 UTC').first()).toHaveCSS('font-family', /monospace/)
   for (const part of ['Text', 'Heading', 'Body', 'BodySmall']) {
     await expect(page.getByRole('table', { name: `${part} props` })).toBeVisible()
   }

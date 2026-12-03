@@ -82,7 +82,7 @@ async function build() {
       });
       classes[local] = [value.name, ...composed].join(" ");
     }
-    // June's localsConvention: "camelCase" also exposes `.tab-list` as `tabList`.
+    // localsConvention: "camelCase" also exposes `.tab-list` as `tabList`.
     // Generated utilities are looked up by their exact names.
     for (const [local, name] of file.startsWith("src/generated/") ? [] : Object.entries({ ...classes })) {
       const camel = local.replace(/-([a-z0-9])/g, (_, letter: string) => letter.toUpperCase());

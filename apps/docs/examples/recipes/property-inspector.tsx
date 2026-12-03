@@ -3,7 +3,7 @@
 import { Box, Popover, Select, Separator, Stack, Switch, Text } from '@blocks/design-system'
 import { type ReactNode, useState } from 'react'
 
-// App-owned compositions, as June's design tools build them.
+// App-owned compositions of Stack and Text: a titled group and a label-and-control row.
 function PropertyGroup({ title, children }: { title: string; children: ReactNode }) {
   return (
     <Stack as="section" gap="xs" aria-label={title}>

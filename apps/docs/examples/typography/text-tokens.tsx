@@ -8,7 +8,7 @@ export default function TextTokens() {
       </Text>
       <Text color="text-muted">Since Tuesday evening</Text>
       <Text fontFamily="monospace" fontSize="sm">
-        SNOTEL 651:OR:SNTL
+        STN-651 · 05:00 UTC
       </Text>
       <Text color="danger-text" fontWeight="medium">
         Avalanche warning in effect

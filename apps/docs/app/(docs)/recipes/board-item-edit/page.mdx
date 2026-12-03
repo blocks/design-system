@@ -1,15 +1,15 @@
-export const metadata = { title: 'Board item edit', description: 'A Board item with keyboard views, an edit dialog, validation, a cancel that never submits and a save notice.' }
+export const metadata = { title: 'Board item edit', description: 'An item on a project board with keyboard views, an edit dialog, validation, a cancel that never submits and a save notice.' }
 
 # Board item edit
 
-A Board item card: views switched by keyboard, an edit dialog with a validated title, a column Select and an Urgent checkbox, a Cancel that never submits, and a toast when the save lands. Everything comes from the package root; the card’s content and the save logic belong to the app.
+A card for an item on a project board: views switched by keyboard, an edit dialog with a validated title, a column Select and an Urgent checkbox, a Cancel that never submits, and a toast when the save lands. Everything comes from the package root; the card’s content and the save logic belong to the app.
 
 <Example src="recipes/board-item-edit.tsx" title="Board item" />
 
 ## What it uses
 
 - [Card](/components/card), [Heading](/components/typography) and [Badge](/components/status) for the item.
-- [Tabs](/components/tabs) with `activateOnFocus`, as Board does.
+- [Tabs](/components/tabs) with `activateOnFocus`, so a view opens as soon as the arrow keys reach it.
 - [Modal](/components/modal) with `initialFocus` on the title and a guard against a second submit while it closes.
 - [Field](/components/field) with `validationMode="onBlur"`, [Select](/components/select) and [Checkbox](/components/checkbox), all submitting through the native form’s `FormData`.
 - [Button](/components/button) with an explicit `type="button"` on Cancel, and a [toast](/components/toast) for the result.

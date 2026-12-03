@@ -141,6 +141,6 @@ const rule = (primary) => (root, result) => {
 
 rule.ruleName = ruleName;
 rule.messages = messages;
-rule.meta = { url: "https://github.com/johno/june/tree/main/packages/design-system/stylelint" };
+rule.meta = { url: "https://github.com/blocks/design-system/tree/main/packages/design-system/stylelint" };
 
 export default createPlugin(ruleName, rule);

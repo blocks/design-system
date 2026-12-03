@@ -2,7 +2,7 @@
  * The design tokens. These typed sources are the single source of truth:
  * `scripts/generate-tokens.ts` renders them into the `--ds-*` custom
  * properties in `tokens.css`, and the style props derive their types from
- * them. Ported from johno/june@d22e27b3 packages/design-system/src/tokens.
+ * them.
  */
 import { radixScales, semanticColors, type SemanticColor } from "./colors.js";
 
@@ -123,7 +123,7 @@ export const zIndices = {
 } as const;
 
 export const durations = {
-  /** What reduced-motion users get: effectively no animation (from Snotel). */
+  /** What reduced-motion users get: effectively no animation. */
   instant: "1ms",
   fast: "100ms",
   normal: "200ms",

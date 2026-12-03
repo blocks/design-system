@@ -14,7 +14,7 @@ test('switch board views with the keyboard', async ({ page }) => {
   await tab('List').focus()
   await expectView('List', 'Twelve open items, newest first.')
 
-  // Board activates a view as soon as an arrow key reaches it.
+  // A view activates as soon as an arrow key reaches it.
   await page.keyboard.press('ArrowRight')
   await expectView('Board', 'Columns for To do, Doing and Done.')
   await expect(tab('List')).toHaveAttribute('aria-selected', 'false')
