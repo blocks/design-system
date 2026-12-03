@@ -1,0 +1,275 @@
+.chat {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  --avatar: var(--ds-control-height-lg);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-md);
+  padding: var(--ds-space-md) var(--ds-space-lg);
+  border-bottom: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+}
+
+.avatar {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--avatar);
+  height: var(--avatar);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-semibold);
+  color: var(--ds-color-accent-text);
+  background-color: var(--ds-color-accent-subtle);
+  border-radius: var(--ds-border-radius-circle);
+}
+
+/* The dot repeats "Online", which the header also says in words. */
+.presence {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: var(--ds-space-md);
+  height: var(--ds-space-md);
+  background-color: var(--ds-color-success);
+  border: var(--ds-border-width-md) solid var(--ds-color-bg);
+  border-radius: var(--ds-border-radius-circle);
+  box-sizing: content-box;
+}
+
+/* The scrolling history. */
+.log {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-lg);
+  height: 24rem;
+  overflow-y: auto;
+  padding: var(--ds-space-lg);
+  background-color: var(--ds-color-bg-subtle);
+}
+
+.groupWrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-lg);
+}
+
+.day {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-md);
+  margin: 0;
+  font-size: var(--ds-font-size-xs);
+  font-weight: var(--ds-font-weight-semibold);
+  color: var(--ds-color-text-muted);
+
+  &::before,
+  &::after {
+    content: "";
+    flex: 1;
+    border-top: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  }
+}
+
+/* A group of bubbles, aligned to its sender's side. */
+.mine,
+.theirs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-xs);
+  max-width: min(85%, 26rem);
+}
+
+.mine {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.theirs {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+.bubble {
+  padding: var(--ds-space-md) var(--ds-space-lg);
+  font-size: var(--ds-font-size-sm);
+  line-height: var(--ds-line-height-body);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: var(--ds-border-radius-xxl);
+}
+
+.mine .bubble {
+  color: var(--ds-color-accent-fg);
+  background-color: var(--ds-color-accent);
+}
+
+.theirs .bubble {
+  color: var(--ds-color-text);
+  background-color: var(--ds-color-bg);
+  border: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+}
+
+/* Bubbles in a run tuck their inner corners together. Bubbles are the
+   group's only <div>s, so the -of-type selectors count just them. */
+.mine .bubble:not(:last-of-type) {
+  border-bottom-right-radius: var(--ds-border-radius-sm);
+}
+
+.mine .bubble:not(:first-of-type) {
+  border-top-right-radius: var(--ds-border-radius-sm);
+}
+
+.theirs .bubble:not(:last-of-type) {
+  border-bottom-left-radius: var(--ds-border-radius-sm);
+}
+
+.theirs .bubble:not(:first-of-type) {
+  border-top-left-radius: var(--ds-border-radius-sm);
+}
+
+.meta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-xs);
+  padding-inline: var(--ds-space-sm);
+
+  & svg {
+    width: var(--ds-icon-size-sm);
+    height: var(--ds-icon-size-sm);
+    color: var(--ds-color-accent-text);
+  }
+}
+
+.attachment {
+  margin-bottom: var(--ds-space-sm);
+  white-space: normal;
+}
+
+.fileIcon {
+  flex-shrink: 0;
+  width: var(--ds-icon-size-md);
+  height: var(--ds-icon-size-md);
+  color: var(--ds-color-danger-text);
+}
+
+.fileText {
+  min-width: 0;
+}
+
+/* One line, ending in an ellipsis; the full name is in the title and the
+   download button's label. */
+.fileName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* An icon-only link button. Links are content-box, so size it explicitly. */
+.attachment .download {
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: var(--ds-control-height-sm);
+  padding: 0;
+
+  & svg {
+    width: var(--ds-icon-size-sm);
+    height: var(--ds-icon-size-sm);
+  }
+}
+
+/* Typing indicator */
+.typingRow {
+  min-height: calc(var(--ds-space-xl) + var(--ds-space-md));
+  padding: 0 var(--ds-space-lg) var(--ds-space-sm);
+  background-color: var(--ds-color-bg-subtle);
+}
+
+.typing {
+  display: inline-flex;
+  padding: var(--ds-space-md) var(--ds-space-lg);
+  background-color: var(--ds-color-bg);
+  border: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-border-radius-xxl);
+}
+
+.dots {
+  display: inline-flex;
+  gap: var(--ds-space-sm);
+
+  & span {
+    width: var(--ds-space-md);
+    height: var(--ds-space-md);
+    background-color: var(--ds-color-text-muted);
+    border-radius: var(--ds-border-radius-circle);
+    animation: bounce 1.2s var(--ds-easing-standard) infinite;
+  }
+
+  & span:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+
+  & span:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+}
+
+@keyframes bounce {
+  0%,
+  60%,
+  100% {
+    opacity: 0.4;
+    translate: 0 0;
+  }
+
+  30% {
+    opacity: 1;
+    translate: 0 calc(var(--ds-space-sm) * -1);
+  }
+}
+
+/* Composer */
+.composer {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--ds-space-sm);
+  padding: var(--ds-space-md);
+  border-top: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+}
+
+.input {
+  min-height: var(--ds-control-height-lg);
+  max-height: 8rem;
+  resize: none;
+  field-sizing: content;
+}
+
+.send {
+  flex-shrink: 0;
+  width: var(--ds-control-height-lg);
+  height: var(--ds-control-height-lg);
+  padding: 0;
+
+  & svg {
+    width: var(--ds-icon-size-md);
+    height: var(--ds-icon-size-md);
+  }
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: var(--ds-space-xxs);
+  height: var(--ds-space-xxs);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dots span {
+    animation: none;
+  }
+}

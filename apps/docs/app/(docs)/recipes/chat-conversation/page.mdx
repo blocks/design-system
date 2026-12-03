@@ -1,0 +1,20 @@
+export const metadata = { title: 'Chat conversation', description: 'A messaging view with presence, day separators, grouped bubbles, read receipts, a file attachment, a typing indicator and an Enter-to-send composer.' }
+
+# Chat conversation
+
+A conversation with one person: a header with their name and online status, the history split by day, bubbles on either side grouped when one person sends several in a row, a read receipt on your latest message, a shared file in a small `Card`, a typing indicator, and a `Textarea` composer with a send `Button`.
+
+<Example src="recipes/chat-conversation.tsx" title="Maya Okafor" />
+
+## How it works
+
+- The history is a `role="log"` region, so a screen reader announces messages as they arrive. Each group starts with hidden text naming the sender, because which side a bubble sits on is only visual. The view scrolls to the newest message whenever the list changes.
+- Consecutive messages from one person on one day form a group: the bubbles stack closely, their inner corners tuck together, and the time and status appear once, under the last bubble. Read receipts say “Sent” or “Read” in words beside the icon.
+- In the composer, Enter sends and Shift+Enter starts a new line; the check skips Enter while an input method is composing text. The send button is disabled until there is something to send, and the hint is attached with `aria-describedby`.
+- Maya’s side is simulated with timers so the demo moves: your message turns from Sent to Read, the typing indicator appears, and a reply lands. The indicator sits outside the log in its own polite live region, and its dots stop moving under `prefers-reduced-motion`.
+- The shared file’s name is one line with an ellipsis, and the download is an icon button whose name includes the full file name.
+- The presence dot repeats the word “Online” in the header, so status never relies on color.
+
+## App-owned CSS
+
+<Source src="recipes/chat-conversation.module.css" />

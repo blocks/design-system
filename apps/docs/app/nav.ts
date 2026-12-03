@@ -159,6 +159,7 @@ export const nav: NavSection[] = [
         title: 'Communication',
         items: [
           { title: 'Comment thread', href: '/recipes/comment-thread' },
+          { title: 'Chat conversation', href: '/recipes/chat-conversation' },
         ],
       },
     ],
