@@ -133,6 +133,7 @@ export const nav: NavSection[] = [
           { title: 'Metrics dashboard', href: '/recipes/metrics-dashboard' },
           { title: 'Orders table', href: '/recipes/orders-table' },
           { title: 'Activity feed', href: '/recipes/activity-feed' },
+          { title: 'Status page', href: '/recipes/status-page' },
         ],
       },
     ],

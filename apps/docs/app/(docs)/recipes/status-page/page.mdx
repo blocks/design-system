@@ -1,0 +1,20 @@
+export const metadata = { title: 'Status page', description: 'A public status page with an overall banner, 90-day uptime strips per component and recent incidents with severity and update timelines.' }
+
+# Status page
+
+A public status page: an overall banner computed from each component’s current state, a 90-day uptime strip per component with its uptime percentage, a legend, and recent incidents in `Card`s with severity `Badge`s and their update history. `Stack`, `Heading`, `Text` and `Link` compose the rest.
+
+<Example src="recipes/status-page.tsx" title="Fernhill status" />
+
+## How it works
+
+- **State is never color alone.** The banner, each component’s status and the legend all pair a status color with an icon and words. The banner’s tone and text come from the same component data as the rows below it.
+- **Each strip is one image with a full description.** Ninety focusable bars would be ninety tab stops, so the strip is a single `role="img"` whose label gives the uptime and lists every day that wasn’t fully operational. Pointer users can hover any day to read its date, uptime and state under the strip.
+- **It fits any width.** The bars share the row with `flex: 1`, so the strip shrinks from a desktop column to a phone without scrolling.
+- **Incidents read newest first.** Each update is a list item with its stage, a `<time>` and the message; the latest update gets the accent rule.
+
+## App-owned CSS
+
+The banner tints, uptime bars, legend swatches and update timeline.
+
+<Source src="recipes/status-page.module.css" />
