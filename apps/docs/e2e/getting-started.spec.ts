@@ -4,13 +4,11 @@ test('a keyboard reader reaches the installation guide from the home page', asyn
   await page.goto('/')
   await expect(page.getByRole('heading', { level: 1, name: /Build with\s*Blocks\./ })).toBeVisible()
 
-  // The skip link comes first, then the header: the brand, System index and Docs.
+  // The skip link comes first, then the header: the brand and Docs.
   await page.keyboard.press('Tab')
   await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused()
   await page.keyboard.press('Tab')
   await expect(page.getByRole('link', { name: 'Blocks Design System home' }).first()).toBeFocused()
-  await page.keyboard.press('Tab')
-  await expect(page.getByRole('link', { name: 'System index' })).toBeFocused()
   await page.keyboard.press('Tab')
   const docs = page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Docs', exact: true })
   await expect(docs).toBeFocused()

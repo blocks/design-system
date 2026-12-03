@@ -100,10 +100,9 @@ test('a reader moves between the landing page and the docs', async ({ page }) =>
   await page.keyboard.press('Enter')
   await expect(page.getByRole('main')).toBeFocused()
 
-  // The in-page links.
-  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'System index' }).click()
-  await expect(page).toHaveURL('/#reference')
-  await expect(page.getByRole('heading', { level: 2, name: 'System index' })).toBeInViewport()
+  // The header links only to the docs and GitHub; Get started jumps to the quick start.
+  await expect(page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link')).toHaveText(['Docs', 'GitHub'])
+  await expect(page.getByRole('heading', { level: 2, name: 'Elements of the System' })).toBeVisible()
   await page.getByRole('link', { name: 'Get started', exact: true }).click()
   await expect(page).toHaveURL('/#start')
   await expect(page.getByRole('heading', { level: 2, name: 'Get started' })).toBeInViewport()

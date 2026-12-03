@@ -20,7 +20,7 @@ export function homepageMarkdown(link: (href: string) => string): string {
     `\`${exampleFile}\`:`,
     `\`\`\`tsx\n${exampleSource}\n\`\`\``,
     `Read the [installation guide](${link(links.installation)}). Agents: read [Using the docs from an agent](${link(links.agents)}).`,
-    '## System index',
+    '## Elements of the System',
     references.map((reference) => `- [${reference.title}](${link(reference.href)}): ${reference.description}`).join('\n'),
     '## Docs',
     indexSections.map((section) => `- ${section.title}: ${section.items.map((item) => `[${item.title}](${link(item.href)})`).join(', ')}`).join('\n'),

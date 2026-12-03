@@ -455,7 +455,7 @@
   border-color: var(--ds-indigo-3);
 }
 
-/* System index */
+/* Elements of the System */
 
 :where(.home) .reference {
   padding: clamp(31px, 3.2vw, 52px) 0 clamp(46px, 4.8vw, 76px);
@@ -1049,6 +1049,10 @@
   }
   :where(.home) .theme-preview {
     width: 62%;
+  }
+  :where(.home) .section-head {
+    flex-wrap: wrap;
+    row-gap: 10px;
   }
   :where(.home) .section-head .plain-link {
     font-size: 13px;

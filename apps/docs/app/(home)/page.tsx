@@ -125,7 +125,6 @@ export default function Home() {
             <span className="brand-descriptor">Design System</span>
           </div>
           <nav aria-label="Main navigation">
-            <a href="#reference">System index</a>
             <Link href={links.installation}>Docs</Link>
             <span className="nav-divider" />
             <a href={repositoryUrl} className="github" aria-label="GitHub repository">
@@ -165,7 +164,7 @@ export default function Home() {
         <section id="reference" className="reference" aria-labelledby="reference-title">
           <div className="section-head">
             <Heading as="h2" id="reference-title" dangerouslySetClassName="section-title">
-              System index
+              Elements of the System
             </Heading>
             <Link className="plain-link" href={links.installation}>
               <BookOpen size={16} aria-hidden />
