@@ -1,0 +1,18 @@
+export const metadata = { title: 'Article index', description: 'A blog index with a featured story, tag filters, a responsive grid of article cards with token-drawn art, and pagination.' }
+
+# Article index
+
+A company journal’s index: a featured story with gradient art drawn from tokens, tag filters as toggle `Button`s, a responsive `Grid` of article `Card`s with a tag `Badge`, title, excerpt, author initials, date and reading time, and numbered pages.
+
+<Example src="recipes/article-index.tsx" title="The Fieldnote Journal" />
+
+## How it works
+
+- The art is CSS only: layered radial gradients mixed from the theme’s colors with `color-mix`, and each tag swaps in its own hue through a custom property, so it adapts to light and dark with no images.
+- Each card’s title link stretches over the whole card with a positioned `::after`, so the card is one target while the link text stays the accessible name.
+- Choosing a tag goes back to page 1. Previous and Next use `aria-disabled` at the ends so they stay focusable, the current page has `aria-current="page"`, and a `role="status"` line says which articles are showing.
+- The featured card puts its art beside the text when its container is at least 34rem wide; the grid goes from one column to two at the `sm` breakpoint.
+
+## App-owned CSS
+
+<Source src="recipes/article-index.module.css" />
