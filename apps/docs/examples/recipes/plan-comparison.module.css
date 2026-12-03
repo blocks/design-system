@@ -1,0 +1,183 @@
+.root {
+  container-type: inline-size;
+}
+
+/* The table scrolls inside its region. */
+.scroller {
+  /* Positioned, so visually hidden text scrolls with the content instead of widening the page. */
+  position: relative;
+  overflow: auto;
+  border: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-border-radius-md);
+}
+
+.frame {
+  position: relative;
+}
+
+.scrollHint {
+  display: none;
+}
+
+.table {
+  min-width: 34rem;
+  border-collapse: separate;
+  border-spacing: 0;
+
+  & th,
+  & td {
+    border-bottom: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  }
+
+  & td {
+    padding-block: var(--ds-space-md);
+    text-align: center;
+    color: var(--ds-color-text);
+  }
+
+  & tbody th[scope="row"] {
+    font-size: var(--ds-font-size-sm);
+    font-weight: var(--ds-font-weight-body);
+    color: var(--ds-color-text);
+    white-space: normal;
+  }
+
+  /* Sticky header row… */
+  & thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding-block: var(--ds-space-md);
+    text-align: center;
+    vertical-align: bottom;
+    background-color: var(--ds-color-bg-subtle);
+  }
+
+  /* …and sticky first column, with the corner cell above both. */
+  & th:first-child:not([colspan]) {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: 11rem;
+    text-align: left;
+    background-color: var(--ds-color-bg);
+    box-shadow: inset calc(var(--ds-border-width-sm) * -1) 0 var(--ds-color-border-subtle);
+  }
+
+  & thead th:first-child {
+    z-index: 2;
+    background-color: var(--ds-color-bg-subtle);
+  }
+
+  & tfoot td,
+  & tfoot th {
+    padding-block: var(--ds-space-lg);
+    border-bottom: none;
+  }
+}
+
+/* The popular plan's column, tinted top to bottom. Opaque, because the
+   header cells are sticky and content scrolls beneath them. */
+.table .popular {
+  background-color: color-mix(in srgb, var(--ds-color-accent-subtle) 50%, var(--ds-color-bg));
+}
+
+.table thead .popular {
+  background-color: var(--ds-color-accent-subtle);
+}
+
+/* Group headings span the row; the label stays in view while scrolling. */
+.table .group {
+  padding-top: var(--ds-space-lg);
+  font-size: var(--ds-font-size-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background-color: var(--ds-color-bg);
+
+  & span {
+    position: sticky;
+    left: var(--ds-space-md);
+  }
+}
+
+/* Narrow: a slimmer feature column, a capped height so the sticky header
+   matters, a hint, and a fade at the right edge that says there's more. */
+@container (max-width: 36rem) {
+  .scroller {
+    max-height: 26rem;
+  }
+
+  .table {
+    min-width: 30rem;
+  }
+
+  .table th:first-child:not([colspan]) {
+    width: 8rem;
+  }
+
+  .scrollHint {
+    display: inline;
+  }
+
+  .frame::after {
+    content: "";
+    position: absolute;
+    top: var(--ds-border-width-sm);
+    right: var(--ds-border-width-sm);
+    bottom: var(--ds-border-width-sm);
+    width: var(--ds-space-xl);
+    pointer-events: none;
+    background: linear-gradient(to right, transparent, color-mix(in srgb, var(--ds-color-text) 14%, transparent));
+    border-radius: 0 var(--ds-border-radius-md) var(--ds-border-radius-md) 0;
+  }
+
+  /* Where scroll-driven animations exist, the fade leaves at the end. */
+  @supports (animation-timeline: scroll()) {
+    .frame {
+      timeline-scope: --plans;
+    }
+
+    .scroller {
+      scroll-timeline: --plans x;
+    }
+
+    .frame::after {
+      animation: fade-at-end linear both;
+      animation-timeline: --plans;
+    }
+  }
+}
+
+@keyframes fade-at-end {
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.included,
+.excluded {
+  width: var(--ds-icon-size-sm);
+  height: var(--ds-icon-size-sm);
+  vertical-align: middle;
+}
+
+.included {
+  color: var(--ds-color-success-text);
+}
+
+.excluded {
+  color: var(--ds-color-text-muted);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: var(--ds-space-xxs);
+  height: var(--ds-space-xxs);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

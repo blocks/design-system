@@ -1,0 +1,19 @@
+export const metadata = { title: 'Plan comparison', description: 'A feature comparison table across three plans with grouped rows, accessible check marks, a sticky header and first column, and a call-to-action row.' }
+
+# Plan comparison
+
+Every feature of three plans in one `Table`: rows grouped under Collaboration, Security and Support, check and dash icons that read as “Included” and “Not included”, limits as text, and a row of `Button` links at the foot. The header row and the feature column stay in place while the table scrolls inside its `TableContainer`.
+
+<Example src="recipes/plan-comparison.tsx" title="Compare plans" />
+
+## How it works
+
+- Each group is its own `TableBody` that opens with a `TableHead` of `scope="rowgroup"` spanning the row, and every feature name is a `TableHead` with `scope="row"`. A screen reader announces a cell as, for example, “Security, SAML single sign-on, Enterprise, Included”.
+- The icons are hidden from assistive technology and paired with visually hidden text, so the table never relies on a check mark or a color alone.
+- The `TableContainer` is a focusable, labelled region that scrolls. The popular plan’s column is tinted from its header down to its button, so the recommendation reads in every row and not only in the header `Badge`. The app’s CSS makes the header cells `position: sticky` at the top and the feature column sticky at the left, with the corner cell above both; the table switches to `border-collapse: separate` so the sticky cells keep their borders.
+- On a narrow container the feature column slims to 8rem, the region gets a capped height so the sticky header earns its keep, a line of text says to scroll sideways, and a fade at the right edge shows there is more. Where scroll-driven animations are supported, the fade leaves once you reach the end. The page itself never scrolls sideways. Each call to action’s accessible name includes its plan.
+- It is a Server Component: no state, and the parts are imported by name.
+
+## App-owned CSS
+
+<Source src="recipes/plan-comparison.module.css" />
