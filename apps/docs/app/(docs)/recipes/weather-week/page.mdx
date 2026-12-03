@@ -1,0 +1,18 @@
+export const metadata = { title: 'Weather week', description: 'A mountain forecast with current conditions, a week of range bars on one scale and hourly charts in tabs.' }
+
+# Weather week
+
+A summit forecast: current conditions in a hero, a seven-day strip whose high–low bars share one temperature scale, and the next 24 hours as a small chart for temperature, wind or snow, switched with `Tabs`. `Heading`, `Badge`, `Text` and `Stack` compose the rest, all from a Server Component.
+
+<Example src="recipes/weather-week.tsx" title="Cinder Peak summit forecast" />
+
+## How it works
+
+- Each day’s bar is positioned with two custom properties, `--from` and `--to`: the fractions of the week’s range below the low and above the high. The same two numbers draw a horizontal bar in a row on a phone and a vertical bar in a column on a wide layout, switched with a container query.
+- The day icons have `role="img"` and the condition as their label, and the highs and lows carry visually hidden “High” and “Low”, so the week reads as text, not only as shapes.
+- The hourly charts are decoration over a real table of the same values. Each point sits at the centre of its table column, so the chart and the numbers line up at any width; the SVG stretches with `preserveAspectRatio="none"` and keeps its line weight with `vector-effect: non-scaling-stroke`.
+- The page imports `TabsList`, `TabsTab` and `TabsPanel` by name, as a Server Component must; only the tabs hydrate.
+
+## App-owned CSS
+
+<Source src="recipes/weather-week.module.css" />

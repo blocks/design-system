@@ -1,0 +1,264 @@
+.forecast {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-xl);
+}
+
+/* Current conditions */
+.hero {
+  display: grid;
+  gap: var(--ds-space-lg);
+  padding: var(--ds-space-lg);
+  background:
+    linear-gradient(160deg, var(--ds-color-accent-subtle), transparent 70%),
+    var(--ds-color-bg-subtle);
+  border: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-border-radius-xl);
+}
+
+.now {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: var(--ds-space-md);
+
+  & > :last-child {
+    grid-column: 2;
+  }
+}
+
+.nowIcon {
+  grid-row: span 2;
+  width: calc(var(--ds-space-xl) * 2);
+  height: calc(var(--ds-space-xl) * 2);
+  color: var(--ds-color-accent-text);
+  stroke-width: 1.5;
+}
+
+.temperature {
+  margin: 0;
+  font-size: var(--ds-font-size-xxxxl);
+  font-weight: var(--ds-font-weight-semibold);
+  line-height: var(--ds-line-height-heading);
+  font-variant-numeric: tabular-nums;
+}
+
+.degree {
+  font-size: var(--ds-font-size-xl);
+  vertical-align: top;
+  color: var(--ds-color-text-muted);
+}
+
+.readings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ds-space-md) var(--ds-space-lg);
+  margin: 0;
+
+  & dt {
+    font-size: var(--ds-font-size-xs);
+    color: var(--ds-color-text-muted);
+  }
+
+  & dd {
+    margin: 0;
+    font-weight: var(--ds-font-weight-semibold);
+  }
+}
+
+.readings .subtle {
+  font-size: var(--ds-font-size-xs);
+  font-weight: var(--ds-font-weight-body);
+  color: var(--ds-color-text-muted);
+}
+
+@container (min-width: 34rem) {
+  .hero {
+    grid-template-columns: auto 1fr;
+    padding: var(--ds-space-xl);
+  }
+
+  .hero > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .readings {
+    align-self: center;
+    padding-left: var(--ds-space-xl);
+    border-left: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  }
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-md);
+}
+
+/*
+ * The week. Narrow: one row per day (day, icon, low, bar, high). Wide: a strip
+ * of columns with vertical bars. --from and --to are the fractions of the
+ * shared scale below the low and above the high.
+ */
+.days {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.day {
+  display: grid;
+  grid-template-areas: "day icon low range high";
+  grid-template-columns: calc(var(--ds-space-xxl) * 0.75) var(--ds-icon-size-md) calc(var(--ds-space-xl) + var(--ds-space-sm)) 1fr calc(var(--ds-space-xl) + var(--ds-space-sm));
+  align-items: center;
+  gap: var(--ds-space-md);
+  padding: var(--ds-space-md) var(--ds-space-sm);
+  font-variant-numeric: tabular-nums;
+
+  & + & {
+    border-top: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  }
+
+  &[data-today] {
+    font-weight: var(--ds-font-weight-semibold);
+  }
+}
+
+.dayName {
+  grid-area: day;
+}
+
+.dayIcon {
+  grid-area: icon;
+  width: var(--ds-icon-size-md);
+  height: var(--ds-icon-size-md);
+  color: var(--ds-color-accent-text);
+}
+
+.high {
+  grid-area: high;
+  font-weight: var(--ds-font-weight-semibold);
+}
+
+.low {
+  grid-area: low;
+  color: var(--ds-color-text-muted);
+  text-align: right;
+}
+
+.range {
+  position: relative;
+  grid-area: range;
+  height: var(--ds-space-sm);
+  background-color: var(--ds-color-surface-active);
+  border-radius: var(--ds-border-radius-pill);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0 calc(var(--to) * 100%) 0 calc(var(--from) * 100%);
+    background: linear-gradient(to right, var(--ds-color-accent), var(--ds-color-accent-text));
+    border-radius: inherit;
+  }
+}
+
+@container (min-width: 34rem) {
+  .days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: var(--ds-space-sm);
+  }
+
+  .day {
+    grid-template-areas: "day" "icon" "high" "range" "low";
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto calc(var(--ds-space-xxl) * 1.5) auto;
+    justify-items: center;
+    gap: var(--ds-space-sm);
+    padding: var(--ds-space-md) var(--ds-space-sm);
+    border-radius: var(--ds-border-radius-md);
+
+    & + & {
+      border-top: none;
+    }
+
+    &[data-today] {
+      background-color: var(--ds-color-accent-subtle);
+    }
+  }
+
+  .low {
+    text-align: center;
+  }
+
+  .range {
+    width: var(--ds-space-sm);
+    height: 100%;
+
+    &::after {
+      inset: calc(var(--to) * 100%) 0 calc(var(--from) * 100%);
+      background: linear-gradient(to top, var(--ds-color-accent), var(--ds-color-accent-text));
+    }
+  }
+}
+
+/* Hourly chart and the table under it */
+.panel {
+  padding-top: var(--ds-space-md);
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  height: calc(var(--ds-space-xxl) + var(--ds-space-md));
+  overflow: visible;
+}
+
+.line {
+  fill: none;
+  stroke: var(--ds-color-accent);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.area {
+  fill: color-mix(in srgb, var(--ds-color-accent) 14%, transparent);
+}
+
+.bar {
+  fill: var(--ds-color-accent);
+}
+
+.hourly {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+
+  & th {
+    padding-top: var(--ds-space-sm);
+    font-size: var(--ds-font-size-xxs);
+    font-weight: var(--ds-font-weight-medium);
+    color: var(--ds-color-text-muted);
+    border-top: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  }
+
+  & td {
+    padding-top: var(--ds-space-xs);
+    font-size: var(--ds-font-size-sm);
+    font-weight: var(--ds-font-weight-semibold);
+  }
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: var(--ds-space-xxs);
+  height: var(--ds-space-xxs);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
