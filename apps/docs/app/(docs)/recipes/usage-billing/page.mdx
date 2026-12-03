@@ -1,0 +1,20 @@
+export const metadata = { title: 'Usage and billing', description: 'A billing page with the current plan, a plan-change dialog, usage meters that warn past 80%, the payment method and invoice history.' }
+
+# Usage and billing
+
+A workspace billing page: the current plan in a `Card` with its renewal date and a `Modal` to change it, the masked payment method, usage meters for API calls, seats and storage, and a billing history `Table` with invoice downloads.
+
+<Example src="recipes/usage-billing.tsx" title="Fernhill billing" />
+
+## How it works
+
+- **Meters are meters.** Each bar is a `role="meter"` labelled by its heading, with `aria-valuenow`, `aria-valuemax` and an `aria-valuetext` that reads “84,210 of 100,000, 84%”. Past 80% the fill turns to the warning color and a line of text with an icon says so, so the warning never depends on color.
+- **Limits follow the plan.** Changing plan in the dialog re-renders the meters against the new limits. Plans with fewer seats than the team uses are disabled in the `RadioGroup`.
+- **The dialog is a form.** The `RadioGroup` submits through `FormData`, Cancel is `type="button"`, and a toast confirms the change.
+- **Links say what they download.** Each “PDF” link carries the invoice number in visually hidden text, so a list of links still makes sense out of context. On a phone each invoice becomes two lines (date and amount, then number, status and download), and the plan and payment cards stack.
+
+## App-owned CSS
+
+The two-up summary, the card glyph, the meter bars and the narrow-screen invoice layout.
+
+<Source src="recipes/usage-billing.module.css" />

@@ -134,6 +134,7 @@ export const nav: NavSection[] = [
           { title: 'Orders table', href: '/recipes/orders-table' },
           { title: 'Activity feed', href: '/recipes/activity-feed' },
           { title: 'Status page', href: '/recipes/status-page' },
+          { title: 'Usage and billing', href: '/recipes/usage-billing' },
         ],
       },
     ],
