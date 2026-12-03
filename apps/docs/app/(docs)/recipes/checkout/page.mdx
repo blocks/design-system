@@ -1,0 +1,19 @@
+export const metadata = { title: 'Checkout', description: 'A one-page checkout with contact, address, shipping method cards, card payment, an optional billing address and validation on submit.' }
+
+# Checkout
+
+A single-page checkout: contact email, a shipping address in a responsive `Grid` of `Field`s, shipping methods as a `RadioGroup` of cards with prices and arrival dates, card payment, and a `Checkbox` that reveals a billing address when it’s unchecked. The order summary `Card` follows the chosen shipping method, and Place order validates everything at once.
+
+<Example src="recipes/checkout.tsx" title="Checkout" />
+
+## How it works
+
+- The form is native and uncontrolled: Place order reads it with `FormData`, so the browser’s autofill works through the `autocomplete` tokens (`shipping postal-code`, `cc-number`, `cc-exp`, `cc-csc`). Only the card number and expiry are controlled, to group digits and insert the slash as you type, and every number field uses `inputMode="numeric"` for a phone’s number pad.
+- Validation runs on submit with `noValidate` on the form. Each failing `Field` gets `invalid` and a `Field.Error`, which `Field` links to its input with `aria-describedby`, focus moves to the first invalid field, and a short alert above the button counts what’s left. Editing a field clears its error.
+- Each section is a `fieldset` whose legend holds an `h3`, so the groups are named for screen readers and appear in the heading outline. The shipping methods are one `RadioGroup`; each `Radio`’s label is drawn as a card, so the name, arrival date and price are all part of its accessible name.
+- The billing address is not rendered while “same as shipping” is checked, so its required fields are only checked when they are shown.
+- On a phone the summary collapses to one row under the heading, “Show order summary” with the total, a button with `aria-expanded` that opens the details. From 38rem wide the toggle goes away and the summary is a sticky second column, always open, beside the form it totals. Address fields stay in pairs (first and last name, city and state) even on a phone.
+
+## App-owned CSS
+
+<Source src="recipes/checkout.module.css" />

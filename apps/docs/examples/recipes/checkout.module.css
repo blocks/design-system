@@ -1,0 +1,193 @@
+.root {
+  container-type: inline-size;
+}
+
+/* On a phone the summary is a collapsed row above the form; with room it
+   becomes a sticky column, always open, and the toggle goes away. */
+.layout {
+  display: grid;
+  gap: var(--ds-space-xl);
+}
+
+.summaryToggle {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-md);
+  width: 100%;
+  padding: 0;
+  font: inherit;
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-semibold);
+  color: var(--ds-color-text);
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+
+  & > span:first-child {
+    flex: 1;
+    color: var(--ds-color-accent-text);
+  }
+
+  &:focus-visible {
+    outline: var(--ds-border-width-md) solid var(--ds-color-focus-ring);
+    outline-offset: var(--ds-space-sm);
+  }
+}
+
+.chevron {
+  flex-shrink: 0;
+  width: var(--ds-icon-size-sm);
+  height: var(--ds-icon-size-sm);
+  transition: rotate var(--ds-duration-normal) var(--ds-easing-standard);
+
+  [aria-expanded="true"] > & {
+    rotate: 180deg;
+  }
+}
+
+/* Stack's display class outranks the browser's [hidden] rule, so restate it. */
+.summaryBody[hidden] {
+  display: none;
+}
+
+.summaryBody {
+  margin-top: var(--ds-space-lg);
+}
+
+.summaryTitle {
+  display: none;
+}
+
+@container (min-width: 38rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 16rem;
+    align-items: start;
+  }
+
+  .summary {
+    position: sticky;
+    top: var(--ds-space-xxl);
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .summary .summaryToggle {
+    display: none;
+  }
+
+  .summary .summaryBody,
+  .summary .summaryBody[hidden] {
+    display: flex;
+    margin-top: 0;
+  }
+
+  .summary .summaryTitle {
+    display: block;
+  }
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.amount {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.totals {
+  display: grid;
+  gap: var(--ds-space-sm);
+  margin: 0;
+  font-size: var(--ds-font-size-sm);
+}
+
+.row,
+.totalRow {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ds-space-md);
+
+  & dt {
+    color: var(--ds-color-text-muted);
+  }
+
+  & dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.totalRow {
+  padding-top: var(--ds-space-md);
+  margin-top: var(--ds-space-sm);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-semibold);
+  border-top: var(--ds-border-width-sm) solid var(--ds-color-border);
+
+  & dt {
+    color: var(--ds-color-text);
+  }
+}
+
+.fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.legend {
+  padding: 0;
+  margin-bottom: var(--ds-space-lg);
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+/* Shipping methods: each Radio's label becomes a selectable card. */
+.root .methods {
+  gap: var(--ds-space-sm);
+}
+
+.root .methods > label {
+  display: flex;
+  gap: var(--ds-space-lg);
+  padding: var(--ds-space-lg);
+  border: var(--ds-border-width-sm) solid var(--ds-color-border);
+  border-radius: var(--ds-border-radius-md);
+  transition: border-color var(--ds-duration-fast) var(--ds-easing-standard);
+
+  &:hover {
+    border-color: var(--ds-color-border-strong);
+  }
+
+  &:has([data-checked]) {
+    background-color: var(--ds-color-accent-subtle);
+    border-color: var(--ds-color-accent);
+  }
+}
+
+.submit {
+  width: 100%;
+}
+
+.icon {
+  width: var(--ds-icon-size-sm);
+  height: var(--ds-icon-size-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root .methods > label,
+  .chevron {
+    transition: none;
+  }
+}
