@@ -1,0 +1,19 @@
+export const metadata = { title: 'Shopping cart', description: 'A cart with quantity steppers, removable lines, a validated promo code, a free-shipping meter, an order summary and an empty state.' }
+
+# Shopping cart
+
+A bag of outdoor gear: each line has art, its name and variant, a quantity stepper, a Remove `Button` and a line total. The summary `Card` holds a free-shipping meter, a promo code `Field` and the totals, and removing the last item swaps everything for an empty state. Try the code `TRAIL10`, or any other code to see the error.
+
+<Example src="recipes/shopping-cart.tsx" title="Your bag" />
+
+## How it works
+
+- The line items are the only state. Subtotal, discount, shipping, tax, total and the item count are derived from them on every render, so a stepper press or a removal updates the whole summary at once.
+- Each stepper is a labelled `fieldset` of two buttons, named for the item (“Decrease quantity of Summit 28 L daypack”), around an `output` that announces the new quantity. The minus button is disabled at 1, so removing an item is always a deliberate press of Remove.
+- Removing a line takes its buttons with it, so focus moves to the cart heading rather than falling back to the page, and a toast names what was removed.
+- The promo code is a small form of its own. An unknown code sets `invalid` on the `Field` and shows a `Field.Error`, which `Field` links to the input; typing clears it. A valid code turns into a status line with a Remove button and a discount row.
+- The shipping meter is decorative: the sentence above it says how much more is needed, and updates politely.
+
+## App-owned CSS
+
+<Source src="recipes/shopping-cart.module.css" />
