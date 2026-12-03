@@ -1,0 +1,171 @@
+/* A mock storefront with the consent banner docked along its bottom edge. */
+
+.site {
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 26rem;
+  padding: var(--ds-space-lg);
+  overflow: hidden;
+  background: var(--ds-color-bg-subtle);
+  border: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-border-radius-xl);
+}
+
+/* Placeholder page content, drawn with tokens and kept out of the a11y tree. */
+.page {
+  position: absolute;
+  inset: var(--ds-space-lg);
+  display: grid;
+  grid-template-rows: auto 8rem auto;
+  align-content: start;
+  gap: var(--ds-space-lg);
+}
+
+.nav,
+.lines {
+  display: flex;
+  gap: var(--ds-space-md);
+
+  & span {
+    height: var(--ds-space-md);
+    background: var(--ds-color-border-subtle);
+    border-radius: var(--ds-border-radius-pill);
+  }
+}
+
+.nav span {
+  width: 3rem;
+
+  &:first-child {
+    width: 5rem;
+    margin-right: auto;
+    background: var(--ds-color-border);
+  }
+}
+
+.lines {
+  flex-direction: column;
+
+  & span:nth-child(1) {
+    width: 70%;
+  }
+
+  & span:nth-child(2) {
+    width: 85%;
+  }
+
+  & span:nth-child(3) {
+    width: 50%;
+  }
+}
+
+.hero {
+  background: color-mix(in srgb, var(--ds-color-accent) 12%, transparent);
+  border-radius: var(--ds-border-radius-md);
+}
+
+.banner {
+  position: relative;
+  display: grid;
+  gap: var(--ds-space-md);
+  padding: var(--ds-space-lg);
+  background: var(--ds-color-bg);
+  border: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-border-radius-xl);
+  box-shadow: var(--ds-shadow-lg);
+  animation: rise var(--ds-duration-normal) var(--ds-easing-emphasized);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--ds-control-height-sm);
+  height: var(--ds-control-height-sm);
+  color: var(--ds-color-accent-text);
+  background: var(--ds-color-accent-subtle);
+  border-radius: var(--ds-border-radius-circle);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--ds-space-sm);
+
+  /* Customize sits apart from the two answers. */
+  & > :first-child {
+    margin-right: auto;
+  }
+}
+
+/* On a phone the two answers share a row and Customize goes beneath them. */
+@container (max-width: 30rem) {
+  /* The banner is taller on a phone; two skeleton lines clear its top edge. */
+  .lines span:nth-child(3) {
+    display: none;
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .actions > :first-child {
+    grid-column: 1 / -1;
+    order: 1;
+    justify-self: center;
+    margin-right: 0;
+  }
+}
+
+.collapsed {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-md);
+  align-self: flex-start;
+  padding: var(--ds-space-xs) var(--ds-space-md) var(--ds-space-xs) var(--ds-space-xs);
+  background: var(--ds-color-bg);
+  border: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-border-radius-md);
+  box-shadow: var(--ds-shadow-md);
+  animation: rise var(--ds-duration-normal) var(--ds-easing-emphasized);
+}
+
+.categories {
+  display: grid;
+  margin: 0;
+  padding: 0 var(--ds-space-lg) var(--ds-space-lg);
+  list-style: none;
+
+  & li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ds-space-lg);
+    padding-block: var(--ds-space-md);
+  }
+
+  & li + li {
+    border-top: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--ds-space-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner,
+  .collapsed {
+    animation: none;
+  }
+}

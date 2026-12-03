@@ -1,0 +1,20 @@
+export const metadata = { title: 'Cookie consent', description: 'A cookie consent banner with Accept all, Reject all and Customize, a dialog of category switches and a small settings button that reopens it.' }
+
+# Cookie consent
+
+A consent banner docked along the bottom of a mock storefront. Accept all and Reject all decide in one click; Customize opens a `Modal` of categories, each a `Switch` with a description, with Necessary locked on. Once the reader chooses, the banner collapses into a small “Cookie settings” `Button` that reopens it, and a `toast` confirms what was saved.
+
+<Example src="recipes/cookie-consent.tsx" title="Cookie consent" />
+
+## How it works
+
+- **Rejecting is as easy as accepting.** Reject all and Accept all are the same primary `Button`, side by side, and Customize is the quiet `link` variant.
+- **Focus follows whatever is on screen.** The banner and the settings button take focus as they mount (but not on first render), and the dialog’s `finalFocus` sends focus to the settings button after a choice, since the button that opened it is gone.
+- **Switches are labelled and described.** Each `Switch` uses `aria-labelledby` for the category name and `aria-describedby` for what the cookies do. Necessary is disabled and says “Always on” in words.
+- **The page is decoration.** The skeleton storefront is drawn with tokens and hidden from assistive technology. A container query lays the answers out side by side on a phone, with Customize beneath them, and the icon sits inline with the title so the banner stays short.
+
+## App-owned CSS
+
+The mock storefront, the banner and the collapsed settings button.
+
+<Source src="recipes/cookie-consent.module.css" />

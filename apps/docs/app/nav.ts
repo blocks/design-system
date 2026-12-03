@@ -120,6 +120,7 @@ export const nav: NavSection[] = [
           { title: 'Notification preferences', href: '/recipes/notification-preferences' },
           { title: 'Contact form', href: '/recipes/contact-form' },
           { title: 'Setup wizard', href: '/recipes/setup-wizard' },
+          { title: 'Cookie consent', href: '/recipes/cookie-consent' },
         ],
       },
       {
