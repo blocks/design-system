@@ -137,10 +137,6 @@ export default function Home() {
       <main id="main" className="frame" tabIndex={-1}>
         <section className="hero" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <div className="eyebrow">
-              <span className="eyebrow-line" />
-              React design system
-            </div>
             <Heading as="h1" id="hero-title" dangerouslySetClassName="hero-title">
               Build with
               <br />

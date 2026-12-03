@@ -93,7 +93,6 @@
 :where(.home) .code-title,
 :where(.home) .code-title > span,
 :where(.home) .command-line,
-:where(.home) .eyebrow,
 :where(.home) .section-head,
 :where(.home) .card-title,
 :where(.home) .theme-top,
@@ -193,28 +192,11 @@
   padding-block: var(--ds-space-lg);
 }
 
-:where(.home) .eyebrow,
 :where(.home) .study-meta,
 :where(.home) .study-id,
 :where(.home) .font-caption,
 :where(.home) .swatch span {
   font-family: var(--mono);
-}
-
-:where(.home) .eyebrow {
-  font-size: 12px;
-  line-height: 1.4;
-  letter-spacing: 0.135em;
-  text-transform: uppercase;
-  font-weight: 550;
-  gap: 10px;
-  color: var(--ds-color-accent-text);
-}
-
-:where(.home) .eyebrow-line {
-  height: 2px;
-  width: 21px;
-  background: var(--accent);
 }
 
 :where(.home) .hero h1.hero-title {
@@ -223,7 +205,7 @@
   letter-spacing: -0.063em;
   line-height: 0.92;
   font-size: clamp(76px, 8.6vw, 138px);
-  margin: clamp(23px, 2vw, 32px) 0 clamp(18px, 1.55vw, 25px);
+  margin: 0 0 clamp(18px, 1.55vw, 25px);
   color: var(--ink);
 }
 
@@ -904,7 +886,7 @@
   }
   :where(.home) .hero h1.hero-title {
     font-size: clamp(76px, 13vw, 100px);
-    margin: 17px 0 19px;
+    margin: 0 0 19px;
   }
   :where(.home) .intro {
     font-size: 18px;
