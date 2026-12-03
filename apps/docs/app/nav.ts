@@ -130,6 +130,7 @@ export const nav: NavSection[] = [
         title: 'Data and dashboards',
         items: [
           { title: 'Station summary', href: '/recipes/station-summary' },
+          { title: 'Metrics dashboard', href: '/recipes/metrics-dashboard' },
         ],
       },
     ],

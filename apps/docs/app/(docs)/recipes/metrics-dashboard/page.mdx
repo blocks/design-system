@@ -1,0 +1,20 @@
+export const metadata = { title: 'Metrics dashboard', description: 'A SaaS overview with a working range Select, KPI cards with change badges and sparklines, a daily signups bar chart and a plan breakdown.' }
+
+# Metrics dashboard
+
+A SaaS overview for a fictional workspace: a range `Select` that switches every number on the page, four KPI `Card`s with a change `Badge` and a sparkline, a bar chart of daily signups with axis labels and a written summary, and a breakdown of signups by plan. `Stack`, `Heading`, `Text` and `Table` do the rest.
+
+<Example src="recipes/metrics-dashboard.tsx" title="Fernhill overview" />
+
+## How it works
+
+- **One source of truth.** The signups card, the chart, its summary, the table view and the plan breakdown all derive from the same daily series, so changing the range can never leave two numbers disagreeing. The data comes from fixed integer arithmetic, so the server and the browser render the same page.
+- **Change badges carry meaning, not just color.** The arrow and sign show direction; the tone shows whether that direction is good. Churn falling is a green, downward badge. A visually hidden “vs. the previous period” completes the sentence for screen readers.
+- **The chart is readable without seeing it.** The plot is a `role="img"` described by the summary sentence below it, and “View as a table” opens every value in a `TableContainer`. Hovering a bar highlights it and shows its day and count in the chart’s header; each column is full height, so short bars are as easy to hit as tall ones. Sparklines are decorative and hidden from assistive technology.
+- **Layout follows the component’s width.** A container query puts the KPIs in four columns when the dashboard has room and two on a phone.
+
+## App-owned CSS
+
+The chart geometry, gridlines, sparklines and plan bars are app visuals drawn with tokens only, so they follow the light and dark themes.
+
+<Source src="recipes/metrics-dashboard.module.css" />
