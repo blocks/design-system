@@ -34,7 +34,7 @@ export default function Holdings() {
           {holdings.map((holding) => (
             <TableRow key={holding.symbol}>
               <TableHead scope="row">
-                <Link href={`#equity-${holding.symbol.toLowerCase()}`}>{holding.symbol}</Link>
+                <Link href={`#equity-${holding.symbol.toLowerCase()}`} fontSize="sm">{holding.symbol}</Link>
               </TableHead>
               <TableCell>{holding.name}</TableCell>
               <TableCell textAlign="right">{holding.shares}</TableCell>

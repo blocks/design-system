@@ -235,7 +235,7 @@ export default function UsageBilling() {
                     {invoice.amount}
                   </TableCell>
                   <TableCell textAlign="right" dangerouslySetClassName={styles.cellDownload}>
-                    <Link href={`#invoice-${invoice.id}`} fontSize="sm" dangerouslySetClassName={styles.download}>
+                    <Link href={`#invoice-${invoice.id}`} dangerouslySetClassName={styles.download}>
                       <Download aria-hidden size={14} />
                       PDF<span className="visually-hidden">, invoice {invoice.id}</span>
                     </Link>

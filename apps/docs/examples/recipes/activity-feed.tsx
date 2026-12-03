@@ -202,7 +202,7 @@ export default function ActivityFeed() {
                             {event.actor}
                           </Text>{' '}
                           {event.action}{' '}
-                          <Link href={event.target.href} fontSize="sm">
+                          <Link href={event.target.href}>
                             {event.target.label}
                           </Link>
                           {event.detail && ` ${event.detail}`}

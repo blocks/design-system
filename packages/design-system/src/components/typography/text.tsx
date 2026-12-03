@@ -12,16 +12,17 @@ import type {
 } from "../../shared/escape-hatch.js";
 import { clsx } from "../../shared/clsx.js";
 
-type FontSizeValue = FontSizeToken;
-type LineHeightValue = LineHeightToken;
+// `inherit` sets no size class, so the text takes its parent's value.
+type FontSizeValue = FontSizeToken | "inherit";
+type LineHeightValue = LineHeightToken | "inherit";
 type ColorValue = ColorToken;
 
 export interface BaseTextProps
   extends FontWeightProps, MarginProps, FontFamilyProps, EscapeHatchProps {
   children?: ReactNode;
-  /** A font size token, e.g. `"sm"` or `"heading"`. Defaults to `"body"`. */
+  /** A font size token, e.g. `"sm"` or `"heading"`, or `"inherit"` to keep the parent's size. Defaults to `"body"`. */
   fontSize?: FontSizeValue;
-  /** `body` or `heading`. Defaults to `"body"`. */
+  /** `body` or `heading`, or `"inherit"` to keep the parent's. Defaults to `"body"`. */
   lineHeight?: LineHeightValue;
   /** A color token. Defaults to `"text"`. */
   color?: ColorValue;
@@ -57,10 +58,10 @@ export const Text = <T extends ElementType = "span">({
   );
 
   const className = clsx(
-    textStyles[`font-size-${fontSize}`],
+    fontSize === "inherit" ? undefined : textStyles[`font-size-${fontSize}`],
     fontWeightClass,
     fontFamilyClass,
-    textStyles[`line-height-${lineHeight}`],
+    lineHeight === "inherit" ? undefined : textStyles[`line-height-${lineHeight}`],
     colorStyles[`color-${color}`],
     marginClass,
     dangerouslySetClassName,

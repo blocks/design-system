@@ -100,7 +100,7 @@ export default function CookieConsent() {
             </Stack>
             <BodySmall color="text-muted" margin="none">
               Necessary cookies run Fernway Outfitters. With your OK, others help us measure traffic and ads.{' '}
-              <Link href="#cookie-policy" fontSize="sm">
+              <Link href="#cookie-policy">
                 Cookie policy
               </Link>
             </BodySmall>

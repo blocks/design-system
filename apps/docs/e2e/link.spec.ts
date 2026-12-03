@@ -38,3 +38,16 @@ test('follow native and Next links from a reference page', async ({ page }) => {
   await expect(page).toHaveURL('/components/link')
   await expect(related.getByRole('link', { name: 'Box, with a native link' })).toBeVisible()
 })
+
+test('a link takes the size of the text around it', async ({ page }) => {
+  await page.goto('/recipes/sign-in')
+  const fontSize = (locator: Locator) => locator.evaluate((element) => getComputedStyle(element).fontSize)
+
+  // In the small "New to Ledger?" line, the link is small too.
+  const create = page.getByRole('link', { name: 'Create an account' })
+  const sentence = create.locator('xpath=..')
+  expect(await fontSize(create)).toBe(await fontSize(sentence))
+
+  // A standalone link sets its own size: "Forgot password?" is `fontSize="sm"` beside a label.
+  await expect(page.getByRole('link', { name: 'Forgot password?' })).toHaveCSS('font-size', '14px')
+})
