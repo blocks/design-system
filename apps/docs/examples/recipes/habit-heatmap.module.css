@@ -1,0 +1,152 @@
+.heatmap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-lg);
+}
+
+.stats {
+  & > div {
+    padding: var(--ds-space-md) var(--ds-space-lg);
+    background-color: var(--ds-color-bg-subtle);
+    border: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+    border-radius: var(--ds-border-radius-md);
+  }
+
+  & dt {
+    display: flex;
+    align-items: center;
+    gap: var(--ds-space-sm);
+    font-size: var(--ds-font-size-xs);
+    color: var(--ds-color-text-muted);
+  }
+
+  & dd {
+    margin: var(--ds-space-xs) 0 0;
+    font-size: var(--ds-font-size-lg);
+    font-weight: var(--ds-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* The year scrolls inside its own region when the column is too narrow for it. */
+.scroller {
+  position: relative;
+  overflow-x: auto;
+  padding-block: var(--ds-space-xs);
+  overscroll-behavior-x: contain;
+}
+
+.grid {
+  width: 100%;
+  min-width: calc(var(--ds-space-xxxxl) * 2.25);
+  table-layout: fixed;
+  border-collapse: collapse;
+
+  & th {
+    padding: 0;
+    font-size: var(--ds-font-size-xxs);
+    font-weight: var(--ds-font-weight-body);
+    color: var(--ds-color-text-muted);
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  /* The weekday labels stay put while the weeks scroll under them. */
+  & tbody th,
+  & thead td {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: calc(var(--ds-space-xl) - var(--ds-space-sm));
+    background-color: var(--ds-color-bg);
+  }
+
+  /* Half the gap on each side of every cell. */
+  & td,
+  & thead th {
+    padding: var(--ds-space-xxs);
+  }
+}
+
+/*
+ * Month labels stick just right of the weekday column, so the month you've
+ * scrolled into keeps a whole label instead of a fragment under the column.
+ */
+.month {
+  position: sticky;
+  left: calc(var(--ds-space-xl) - var(--ds-space-sm) + var(--ds-space-xs));
+  display: inline-block;
+}
+
+.cell {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  background-color: var(--ds-color-surface);
+  border: none;
+  border-radius: calc(var(--ds-border-radius-sm) / 2);
+  cursor: pointer;
+
+  &:hover {
+    outline: var(--ds-border-width-sm) solid var(--ds-color-border-strong);
+  }
+
+  &[data-active] {
+    outline: var(--ds-border-width-md) solid var(--ds-color-text);
+    outline-offset: var(--ds-space-xxs);
+  }
+
+  &:focus-visible {
+    outline: var(--ds-border-width-md) solid var(--ds-color-focus-ring);
+    outline-offset: var(--ds-space-xxs);
+  }
+}
+
+.swatch {
+  width: calc(var(--ds-space-md) + var(--ds-space-xs));
+  aspect-ratio: 1;
+  background-color: var(--ds-color-surface);
+  border-radius: calc(var(--ds-border-radius-sm) / 2);
+}
+
+/* Five steps of one hue: the empty surface, then the accent at rising strength. */
+.cell[data-level="1"],
+.swatch[data-level="1"] {
+  background-color: color-mix(in srgb, var(--ds-color-accent) 40%, transparent);
+}
+
+.cell[data-level="2"],
+.swatch[data-level="2"] {
+  background-color: color-mix(in srgb, var(--ds-color-accent) 60%, transparent);
+}
+
+.cell[data-level="3"],
+.swatch[data-level="3"] {
+  background-color: color-mix(in srgb, var(--ds-color-accent) 80%, transparent);
+}
+
+.cell[data-level="4"],
+.swatch[data-level="4"] {
+  background-color: var(--ds-color-accent);
+}
+
+.readout {
+  min-height: calc(var(--ds-font-size-sm) * var(--ds-line-height-body));
+  font-variant-numeric: tabular-nums;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-xs);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: var(--ds-space-xxs);
+  height: var(--ds-space-xxs);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

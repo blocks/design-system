@@ -186,6 +186,7 @@ export const nav: NavSection[] = [
           { title: 'Nutrition label', href: '/recipes/nutrition-label' },
           { title: 'Boarding pass', href: '/recipes/boarding-pass' },
           { title: 'Weather week', href: '/recipes/weather-week' },
+          { title: 'Habit heatmap', href: '/recipes/habit-heatmap' },
         ],
       },
     ],

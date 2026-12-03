@@ -1,0 +1,19 @@
+export const metadata = { title: 'Habit heatmap', description: 'A year-at-a-glance habit heatmap with streak stats, a habit picker and a keyboard-navigable grid of days.' }
+
+# Habit heatmap
+
+A year of one habit at a glance: a 52-week grid of days in five intensities, month and weekday labels, a legend, and current and longest streaks. A `Select` switches between habits, `Grid` lays out the stats, and the heatmap itself is an app-owned table.
+
+<Example src="recipes/habit-heatmap.tsx" title="A year of habits" />
+
+## How it works
+
+- The data is deterministic: a fixed “today” and a small seeded random generator per habit, so the server and client draw the same year and nothing changes between renders. Each habit has its own shape (weekend runs and a summer holiday, reading streaks, a cello habit that grows through the year).
+- The grid is a table whose rows are weekdays and whose cells hold buttons. Each button’s label is the date and amount (“Tue, Mar 3, 2026: 9 km”), so the intensity never relies on color alone. Only one day is in the tab order; the arrow keys move by a day or a week and Home and End jump to the ends, as in a calendar.
+- Hovering or focusing a day shows it in the readout under the grid. The readout is hidden from screen readers, which already hear the focused day’s label.
+- Intensity is one hue: the empty surface, then `--ds-color-accent` mixed with transparent at 25, 50 and 75 percent, then the accent itself, so it holds up in both themes.
+- On a phone the grid keeps its size and scrolls sideways inside its region, starting at the most recent weeks, while the weekday column stays in view and each month label sticks beside it rather than sliding under it.
+
+## App-owned CSS
+
+<Source src="recipes/habit-heatmap.module.css" />
