@@ -1,7 +1,7 @@
 /* Shared by Checkbox, Radio and Switch */
 .label {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--ds-space-md);
   font-size: var(--ds-font-size-sm);
   line-height: var(--ds-line-height-body);
@@ -11,6 +11,19 @@
   &:has([data-disabled]) {
     cursor: not-allowed;
     color: var(--ds-color-text-muted);
+  }
+
+  /*
+   * The control centers on the label's first line (font size × line height),
+   * so a label that wraps hangs below it. Both controls are content-box: the
+   * box adds its border, the switch its padding around the track.
+   */
+  & > .box {
+    margin-block-start: calc((var(--ds-font-size-sm) * var(--ds-line-height-body) - var(--ds-icon-size-sm)) / 2 - var(--ds-border-width-sm));
+  }
+
+  & > .switch {
+    margin-block-start: calc((var(--ds-font-size-sm) * var(--ds-line-height-body) - var(--ds-icon-size-sm)) / 2 - var(--ds-space-xs) * 2);
   }
 }
 

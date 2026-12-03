@@ -32,3 +32,21 @@ test('select part of a group and then all of it', async ({ page }) => {
   await form.getByRole('button', { name: 'Save alerts' }).click()
   await expect(page).toHaveURL('/components/checkbox?station=mount-hood&station=alta&station=stevens-pass')
 })
+
+test.describe('on a narrow phone', () => {
+  test.use({ viewport: { width: 320, height: 640 } })
+
+  test('a checkbox lines up with the first line of a label that wraps', async ({ page }) => {
+    await page.goto('/recipes/sign-up')
+    const checkbox = page.getByRole('checkbox', { name: 'I accept the Terms and Privacy Policy' })
+    const label = page.locator('label').filter({ has: checkbox })
+    const box = await checkbox.boundingBox()
+    const text = await label.locator(':scope > span:not([role])').boundingBox()
+    if (!box || !text) throw new Error('The consent checkbox and its label should render')
+    const lineHeight = await label.evaluate((element) => Number.parseFloat(getComputedStyle(element).lineHeight))
+
+    // The label wraps, and the box centers on its first line rather than on both.
+    expect(text.height).toBeGreaterThan(lineHeight * 1.5)
+    expect(Math.abs(box.y + box.height / 2 - (text.y + lineHeight / 2))).toBeLessThanOrEqual(1)
+  })
+})

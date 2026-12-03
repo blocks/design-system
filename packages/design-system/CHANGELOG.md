@@ -6,6 +6,7 @@
 
 - Button is `border-box`, so a full-width Button rendered as a link (`as="a"` or a router link) stays inside its container instead of overflowing by its padding and border.
 - TableHead's `textAlign` works. The header cell's default left alignment is now the prop's default rather than a rule in the table's CSS, which had overridden the prop.
+- Checkbox, Radio and Switch line up with the first line of a label that wraps, instead of centering on the whole label.
 
 ## 0.0.1
 

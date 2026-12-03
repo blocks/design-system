@@ -171,7 +171,7 @@ export default function SignUp() {
           <Field name="terms" invalid={Boolean(errors.terms)}>
             <Checkbox checked={account.accepted} onCheckedChange={(checked) => update('accepted', checked)}>
               <span>
-                I accept the <Link href="#terms">Terms</Link>
+                I accept the <Link href="#terms">Terms</Link> and <Link href="#privacy">Privacy Policy</Link>
               </span>
             </Checkbox>
             {errors.terms && <Field.Error match>{errors.terms}</Field.Error>}
