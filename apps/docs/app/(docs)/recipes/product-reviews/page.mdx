@@ -1,0 +1,19 @@
+export const metadata = { title: 'Product reviews', description: 'A rating summary with a star distribution that filters the list, a sort Select, helpful votes and a Write a review modal.' }
+
+# Product reviews
+
+Reviews for one product: the average with stars and a count, a five-to-one star distribution whose bars filter the list, a sort `Select`, and reviews with a verified-buyer `Badge` and a helpful vote. Write a review opens a `Modal` with a star `RadioGroup`, a `Textarea` and validation.
+
+<Example src="recipes/product-reviews.tsx" title="Customer reviews" />
+
+## How it works
+
+- The list of reviews is the only data. The average, the count and each bar are derived from it, so a posted review moves the summary too, and the list is filtered and sorted on every render.
+- Each distribution bar is a toggle button with `aria-pressed` and a name like “4 stars, 2 reviews”; pressing the active bar again, or Clear filter, shows everything. A polite status line says what is showing. A star level with no reviews is disabled.
+- Star ratings are an image with text (“4 out of 5 stars”), so they never rely on the icons. Helpful votes are toggle buttons with `aria-pressed` whose names include the count.
+- In the modal, the rating is a `RadioGroup` drawn as stars: one tab stop, arrow keys to change it, and hidden text naming each option. Submitting checks the rating, the review’s length and the display name, shows `Field.Error`s where `Field` can link them, and on success closes the modal, sorts by newest and confirms with a toast.
+- The review modal renders in a portal, outside the recipe’s container, so its CSS doesn’t depend on an ancestor class.
+
+## App-owned CSS
+
+<Source src="recipes/product-reviews.module.css" />

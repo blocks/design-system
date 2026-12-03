@@ -1,0 +1,188 @@
+.root {
+  container-type: inline-size;
+}
+
+/* Score on the left at its own width, distribution filling the rest. */
+.summary {
+  display: grid;
+  gap: var(--ds-space-xl);
+}
+
+@container (min-width: 34rem) {
+  .summary {
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.write {
+  align-self: start;
+  margin-top: var(--ds-space-md);
+}
+
+/* Stars */
+.stars {
+  display: inline-flex;
+  gap: var(--ds-space-xxs);
+}
+
+.star,
+.starFilled {
+  width: var(--ds-icon-size-sm);
+  height: var(--ds-icon-size-sm);
+}
+
+.star {
+  color: var(--ds-color-border-strong);
+}
+
+.starFilled {
+  color: var(--ds-color-warning);
+  fill: currentColor;
+}
+
+/* Distribution bars, each a toggle button that filters the list. */
+.distribution {
+  display: grid;
+  gap: var(--ds-space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) 2rem;
+  gap: var(--ds-space-md);
+  align-items: center;
+  width: 100%;
+  padding: var(--ds-space-sm) var(--ds-space-md);
+  font: inherit;
+  font-size: var(--ds-font-size-sm);
+  color: var(--ds-color-text);
+  background: none;
+  border: var(--ds-border-width-sm) solid transparent;
+  border-radius: var(--ds-border-radius-md);
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background-color: var(--ds-color-surface-hover);
+  }
+
+  &[aria-pressed="true"] {
+    background-color: var(--ds-color-accent-subtle);
+    border-color: var(--ds-color-accent);
+  }
+
+  &:disabled {
+    color: var(--ds-color-text-muted);
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: var(--ds-border-width-md) solid var(--ds-color-focus-ring);
+    outline-offset: var(--ds-space-xxs);
+  }
+}
+
+.barLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-xs);
+  font-weight: var(--ds-font-weight-medium);
+}
+
+.barStar {
+  width: var(--ds-font-size-sm);
+  height: var(--ds-font-size-sm);
+  color: var(--ds-color-warning);
+  fill: currentColor;
+}
+
+.track {
+  height: var(--ds-space-md);
+  overflow: hidden;
+  background-color: var(--ds-color-surface);
+  border-radius: var(--ds-border-radius-pill);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  background-color: var(--ds-color-warning);
+  border-radius: inherit;
+}
+
+.barCount {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--ds-color-text-muted);
+}
+
+.sort {
+  min-width: 10rem;
+}
+
+/* Reviews */
+.reviews {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+
+  & > li {
+    padding-block: var(--ds-space-lg);
+    border-bottom: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  }
+}
+
+.icon {
+  width: var(--ds-icon-size-sm);
+  height: var(--ds-icon-size-sm);
+}
+
+/* The rating picker: a RadioGroup of stars with the radio dots hidden. */
+/* Portaled with the modal, so it can't lean on .root for specificity. */
+.starPicker[role="radiogroup"] {
+  flex-direction: row;
+  gap: var(--ds-space-xs);
+}
+
+.starPicker > label {
+  position: relative;
+  padding: var(--ds-space-xs);
+  border-radius: var(--ds-border-radius-sm);
+
+  &:has(:focus-visible) {
+    outline: var(--ds-border-width-md) solid var(--ds-color-focus-ring);
+  }
+}
+
+.pick,
+.pickFilled {
+  width: var(--ds-control-height-sm);
+  height: var(--ds-control-height-sm);
+}
+
+.pick {
+  color: var(--ds-color-border-strong);
+}
+
+.pickFilled {
+  color: var(--ds-color-warning);
+  fill: currentColor;
+}
+
+.visuallyHidden,
+.starPicker .starInput {
+  position: absolute;
+  width: var(--ds-space-xxs);
+  height: var(--ds-space-xxs);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

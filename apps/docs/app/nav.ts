@@ -152,6 +152,7 @@ export const nav: NavSection[] = [
           { title: 'Invoice', href: '/recipes/invoice' },
           { title: 'Order tracking', href: '/recipes/order-tracking' },
           { title: 'Plan comparison', href: '/recipes/plan-comparison' },
+          { title: 'Product reviews', href: '/recipes/product-reviews' },
         ],
       },
     ],
