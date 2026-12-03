@@ -1,0 +1,20 @@
+export const metadata = { title: 'Month calendar', description: 'A team month calendar with month navigation, a today marker, colored event chips, a Popover for overflow and an agenda list on narrow screens.' }
+
+# Month calendar
+
+A product team’s March 2027: previous and next month `Button`s, weekday headers, a marker on today, tinted weekends and event chips colored by category. A day with more than three events shows two and a “+3 more” `Popover` that lists them all. On a phone the grid gives way to an agenda.
+
+<Example src="recipes/month-calendar.tsx" title="Fernhill product team, March 2027" />
+
+## How it works
+
+- **Dates are computed in UTC.** The grid is built from `Date.UTC`, so every runtime lays out the same Monday-first weeks and the page hydrates without mismatches. Navigation moves month by month and the heading is a polite live region.
+- **Each day reads as a sentence.** The visible number is hidden from screen readers and replaced by the full date (“Tuesday, March 9, today”) inside a `<time dateTime>`. The weekday header row is decorative.
+- **Category isn’t color alone.** Each chip’s dot carries the category color (indigo, slate, amber and green, chosen to stay apart), the legend names the colors, and a visually hidden suffix names the category. Chips are a dot and up to two lines of text with no fill, so a narrow day still shows words; the time and full title stay in the `title` attribute.
+- **The layout follows the calendar’s width.** A container query swaps the seven-column grid for an agenda list of the days that have events. The hidden view uses `display: none`, so it also leaves the accessibility tree.
+
+## App-owned CSS
+
+The grid with hairline gaps, the today marker, event chips, category dots and the agenda.
+
+<Source src="recipes/month-calendar.module.css" />
