@@ -1,0 +1,19 @@
+export const metadata = { title: 'Contact form', description: 'A two-column “Talk to sales” section with a pitch, contact details and a validated form that a confirmation replaces once it is sent.' }
+
+# Contact form
+
+A “Talk to sales” section: the pitch on the left with three reasons and contact details, and a form on the right in a `Card`. `Field`s take the name, work email and message, a `Select` takes the company size, a `Checkbox` records consent, and a confirmation replaces the form once it’s sent.
+
+<Example src="recipes/contact-form.tsx" title="Talk to sales" />
+
+## How it works
+
+- **Errors follow the fields.** Nothing is flagged until the first submit. After that the errors are derived from the current values, so each one clears as soon as its field is fixed, and focus moves to the first invalid control. The `Select` and `Checkbox` join their `Field`, so they show the same invalid state as the text inputs.
+- **Success takes the form’s place.** The confirmation heading receives focus when it appears, so keyboard and screen reader users land on it instead of the top of the page. “Send another message” resets the form.
+- **The layout follows its container.** A container query puts the pitch and the form side by side when the section is about 38rem wide, and stacks them on a phone. Contact details are an `<address>` with `mailto:` and `tel:` links.
+
+## App-owned CSS
+
+The two-column layout, the reason icons and the contact block.
+
+<Source src="recipes/contact-form.module.css" />

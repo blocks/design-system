@@ -1,0 +1,78 @@
+/* Pitch beside the form when the container is wide enough, stacked otherwise. */
+
+.layout {
+  container-type: inline-size;
+  text-wrap: pretty;
+}
+
+.layoutInner {
+  display: grid;
+  gap: var(--ds-space-xl);
+  align-items: start;
+}
+
+@container (min-width: 38rem) {
+  .layoutInner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  }
+}
+
+.pitch {
+  display: grid;
+  gap: var(--ds-space-lg);
+  padding-top: var(--ds-space-sm);
+}
+
+.eyebrow {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.reasons {
+  display: grid;
+  gap: var(--ds-space-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  & li {
+    display: flex;
+    gap: var(--ds-space-md);
+  }
+}
+
+.reasonIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: var(--ds-control-height-md);
+  height: var(--ds-control-height-md);
+  color: var(--ds-color-accent-text);
+  background: var(--ds-color-accent-subtle);
+  border-radius: var(--ds-border-radius-md);
+}
+
+.contact {
+  display: grid;
+  gap: var(--ds-space-sm);
+  padding-top: var(--ds-space-lg);
+  font-size: var(--ds-font-size-sm);
+  font-style: normal;
+  color: var(--ds-color-text-muted);
+  border-top: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+
+  & span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--ds-space-md);
+  }
+}
+
+.formCard {
+  background: var(--ds-color-bg);
+  box-shadow: var(--ds-shadow-md);
+}
+
+.success {
+  color: var(--ds-color-success);
+}
