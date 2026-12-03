@@ -1,0 +1,20 @@
+export const metadata = { title: 'Search results', description: 'A marketplace search page with a query field, working facet filters with counts, removable filter chips, sorting, highlighted matches and an empty state.' }
+
+# Search results
+
+An extensions marketplace search: a query `Input` with a live result count, a facet sidebar of category `Checkbox`es with counts and price and rating `RadioGroup`s, removable chips for the active filters, a sort `Select`, results with the matched terms in `<mark>`, and an empty state when the filters leave nothing.
+
+<Example src="recipes/search-results.tsx" title="Extensions search" />
+
+## How it works
+
+- **Facets filter for real.** Every term in the query must match; then price, rating and category narrow the list. Category counts are computed before the category filter itself, so each count says how many results checking that box would add.
+- **Chips mirror the facets.** Each active filter becomes a chip whose remove button is labelled “Remove filter: Finance”, plus a Clear all. The empty state offers the same way out.
+- **Matches are marked, not rewritten.** Highlighting splits the text around the terms and wraps them in `<mark>`, so the words read the same to a screen reader. The result count is a `role="status"` region, so typing announces how many results remain.
+- **Filters wait behind a button on a phone.** A container query places the facets beside the results when there is room. When there isn’t, a Filters button next to Sort (with `aria-expanded` and the number of active filters) opens them in a panel above the results, so the first screen shows results.
+
+## App-owned CSS
+
+The search field’s icon, the two-column layout, chips, the result list and the highlight.
+
+<Source src="recipes/search-results.module.css" />

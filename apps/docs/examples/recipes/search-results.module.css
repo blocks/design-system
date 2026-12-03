@@ -1,0 +1,182 @@
+.page {
+  container-type: inline-size;
+}
+
+.queryField {
+  position: relative;
+}
+
+.queryIcon {
+  position: absolute;
+  top: 50%;
+  left: var(--ds-space-md);
+  color: var(--ds-color-text-muted);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.queryInput {
+  width: 100%;
+  padding-left: calc(var(--ds-space-xl) + var(--ds-space-xs));
+}
+
+/* Facets beside the results when there is room; above them on a phone. */
+.layout {
+  display: grid;
+  gap: var(--ds-space-xl);
+}
+
+@container (min-width: 36rem) {
+  .layout {
+    grid-template-columns: 11rem minmax(0, 1fr);
+  }
+}
+
+/* Controls fill their container by default; the sort menu sizes to its options. */
+button.sortTrigger {
+  width: auto;
+  min-width: 9rem;
+}
+
+/* The Filters button only exists where the facets can't sit beside the results. */
+button.filtersToggle {
+  display: none;
+}
+
+@container (max-width: 36rem) {
+  button.filtersToggle {
+    display: inline-flex;
+  }
+
+  .facets:not([data-open]) {
+    display: none;
+  }
+
+  .facets[data-open] {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    padding: var(--ds-space-lg);
+    border: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+    border-radius: var(--ds-border-radius-md);
+    background-color: var(--ds-color-bg-subtle);
+  }
+}
+
+.fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.legend {
+  margin-bottom: var(--ds-space-sm);
+  padding: 0;
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-semibold);
+}
+
+.facetLabel {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--ds-space-sm);
+}
+
+.numeric {
+  font-variant-numeric: tabular-nums;
+}
+
+.results {
+  min-width: 0;
+}
+
+.chips {
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-xs);
+  padding: var(--ds-space-xxs) var(--ds-space-xs) var(--ds-space-xxs) var(--ds-space-md);
+  border: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-border-radius-pill);
+  background-color: var(--ds-color-bg-subtle);
+  font-size: var(--ds-font-size-xs);
+  font-weight: var(--ds-font-weight-medium);
+}
+
+.chipRemove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--ds-space-lg) + var(--ds-space-sm));
+  height: calc(var(--ds-space-lg) + var(--ds-space-sm));
+  padding: 0;
+  border: none;
+  border-radius: var(--ds-border-radius-circle);
+  background: none;
+  color: var(--ds-color-text-muted);
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--ds-color-surface-hover);
+    color: var(--ds-color-text);
+  }
+
+  &:focus-visible {
+    outline: var(--ds-border-width-md) solid var(--ds-color-focus-ring);
+  }
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.result {
+  padding-block: var(--ds-space-lg);
+
+  & + & {
+    border-top: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  }
+
+  &:first-child {
+    padding-top: var(--ds-space-sm);
+  }
+}
+
+.resultLink {
+  color: var(--ds-color-accent-text);
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    border-radius: var(--ds-border-radius-sm);
+    outline: var(--ds-border-width-md) solid var(--ds-color-focus-ring);
+    outline-offset: var(--ds-space-xs);
+  }
+}
+
+.mark {
+  padding-inline: var(--ds-space-xxs);
+  border-radius: var(--ds-border-radius-sm);
+  background-color: var(--ds-color-warning-subtle);
+  color: inherit;
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-xs);
+}
+
+.empty {
+  border: var(--ds-border-width-sm) dashed var(--ds-color-border);
+  border-radius: var(--ds-border-radius-md);
+  color: var(--ds-color-text-muted);
+  text-align: center;
+}
