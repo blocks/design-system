@@ -1,0 +1,112 @@
+.card {
+  max-inline-size: 30rem;
+  background-color: var(--ds-color-bg);
+  box-shadow: var(--ds-shadow-sm);
+}
+
+/* Each option is a full-width tile; the whole tile is the radio's label */
+.options > label {
+  align-items: flex-start;
+  padding: var(--ds-space-md) var(--ds-space-lg);
+  border: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-border-radius-md);
+  transition: border-color var(--ds-duration-fast) var(--ds-easing-standard);
+
+  &:hover {
+    border-color: var(--ds-color-border-strong);
+  }
+
+  &:has([data-checked]) {
+    background-color: var(--ds-color-accent-subtle);
+    border-color: var(--ds-color-accent);
+  }
+
+  & > :first-child {
+    margin-top: var(--ds-space-xs);
+  }
+}
+
+.optionText {
+  display: grid;
+}
+
+.meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ds-space-sm);
+}
+
+.resultsHeading:focus {
+  outline: none;
+}
+
+.results {
+  display: grid;
+  gap: var(--ds-space-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.result {
+  display: grid;
+  gap: var(--ds-space-sm);
+}
+
+.resultLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-md);
+}
+
+.share {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  overflow: hidden;
+  block-size: var(--ds-space-md);
+  background-color: var(--ds-color-surface);
+  border-radius: var(--ds-border-radius-pill);
+}
+
+.fill {
+  block-size: 100%;
+  background-color: var(--ds-color-border-strong);
+  border-radius: inherit;
+  transform-origin: left;
+}
+
+.result[data-leader] .fill {
+  background-color: color-mix(in srgb, var(--ds-color-accent) 55%, transparent);
+}
+
+.result[data-mine] .fill {
+  background-color: var(--ds-color-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fill {
+    animation: grow calc(var(--ds-duration-slow) * 2) var(--ds-easing-emphasized) both;
+  }
+
+  .result:nth-child(2) .fill {
+    animation-delay: var(--ds-duration-fast);
+  }
+
+  .result:nth-child(3) .fill {
+    animation-delay: calc(var(--ds-duration-fast) * 2);
+  }
+
+  .result:nth-child(4) .fill {
+    animation-delay: calc(var(--ds-duration-fast) * 3);
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}

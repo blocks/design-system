@@ -1,0 +1,18 @@
+export const metadata = { title: 'Team poll', description: 'A poll card that turns into animated results, with your vote marked, the total, time left and a way to change your vote.' }
+
+# Team poll
+
+A poll card: pick a destination from a `RadioGroup` and Vote, and the card turns into results with a bar, percentage and count for each option, your choice marked with a `Badge`, the total and the time left. Change vote brings the form back with your choice still selected.
+
+<Example src="recipes/team-poll.tsx" title="Where should the offsite be?" />
+
+## How it works
+
+- Counts are the team’s votes plus yours, worked out while rendering, so changing your vote moves exactly one vote and nothing can drift.
+- Voting with nothing picked shows an inline alert tied to the group with `aria-describedby`. After a vote, focus moves to the results heading so a keyboard or screen reader user lands on what changed.
+- Each result is text first (“Kyoto, Your vote, 38%, 18 votes”); the bars are `aria-hidden` decoration. They grow from zero with a staggered CSS animation, which is switched off for `prefers-reduced-motion`.
+- The options are full-width tiles. The `Radio` already renders its label, so the module styles those labels and tints the checked one with `:has([data-checked])`.
+
+## App-owned CSS
+
+<Source src="recipes/team-poll.module.css" />
