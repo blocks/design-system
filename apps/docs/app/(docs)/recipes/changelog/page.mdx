@@ -1,0 +1,18 @@
+export const metadata = { title: 'Changelog', description: 'Release notes as a timeline, with sticky versions, entries grouped as Added, Improved and Fixed, a breaking-change callout and email signup.' }
+
+# Changelog
+
+Release notes for a fictional API as a timeline: each version and date in a left column that sticks while you scroll on wide screens, entries grouped under Added, Improved and Fixed `Badge`s with inline `Code`, a breaking-change callout, and a `Field` to get release notes by email.
+
+<Example src="recipes/changelog.tsx" title="Relay API changelog" />
+
+## How it works
+
+- The timeline is an ordered list of releases, newest first. The line is each release’s left border and the dot a `::before`; the latest release has a filled dot.
+- A container query at 34rem turns each release into two columns and makes the version `position: sticky`, so it stays beside its entries as they scroll by. Narrower, the version sits above its entries.
+- The breaking change is a `role="note"` callout with a label naming the release, and it says “Breaking” in words, not only with the warning color.
+- The signup validates on submit (`noValidate`, then `invalid` and a `Field.Error`); editing clears the error. On success a confirmation replaces the form and takes focus.
+
+## App-owned CSS
+
+<Source src="recipes/changelog.module.css" />

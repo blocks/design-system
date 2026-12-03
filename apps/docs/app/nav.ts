@@ -173,6 +173,7 @@ export const nav: NavSection[] = [
           { title: 'Not found', href: '/recipes/not-found' },
           { title: 'FAQ', href: '/recipes/faq' },
           { title: 'Article index', href: '/recipes/article-index' },
+          { title: 'Changelog', href: '/recipes/changelog' },
         ],
       },
     ],
