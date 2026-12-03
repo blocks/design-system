@@ -171,6 +171,7 @@ export const nav: NavSection[] = [
         items: [
           { title: 'Empty states', href: '/recipes/empty-states' },
           { title: 'Not found', href: '/recipes/not-found' },
+          { title: 'FAQ', href: '/recipes/faq' },
         ],
       },
     ],

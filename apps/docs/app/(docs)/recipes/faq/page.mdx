@@ -1,0 +1,17 @@
+export const metadata = { title: 'FAQ', description: 'An FAQ with topic filters, native disclosures with a turning chevron, a search that highlights matches, and a contact card.' }
+
+# FAQ
+
+A help center FAQ: topic filters as toggle `Button`s, questions as native `<details>` disclosures, a search `Input` that filters questions and highlights every match, and a Still have questions? `Card` with ways to reach support.
+
+<Example src="recipes/faq.tsx" title="Frequently asked questions" />
+
+## How it works
+
+- Each question is a `<details>` with a styled `<summary>`, so the browser provides the button, the expanded state and the keyboard behavior. The module hides the default marker and turns the chevron with `[open]`.
+- The search matches questions and answers. While it has a query every match opens, so highlights inside answers are visible. Matches are wrapped in `<mark>`, with the query escaped before it becomes a regular expression.
+- The topic filters are buttons with `aria-pressed` in a `<fieldset>` with a visually hidden legend. A `role="status"` line counts what’s showing, and when nothing matches a single button resets the search and the topic.
+
+## App-owned CSS
+
+<Source src="recipes/faq.module.css" />
