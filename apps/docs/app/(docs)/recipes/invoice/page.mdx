@@ -1,0 +1,19 @@
+export const metadata = { title: 'Invoice', description: 'A printable invoice rendered on the server, with parties, dates, a status badge, a line-item table and right-aligned totals.' }
+
+# Invoice
+
+A design studio’s invoice as one Server Component: sender and recipient addresses, the invoice number and dates, a status `Badge`, the services in a `Table` with quantity, rate and amount, totals aligned to the right, and payment instructions. Print and Download PDF are `Button`s rendered as links.
+
+<Example src="recipes/invoice.tsx" title="Invoice INV-2026-0142" />
+
+## How it works
+
+- Nothing here needs the client: the totals are computed from the line items while rendering, and the parts are imported by name (`TableHead`, `TableCell`), as a Server Component must.
+- Print and Download PDF link to routes the app serves, such as a print view and a generated PDF. The page prints well on its own too: the module’s `@media print` rules drop the buttons and the card’s border and shadow, and keep table rows and the totals from splitting across pages.
+- Every number uses tabular numerals and is right-aligned, so amounts line up by digit down the table and through the totals. When the sheet is under 30rem wide, a container query stacks each line: the description across the top, then quantity × rate on the left and the amount on the right, with the column headers kept for screen readers.
+- The invoice number and dates are a description list, with `time` elements carrying machine-readable dates.
+- Container queries put the parties in three columns from 34rem wide and stack them on a phone.
+
+## App-owned CSS
+
+<Source src="recipes/invoice.module.css" />

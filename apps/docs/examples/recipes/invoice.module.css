@@ -1,0 +1,205 @@
+.sheet {
+  container-type: inline-size;
+  padding: var(--ds-space-lg);
+  background-color: var(--ds-color-bg);
+  border: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-border-radius-xl);
+  box-shadow: var(--ds-shadow-sm);
+}
+
+@media (min-width: 40rem) {
+  .sheet {
+    padding: var(--ds-space-xl);
+  }
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: var(--ds-control-height-lg);
+  height: var(--ds-control-height-lg);
+  color: var(--ds-color-accent-fg);
+  background-color: var(--ds-color-accent);
+  border-radius: var(--ds-border-radius-md);
+
+  & svg {
+    width: var(--ds-icon-size-md);
+    height: var(--ds-icon-size-md);
+  }
+}
+
+.icon {
+  width: var(--ds-icon-size-sm);
+  height: var(--ds-icon-size-sm);
+}
+
+/* Parties and invoice details side by side once there's room. */
+@container (min-width: 34rem) {
+  .sheet .parties {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) max-content;
+  }
+
+  .sheet .notes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.address {
+  margin: 0;
+  font-size: var(--ds-font-size-sm);
+  font-style: normal;
+  line-height: var(--ds-line-height-body);
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  display: grid;
+  align-content: start;
+  gap: var(--ds-space-sm);
+  margin: 0;
+  font-size: var(--ds-font-size-sm);
+
+  & div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--ds-space-md);
+  }
+
+  & dt {
+    color: var(--ds-color-text-muted);
+    white-space: nowrap;
+  }
+
+  & dd {
+    margin: 0;
+    font-weight: var(--ds-font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+  }
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.caption {
+  position: absolute;
+  width: var(--ds-space-xxs);
+  height: var(--ds-space-xxs);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Numbers line up by digit in every column and in the totals. */
+.table {
+  font-variant-numeric: tabular-nums;
+
+  & td {
+    padding-block: var(--ds-space-md);
+    vertical-align: top;
+  }
+
+  & td:not(:first-child) {
+    white-space: nowrap;
+  }
+}
+
+/* On a narrow sheet each line stacks: the description on top, then
+   "2 days × $1,800.00" on the left and the amount on the right. */
+@container (max-width: 30rem) {
+  .sheet .table,
+  .sheet .table tbody {
+    display: block;
+  }
+
+  .sheet .table thead {
+    position: absolute;
+    width: var(--ds-space-xxs);
+    height: var(--ds-space-xxs);
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .sheet .table tr {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    column-gap: var(--ds-space-sm);
+    padding-block: var(--ds-space-md);
+  }
+
+  .sheet .table td {
+    padding: 0;
+    text-align: left;
+  }
+
+  .sheet .table td:first-child {
+    grid-column: 1 / -1;
+    margin-bottom: var(--ds-space-xs);
+  }
+
+  .sheet .table td:nth-child(3)::before {
+    content: "× ";
+  }
+
+  .sheet .table td:last-child {
+    font-weight: var(--ds-font-weight-semibold);
+    text-align: right;
+  }
+}
+
+.totals {
+  display: grid;
+  gap: var(--ds-space-sm);
+  width: 100%;
+  max-width: var(--ds-measure-sm);
+  margin: 0 0 0 auto;
+  font-size: var(--ds-font-size-sm);
+  font-variant-numeric: tabular-nums;
+
+  & div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--ds-space-lg);
+  }
+
+  & dt {
+    color: var(--ds-color-text-muted);
+  }
+
+  & dd {
+    margin: 0;
+    text-align: right;
+  }
+}
+
+.total {
+  padding-top: var(--ds-space-md);
+  font-size: var(--ds-font-size-lg);
+  font-weight: var(--ds-font-weight-bold);
+  border-top: var(--ds-border-width-md) solid var(--ds-color-text);
+
+  & dt {
+    color: var(--ds-color-text);
+  }
+}
+
+/* On paper: no actions, no card chrome, and rows that never split. */
+@media print {
+  .sheet {
+    padding: 0;
+    border: none;
+    box-shadow: none;
+  }
+
+  .sheet .actions {
+    display: none;
+  }
+
+  .table tr,
+  .totals,
+  .notes {
+    break-inside: avoid;
+  }
+}
