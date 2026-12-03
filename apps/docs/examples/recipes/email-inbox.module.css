@@ -1,0 +1,265 @@
+.root {
+  container-type: inline-size;
+  overflow: hidden;
+  background-color: var(--ds-color-bg);
+  border: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-border-radius-xl);
+}
+
+.folders {
+  padding: var(--ds-space-md);
+  background-color: var(--ds-color-bg-subtle);
+  border-bottom: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+
+  /* NavList stacks its items; the folders run along the top instead */
+  & > ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--ds-space-xs);
+  }
+
+  & button {
+    gap: var(--ds-space-sm);
+    padding: var(--ds-space-sm) var(--ds-space-md);
+    white-space: nowrap;
+  }
+}
+
+.messages {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.panes {
+  display: grid;
+}
+
+.list {
+  min-width: 0;
+}
+
+.listEmpty {
+  padding: var(--ds-space-lg);
+}
+
+.item {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  border-bottom: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+}
+
+.itemButton {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--ds-space-md);
+  padding: var(--ds-space-md) 0 var(--ds-space-md) var(--ds-space-lg);
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--ds-color-surface-hover);
+  }
+
+  &:focus-visible {
+    outline: var(--ds-border-width-md) solid var(--ds-color-focus-ring);
+    outline-offset: calc(var(--ds-border-width-md) * -1);
+  }
+}
+
+/* The selected row: a tint and an accent edge, not color alone */
+.item:has([aria-current='true']) {
+  background-color: color-mix(in srgb, var(--ds-color-accent-subtle) 70%, transparent);
+  box-shadow: inset var(--ds-border-width-md) 0 0 var(--ds-color-accent);
+}
+
+.avatar {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  inline-size: var(--ds-control-height-md);
+  block-size: var(--ds-control-height-md);
+  font-size: var(--ds-font-size-xs);
+  font-weight: var(--ds-font-weight-semibold);
+  color: var(--ds-color-accent-text);
+  background-color: var(--ds-color-accent-subtle);
+  border-radius: var(--ds-border-radius-circle);
+}
+
+.itemText {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  font-size: var(--ds-font-size-sm);
+  line-height: var(--ds-line-height-body);
+}
+
+.itemTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ds-space-md);
+}
+
+.sender,
+.subject,
+.snippet {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sender {
+  flex: 1;
+  min-width: 0;
+}
+
+.time {
+  flex-shrink: 0;
+  font-size: var(--ds-font-size-xs);
+  color: var(--ds-color-text-muted);
+}
+
+.snippet {
+  color: var(--ds-color-text-muted);
+}
+
+/* Unread rows: heavier sender and subject, plus a dot (the hidden "Unread" names it) */
+.item[data-unread] {
+  & .sender,
+  & .subject {
+    font-weight: var(--ds-font-weight-semibold);
+  }
+
+  & .sender::before {
+    content: '';
+    display: inline-block;
+    margin-right: var(--ds-space-sm);
+    vertical-align: middle;
+    inline-size: var(--ds-space-md);
+    block-size: var(--ds-space-md);
+    background-color: var(--ds-color-accent);
+    border-radius: var(--ds-border-radius-circle);
+  }
+
+  & .time {
+    color: var(--ds-color-accent-text);
+  }
+}
+
+.star {
+  display: grid;
+  place-items: center;
+  margin: var(--ds-space-md) var(--ds-space-md) 0 0;
+  inline-size: var(--ds-control-height-sm);
+  block-size: var(--ds-control-height-sm);
+  color: var(--ds-color-text-muted);
+  background: transparent;
+  border: none;
+  border-radius: var(--ds-border-radius-circle);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--ds-color-text);
+    background-color: var(--ds-color-surface-hover);
+  }
+
+  &:focus-visible {
+    outline: var(--ds-border-width-md) solid var(--ds-color-focus-ring);
+  }
+
+  &[aria-pressed='true'] {
+    color: var(--ds-color-warning);
+
+    & svg {
+      fill: currentColor;
+    }
+  }
+}
+
+.reader {
+  display: grid;
+  align-content: start;
+  gap: var(--ds-space-lg);
+  min-width: 0;
+  padding: var(--ds-space-lg);
+}
+
+.subjectHeading:focus {
+  outline: none;
+}
+
+.subjectHeading:focus-visible {
+  outline: var(--ds-border-width-md) solid var(--ds-color-focus-ring);
+  outline-offset: var(--ds-space-xs);
+}
+
+.back {
+  justify-self: start;
+}
+
+.srOnly {
+  position: absolute;
+  inline-size: var(--ds-space-xxs);
+  block-size: var(--ds-space-xxs);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Narrow: one pane at a time, and the folders keep one row by showing
+   only the current folder's name (the others keep theirs for screen readers) */
+@container (width < 34rem) {
+  .folders > ul {
+    flex-wrap: nowrap;
+  }
+
+  .folders button:not([aria-current]) .folderLabel {
+    position: absolute;
+    inline-size: var(--ds-space-xxs);
+    block-size: var(--ds-space-xxs);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .panes[data-view='list'] .reader,
+  .panes[data-view='message'] .list {
+    display: none;
+  }
+}
+
+/* Wide: list and message side by side, each scrolling on its own */
+@container (width >= 34rem) {
+  .panes {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    block-size: 30rem;
+  }
+
+  .list,
+  .reader {
+    overflow-y: auto;
+  }
+
+  .list {
+    border-right: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  }
+
+  .back {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .itemButton,
+  .star {
+    transition: background-color var(--ds-duration-fast) var(--ds-easing-standard);
+  }
+}

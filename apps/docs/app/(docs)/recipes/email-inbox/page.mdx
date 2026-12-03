@@ -1,0 +1,18 @@
+export const metadata = { title: 'Email inbox', description: 'A two-pane mail client with folders, unread counts, stars, a reading pane with reply and archive, and one pane at a time on a phone.' }
+
+# Email inbox
+
+A mail client for a fictional team: folders with unread counts, a message list with sender, subject, snippet, time, unread weight and a star toggle, and a reading pane where you can reply or archive. The folders are a `NavList` laid out in a row, and `Button`, `Badge`, `Heading`, `Field`, `Textarea` and `toast` come from the system; the panes and rows are app-owned CSS on tokens.
+
+<Example src="recipes/email-inbox.tsx" title="Fieldnote mail" />
+
+## How it works
+
+- Each row is two real buttons side by side: the message itself (`aria-current` marks the open one) and the star (`aria-pressed`). Unread rows are heavier and carry a dot, and a visually hidden “Unread,” says the same thing to a screen reader. Opening a message marks it read, and the folder counts follow.
+- The layout responds to its own width with a container query, not the viewport. Above 34rem the list and the message sit side by side and scroll on their own; below it one pane shows at a time, `view` decides which, and a Back button returns to the list. On a phone the folders stay on one row: only the current folder shows its name, and the others keep theirs visually hidden for screen readers.
+- On a phone focus follows the pane that opens: the subject heading when a message opens, the same row on Back, and the next row after Archive. The check is whether the list is still rendered, so the same code does nothing on a wide screen.
+- Reply opens an inline form. Sending an empty reply sets `invalid` on the `Field` and shows a `Field.Error`; a real reply closes the form with a success toast.
+
+## App-owned CSS
+
+<Source src="recipes/email-inbox.module.css" />

@@ -160,6 +160,7 @@ export const nav: NavSection[] = [
         items: [
           { title: 'Comment thread', href: '/recipes/comment-thread' },
           { title: 'Chat conversation', href: '/recipes/chat-conversation' },
+          { title: 'Email inbox', href: '/recipes/email-inbox' },
         ],
       },
     ],
