@@ -1,0 +1,18 @@
+export const metadata = { title: 'Order tracking', description: 'An order status page with a delivery estimate, a five-step progress tracker, carrier updates, the items shipped and help links.' }
+
+# Order tracking
+
+An order status page: the order number and a status `Badge`, the delivery estimate as the `Heading`, a progress tracker from Ordered to Delivered, a timeline of carrier updates, the items in the shipment in a `Card`, and help actions as `Button` links. It is all Server Components.
+
+<Example src="recipes/order-tracking.tsx" title="Order NF-20418" />
+
+## How it works
+
+- The tracker is an ordered list. The current step carries `aria-current="step"`, and each step starts with hidden text (“Completed”, “Current step”, “Next”), because the filled and ringed dots are only visual.
+- A container query switches the same list from a vertical rail on a phone to a horizontal track once the example is 32rem wide. The connectors are drawn by the app’s CSS and turn the accent color behind completed steps.
+- Carrier updates are another ordered list, newest first, with `time` elements carrying the full timestamp. The newest event’s dot is highlighted to match the current step.
+- The help actions are links in a labelled `nav`, since each one goes somewhere else: delivery instructions, a problem report or a support chat.
+
+## App-owned CSS
+
+<Source src="recipes/order-tracking.module.css" />

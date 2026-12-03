@@ -1,0 +1,197 @@
+.root {
+  container-type: inline-size;
+  --dot: var(--ds-control-height-sm);
+}
+
+.inlineIcon,
+.icon {
+  width: var(--ds-icon-size-sm);
+  height: var(--ds-icon-size-sm);
+}
+
+.inlineIcon {
+  vertical-align: text-bottom;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: var(--ds-space-xxs);
+  height: var(--ds-space-xxs);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Progress tracker: vertical by default, a connector under each dot. */
+.tracker {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--ds-space-md);
+  padding-bottom: var(--ds-space-lg);
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: var(--dot);
+    bottom: 0;
+    left: calc(var(--dot) / 2 - var(--ds-border-width-sm));
+    width: var(--ds-border-width-md);
+    background-color: var(--ds-color-border);
+  }
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+
+  &:last-child::before {
+    display: none;
+  }
+
+  &[data-state="done"]::before {
+    background-color: var(--ds-color-accent);
+  }
+}
+
+.dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--dot);
+  height: var(--dot);
+  background-color: var(--ds-color-bg);
+  border: var(--ds-border-width-md) solid var(--ds-color-border);
+  border-radius: var(--ds-border-radius-circle);
+
+  & svg {
+    width: var(--ds-icon-size-sm);
+    height: var(--ds-icon-size-sm);
+  }
+
+  [data-state="done"] > & {
+    color: var(--ds-color-accent-fg);
+    background-color: var(--ds-color-accent);
+    border-color: var(--ds-color-accent);
+  }
+
+  [data-state="current"] > & {
+    color: var(--ds-color-accent-text);
+    background-color: var(--ds-color-accent-subtle);
+    border-color: var(--ds-color-accent);
+    box-shadow: 0 0 0 var(--ds-space-sm) color-mix(in srgb, var(--ds-color-accent) 20%, transparent);
+  }
+}
+
+.stepText {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--ds-space-xs);
+}
+
+/* With room, the same list becomes a horizontal track. */
+@container (min-width: 32rem) {
+  .tracker {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .step {
+    grid-template-columns: none;
+    justify-items: center;
+    row-gap: var(--ds-space-sm);
+    padding-bottom: 0;
+    text-align: center;
+
+    &::before {
+      top: calc(var(--dot) / 2 - var(--ds-border-width-sm));
+      right: calc(var(--dot) / 2 + var(--ds-space-xs) - 50%);
+      bottom: auto;
+      left: calc(50% + var(--dot) / 2 + var(--ds-space-xs));
+      width: auto;
+      height: var(--ds-border-width-md);
+    }
+  }
+
+  .stepText {
+    padding-top: 0;
+  }
+}
+
+/* Updates beside the shipment once there's room for both. */
+.columns {
+  display: grid;
+  gap: var(--ds-space-xl);
+}
+
+@container (min-width: 36rem) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+/* Carrier updates: a rail with the newest event highlighted. */
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  & li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding-left: var(--ds-space-lg);
+    padding-bottom: var(--ds-space-lg);
+    border-left: var(--ds-border-width-md) solid var(--ds-color-border-subtle);
+    margin-left: var(--ds-space-sm);
+  }
+
+  & li:last-child {
+    padding-bottom: 0;
+    border-left-color: transparent;
+  }
+
+  & li::before {
+    content: "";
+    position: absolute;
+    top: var(--ds-space-sm);
+    left: calc(var(--ds-space-sm) / -2 - var(--ds-border-width-md) / 2 - var(--ds-border-width-sm));
+    width: calc(var(--ds-space-sm) + var(--ds-border-width-md));
+    height: calc(var(--ds-space-sm) + var(--ds-border-width-md));
+    background-color: var(--ds-color-border-strong);
+    border-radius: var(--ds-border-radius-circle);
+  }
+
+  & li:first-child::before {
+    background-color: var(--ds-color-accent);
+    box-shadow: 0 0 0 var(--ds-space-xs) var(--ds-color-accent-subtle);
+  }
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.art {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--ds-control-height-lg);
+  height: var(--ds-control-height-lg);
+  color: var(--ds-color-text-muted);
+  background-color: var(--ds-color-bg-subtle);
+  border-radius: var(--ds-border-radius-md);
+
+  & svg {
+    width: var(--ds-icon-size-md);
+    height: var(--ds-icon-size-md);
+  }
+}
