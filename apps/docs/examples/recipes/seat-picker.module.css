@@ -1,0 +1,360 @@
+.picker {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-lg);
+}
+
+.map {
+  --seat: var(--ds-space-xl);
+  --seat-min: calc(var(--ds-space-lg) + var(--ds-space-md));
+  --gap: var(--ds-space-xs);
+  --label: var(--ds-space-lg);
+  --aisle: var(--ds-space-md);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-md);
+  min-width: 0;
+  margin: 0;
+  padding: var(--ds-space-lg) var(--ds-space-md);
+  background-color: var(--ds-color-bg-subtle);
+  border: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-border-radius-xl);
+}
+
+.legendText {
+  float: left;
+  width: 100%;
+  padding: 0;
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-semibold);
+  text-align: center;
+}
+
+/* The screen: a glowing arc with its label under it. */
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: var(--ds-space-md);
+  font-size: var(--ds-font-size-xxs);
+  color: var(--ds-color-text-muted);
+  text-transform: uppercase;
+
+  & svg {
+    display: block;
+    width: 90%;
+    height: var(--ds-space-xl);
+    overflow: visible;
+  }
+}
+
+.curve,
+.glow {
+  fill: none;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.curve {
+  stroke: var(--ds-color-accent);
+  stroke-width: 3;
+}
+
+.glow {
+  stroke: color-mix(in srgb, var(--ds-color-accent) 20%, transparent);
+  stroke-width: 14;
+}
+
+/*
+ * Rows: a label, six seats, the aisle, six seats, a label. Seats never drop
+ * below a 24px target; when the rows don't fit they scroll under a sticky
+ * row letter, and the right-hand letters go.
+ */
+.seats {
+  --fade: var(--ds-space-xl);
+  /* Masks only read alpha, so any opaque token works as "visible". */
+  --solid: var(--ds-color-text);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  overflow-x: auto;
+  padding-block: var(--ds-space-xs);
+  /* Scrolling settles on whole seats, just after the sticky row letters. */
+  scroll-snap-type: x proximity;
+  scroll-padding-inline-start: calc(var(--label) + var(--gap));
+
+  &[data-fade-right] {
+    mask-image: linear-gradient(to right, var(--solid) calc(100% - var(--fade)), transparent);
+  }
+
+  /* The left fade starts after the row letters, which stay sharp. */
+  &[data-fade-left] {
+    mask-image: linear-gradient(
+      to right,
+      var(--solid) var(--label),
+      transparent var(--label),
+      var(--solid) calc(var(--label) + var(--fade))
+    );
+  }
+
+  &[data-fade-left][data-fade-right] {
+    mask-image: linear-gradient(
+      to right,
+      var(--solid) var(--label),
+      transparent var(--label),
+      var(--solid) calc(var(--label) + var(--fade)),
+      var(--solid) calc(100% - var(--fade)),
+      transparent
+    );
+  }
+}
+
+.row {
+  display: flex;
+  justify-content: safe center;
+  min-width: max-content;
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.rowLabel {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  flex: 0 0 var(--label);
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  background-color: var(--ds-color-bg-subtle);
+  font-size: var(--ds-font-size-xs);
+  font-weight: var(--ds-font-weight-semibold);
+  color: var(--ds-color-text-muted);
+  text-align: center;
+}
+
+.rowLabel[data-end] {
+  display: none;
+}
+
+.seatNumber {
+  scroll-snap-align: start;
+  flex: 1 0 var(--seat-min);
+  max-width: var(--seat);
+  min-width: 0;
+  font-size: var(--ds-font-size-xxs);
+  color: var(--ds-color-text-muted);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.seat {
+  position: relative;
+  display: grid;
+  flex: 1 0 var(--seat-min);
+  max-width: var(--seat);
+  min-width: 0;
+  aspect-ratio: 1;
+  place-items: center;
+  color: var(--ds-color-text-muted);
+  background-color: var(--ds-color-bg);
+  border: var(--ds-border-width-sm) solid var(--ds-color-border-strong);
+  border-radius: var(--ds-border-radius-md) var(--ds-border-radius-md) var(--ds-border-radius-sm) var(--ds-border-radius-sm);
+  cursor: pointer;
+  transition-property: background-color, border-color;
+  transition-duration: var(--ds-duration-fast);
+  transition-timing-function: var(--ds-easing-standard);
+
+  /* The native checkbox covers the seat, invisible, so clicks and focus are real. */
+  & input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  &:hover {
+    border-color: var(--ds-color-accent);
+    background-color: var(--ds-color-accent-subtle);
+  }
+
+  &:has(:focus-visible) {
+    outline: var(--ds-border-width-md) solid var(--ds-color-focus-ring);
+    outline-offset: var(--ds-space-xxs);
+  }
+
+  &[data-wheelchair] {
+    color: var(--ds-color-info-text);
+    border-color: var(--ds-color-info);
+    background-color: var(--ds-color-info-subtle);
+  }
+
+  &:has(:checked) {
+    color: var(--ds-color-accent-fg);
+    background-color: var(--ds-color-accent);
+    border-color: var(--ds-color-accent);
+  }
+
+  /* Taken seats are filled and struck through, so the state isn't color alone. */
+  &:has(:disabled) {
+    background: linear-gradient(to top right, transparent calc(50% - var(--ds-space-xxs)), var(--ds-color-text-muted) 50%, transparent calc(50% + var(--ds-space-xxs))),
+      var(--ds-color-border);
+    border-color: transparent;
+    cursor: not-allowed;
+  }
+}
+
+.seat[data-aisle],
+.seatNumber[data-aisle] {
+  margin-inline-end: var(--aisle);
+}
+
+/* Wider columns get roomier seats; the seats themselves stay flexible up to --seat. */
+@container (min-width: 30rem) {
+  .map {
+    --gap: var(--ds-space-sm);
+    --aisle: var(--ds-space-lg);
+
+    padding: var(--ds-space-lg);
+  }
+
+  .rowLabel[data-end] {
+    display: grid;
+  }
+}
+
+/* Key */
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--ds-space-sm) var(--ds-space-lg);
+  margin: var(--ds-space-md) 0 0;
+  padding: 0;
+  font-size: var(--ds-font-size-xs);
+  color: var(--ds-color-text-muted);
+  list-style: none;
+
+  & li {
+    display: flex;
+    align-items: center;
+    gap: var(--ds-space-sm);
+  }
+}
+
+.swatch {
+  display: grid;
+  place-items: center;
+  width: var(--ds-space-lg);
+  aspect-ratio: 1;
+  background-color: var(--ds-color-bg);
+  border: var(--ds-border-width-sm) solid var(--ds-color-border-strong);
+  border-radius: var(--ds-border-radius-sm);
+
+  &[data-state="selected"] {
+    color: var(--ds-color-accent-fg);
+    background-color: var(--ds-color-accent);
+    border-color: var(--ds-color-accent);
+  }
+
+  &[data-state="taken"] {
+    background: linear-gradient(to top right, transparent calc(50% - var(--ds-space-xxs)), var(--ds-color-text-muted) 50%, transparent calc(50% + var(--ds-space-xxs))),
+      var(--ds-color-border);
+    border-color: transparent;
+  }
+
+  &[data-state="wheelchair"] {
+    color: var(--ds-color-info-text);
+    background-color: var(--ds-color-info-subtle);
+    border-color: var(--ds-color-info);
+  }
+}
+
+/* Summary */
+.notice {
+  margin: 0;
+  padding: var(--ds-space-sm) var(--ds-space-md);
+  font-size: var(--ds-font-size-sm);
+  color: var(--ds-color-warning-text);
+  background-color: var(--ds-color-warning-subtle);
+  border-radius: var(--ds-border-radius-md);
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  & li {
+    display: grid;
+    grid-template-columns: var(--ds-space-xl) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--ds-space-md);
+  }
+}
+
+.seatName {
+  font-weight: var(--ds-font-weight-semibold);
+}
+
+.amount {
+  font-variant-numeric: tabular-nums;
+}
+
+.totals {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-xs);
+  margin: 0;
+  font-size: var(--ds-font-size-sm);
+
+  & div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--ds-space-md);
+  }
+
+  & dt {
+    color: var(--ds-color-text-muted);
+  }
+
+  & dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.total {
+  margin-top: var(--ds-space-sm);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-semibold);
+
+  & dt {
+    color: var(--ds-color-text);
+  }
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: var(--ds-space-xxs);
+  height: var(--ds-space-xxs);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seat {
+    transition: none;
+  }
+}

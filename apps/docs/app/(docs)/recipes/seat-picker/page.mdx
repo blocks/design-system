@@ -1,0 +1,19 @@
+export const metadata = { title: 'Seat picker', description: 'A cinema seat map of native checkboxes with a four-seat limit, ticket types and a running total.' }
+
+# Seat picker
+
+A cinema seat map: the screen’s curve at the top, rows A to J split by an aisle, seats that are available, taken, wheelchair spaces or selected, and a summary that prices each seat by ticket type. `Heading`, `Badge`, `Card`, `InputSelect`, `Separator`, `Button` and `toastSuccess` come from the system; the map is app-owned CSS.
+
+<Example src="recipes/seat-picker.tsx" title="The Long Thaw, Hall 3" />
+
+## How it works
+
+- Every seat is a native checkbox, invisible and covering its seat, inside a `<label>` that draws the seat with `:has(:checked)`, `:has(:disabled)` and `:has(:focus-visible)`. Tab moves seat to seat (taken seats are disabled and skipped) and Space picks one.
+- Each seat’s accessible name says where it is and what it is (“Row C seat 7, available”), and each row is a labelled group inside a fieldset whose legend states the limit. Taken seats are struck through and selected seats show a check, so no state relies on color alone.
+- The fifth seat isn’t checked; a status message explains the four-seat limit instead, and it clears when you deselect.
+- The summary lists seats in the order you picked them, each with a native ticket-type select, then totals per ticket type, the booking fee and the total, which also labels the Continue button.
+- Seats never drop below a 24px target. On a phone the rows scroll sideways inside the map under sticky row letters, settle on whole seats with scroll snapping, and fade at whichever edge has more seats past it; a container query gives a wider column roomier seats, a wider aisle and letters on both sides.
+
+## App-owned CSS
+
+<Source src="recipes/seat-picker.module.css" />
