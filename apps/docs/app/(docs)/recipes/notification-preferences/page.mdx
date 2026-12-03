@@ -1,0 +1,20 @@
+export const metadata = { title: 'Notification preferences', description: 'A matrix of notification events and channels with row and column toggles, a pause switch and a security alert that always goes to email.' }
+
+# Notification preferences
+
+A matrix of events and channels in a `Table`: every cell is a `Checkbox`, each column header has a `Checkbox` that sets the whole channel, and a `Switch` pauses everything for eight hours. Security alerts by email are locked on, with a note that explains why.
+
+<Example src="recipes/notification-preferences.tsx" title="Notification preferences" />
+
+## How it works
+
+- **Columns summarize themselves.** A channel's header checkbox is checked when every cell below it is on and `indeterminate` when only some are, and it skips the locked cell when counting or toggling.
+- **Every cell has a name.** Cell checkboxes have no visible label, so each gets an `aria-label` such as “Mentions by Push”. The locked cell is `readOnly` rather than disabled, so it reads as on at full strength even while paused; its name ends “always on”, a lock icon sits beside it and the footnote under the table describes it, so the reason isn’t only visual.
+- **Pause disables, it doesn’t forget.** The switch disables the matrix without clearing it, and its status line says until when, a time computed in the click handler rather than during render.
+- **It fits a phone.** Channel headers stack the label under the checkbox, the columns stay narrow and a container query hides the event descriptions below about 480px, so the table fits about 340px without scrolling. It still sits in a labelled, focusable `TableContainer` in case it ever needs to scroll.
+
+## App-owned CSS
+
+The pause panel and the compact matrix.
+
+<Source src="recipes/notification-preferences.module.css" />

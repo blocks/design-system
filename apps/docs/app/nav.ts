@@ -117,6 +117,7 @@ export const nav: NavSection[] = [
           { title: 'Sign in', href: '/recipes/sign-in' },
           { title: 'Sign up', href: '/recipes/sign-up' },
           { title: 'Profile settings', href: '/recipes/profile-settings' },
+          { title: 'Notification preferences', href: '/recipes/notification-preferences' },
         ],
       },
       {

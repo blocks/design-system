@@ -1,0 +1,97 @@
+/* The pause row and a compact matrix that fits a phone without scrolling. */
+
+.preferences {
+  container-type: inline-size;
+}
+
+.pause {
+  display: grid;
+  gap: var(--ds-space-sm);
+  padding: var(--ds-space-md) var(--ds-space-lg);
+  background: var(--ds-color-bg-subtle);
+  border: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-border-radius-md);
+
+  &[data-paused] {
+    background: var(--ds-color-warning-subtle);
+    border-color: color-mix(in srgb, var(--ds-color-warning) 40%, transparent);
+  }
+}
+
+/* Event names and descriptions wrap; the package's headers don't. */
+.matrix th {
+  white-space: normal;
+}
+
+/* "Event" sits on the same baseline as the channel names under their checkboxes. */
+.matrix thead th {
+  vertical-align: bottom;
+}
+
+.matrix .choice {
+  width: 3.75rem;
+  padding-inline: var(--ds-space-sm);
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* Column headers put the label under its checkbox to keep columns narrow. */
+.choice label {
+  flex-direction: column;
+  gap: var(--ds-space-xs);
+}
+
+.channel {
+  font-size: var(--ds-font-size-xs);
+  font-weight: var(--ds-font-weight-semibold);
+  color: var(--ds-color-text-muted);
+}
+
+.event {
+  display: block;
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-semibold);
+  color: var(--ds-color-text);
+}
+
+.description {
+  display: block;
+  font-size: var(--ds-font-size-xs);
+  font-weight: var(--ds-font-weight-body);
+  color: var(--ds-color-text-muted);
+}
+
+.cell {
+  position: relative;
+  display: inline-flex;
+}
+
+/* Beside the box, not over it; the column has room to its right. */
+.lock {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + var(--ds-space-sm));
+  translate: 0 -50%;
+  color: var(--ds-color-text-muted);
+}
+
+/* On a phone the event names keep the room; the footnote and labels still explain each row. */
+@container (max-width: 30rem) {
+  .description {
+    display: none;
+  }
+}
+
+.footnote {
+  display: flex;
+  align-items: baseline;
+  gap: var(--ds-space-sm);
+  margin: 0;
+  font-size: var(--ds-font-size-xs);
+  color: var(--ds-color-text-muted);
+
+  & svg {
+    flex: none;
+    translate: 0 1px;
+  }
+}
