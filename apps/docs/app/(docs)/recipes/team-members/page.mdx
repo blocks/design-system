@@ -1,0 +1,21 @@
+export const metadata = { title: 'Team members', description: 'A team settings page with an invite form, per-member role Selects, 2FA badges, removal behind a confirm dialog and pending invitations.' }
+
+# Team members
+
+A team settings page: an invite form with a validated `Field` for email addresses and a role `Select`, a members `Table` with initials avatars, a role `Select` per row (the owner’s is locked), 2FA `Badge`s, a row `Menu` whose Remove asks first in a `Modal`, and pending invitations you can resend or revoke.
+
+<Example src="recipes/team-members.tsx" title="Fernhill team" />
+
+## How it works
+
+- **Invites validate on submit.** The form checks every address, rejects malformed ones and people already on the team, and shows the first problem with `Field.Error` on an `invalid` `Field`. Typing clears the error; a valid submit adds the invitations and confirms with a toast.
+- **Every row control has a name.** Each role `Select` has a visually hidden `Select.Label` (“Role for Sofia Lindgren”), and each menu button is labelled with the member’s name. The owner’s role is text with a lock icon and a hidden note on how to change it.
+- **Destructive actions confirm.** Remove opens a `Modal` that keeps the member’s name while it animates closed. After a removal the row’s menu button no longer exists, so `finalFocus` sends focus to the Members heading; after Cancel focus returns to the menu button as usual.
+- **Status is spelled out.** 2FA badges pair a shield icon with “On” or “Off”, so the warning tone is never the only signal.
+- **Phones get stacked members.** On a narrow container each row becomes name and email with the menu beside them, then the role select, 2FA and last active underneath, so no control is half off-screen.
+
+## App-owned CSS
+
+The invite row’s layout, avatars, the locked owner role, the invitation list and the narrow-screen member layout.
+
+<Source src="recipes/team-members.module.css" />

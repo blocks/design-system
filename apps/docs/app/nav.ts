@@ -135,6 +135,7 @@ export const nav: NavSection[] = [
           { title: 'Activity feed', href: '/recipes/activity-feed' },
           { title: 'Status page', href: '/recipes/status-page' },
           { title: 'Usage and billing', href: '/recipes/usage-billing' },
+          { title: 'Team members', href: '/recipes/team-members' },
         ],
       },
     ],

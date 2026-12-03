@@ -1,0 +1,161 @@
+/* Emails take the free space; role and the button sit beside them, or wrap below on a phone. */
+.inviteRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--ds-space-md);
+}
+
+.emails {
+  flex: 1 1 16rem;
+}
+
+/* Line the button up with the controls, below their labels. */
+.inviteButton {
+  margin-top: calc(var(--ds-font-size-sm) * var(--ds-line-height-body) + var(--ds-space-sm));
+}
+
+.roleTrigger {
+  min-width: 7.5rem;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-md);
+  min-width: 12rem;
+  font-weight: inherit;
+}
+
+.avatar {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--ds-space-xl) + var(--ds-space-sm));
+  height: calc(var(--ds-space-xl) + var(--ds-space-sm));
+  border-radius: var(--ds-border-radius-circle);
+  background-color: var(--ds-color-accent-subtle);
+  color: var(--ds-color-accent-text);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-semibold);
+}
+
+.locked {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-sm);
+  color: var(--ds-color-text-muted);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.invites {
+  list-style: none;
+}
+
+.invite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-md);
+  padding: var(--ds-space-md) var(--ds-space-lg);
+
+  & + & {
+    border-top: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  }
+}
+
+/* Positioned, so visually hidden text in the cells scrolls with the table instead of widening the page. */
+.scroller {
+  position: relative;
+}
+
+/* One step up from the badge's default, to match the row's text. */
+span.twoFactor {
+  font-size: var(--ds-font-size-sm);
+
+  & svg {
+    width: var(--ds-font-size-sm);
+    height: var(--ds-font-size-sm);
+  }
+}
+
+.team {
+  container-type: inline-size;
+}
+
+/*
+ * On a narrow container each member becomes a card-like row: name and email
+ * with the menu beside them, then role, 2FA and last active underneath. The
+ * header row stays in the table for screen readers but leaves the layout.
+ */
+/* The 2FA column header names the badge on a wide screen; stacked, the badge names itself. */
+.narrowOnly {
+  display: none;
+}
+
+@container (max-width: 34rem) {
+  .narrowOnly {
+    display: inline;
+  }
+
+  .wideOnly {
+    display: none;
+  }
+
+  .members,
+  .members > tbody {
+    display: block;
+  }
+
+  .members > thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .member {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--ds-space-md);
+    padding: var(--ds-space-md) var(--ds-space-sm);
+
+    & > td,
+    & > th {
+      padding: 0;
+    }
+  }
+
+  .person {
+    grid-area: 1 / 1 / 2 / 4;
+    min-width: 0;
+  }
+
+  .cellActions {
+    grid-area: 1 / 4;
+  }
+
+  .cellRole {
+    grid-area: 2 / 1;
+  }
+
+  .cellTwoFactor {
+    grid-area: 2 / 2;
+  }
+
+  /* Clear of the 2FA badge; wraps rather than crowding it. */
+  .member > .cellActive {
+    grid-area: 2 / 3 / 3 / 5;
+    justify-self: end;
+    padding-left: var(--ds-space-md);
+    white-space: normal;
+    text-align: end;
+  }
+}
