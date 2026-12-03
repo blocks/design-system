@@ -1,0 +1,20 @@
+export const metadata = { title: 'Profile settings', description: 'Account profile settings with an initials avatar, an @-prefixed username, a bio with a character count and a save bar that appears only when something changed.' }
+
+# Profile settings
+
+An account profile form in three sections separated by `Separator`s. An initials avatar sits beside a “Change photo” `Button`; `Field`s hold the name, an @-prefixed username and a `Textarea` bio with a live character count; a `Select` picks the time zone. A save bar with Discard and Save appears only while the draft differs from the saved profile, and a `toast` confirms the save.
+
+<Example src="recipes/profile-settings.tsx" title="Profile" />
+
+## How it works
+
+- **Draft against saved.** The form keeps a draft and the last saved profile; comparing them decides whether the save bar shows. Discard restores the saved copy, and both Save and Discard move focus to the form’s heading, because the bar that held focus disappears.
+- **The avatar follows the name.** Its initials update as you type. “Change photo” opens a hidden file input, reads the image as a data URL and paints it as the avatar’s background, so nothing loads from the network.
+- **Prefix and count are decoration plus text.** The “@” is drawn inside the input and hidden from screen readers; the description says how teammates mention you. The remaining character count is part of the bio’s `Field.Description`.
+- **Sections reflow with their container.** A container query sets each section’s heading beside its fields when there is room and above them on a phone.
+
+## App-owned CSS
+
+The section layout, the avatar, the username prefix and the floating save bar.
+
+<Source src="recipes/profile-settings.module.css" />

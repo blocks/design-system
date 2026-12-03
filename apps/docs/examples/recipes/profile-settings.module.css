@@ -1,0 +1,97 @@
+/* Settings layout: label column beside fields when there's room, a floating save bar. */
+
+.settings {
+  container-type: inline-size;
+  display: grid;
+  gap: var(--ds-space-xl);
+}
+
+.section {
+  display: grid;
+  gap: var(--ds-space-lg);
+}
+
+@container (min-width: 34rem) {
+  .section {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: var(--ds-space-xl);
+  }
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: calc(var(--ds-space-xl) * 2);
+  height: calc(var(--ds-space-xl) * 2);
+  overflow: hidden;
+  font: var(--ds-font-weight-semibold) var(--ds-font-size-lg) / 1 var(--ds-font-heading);
+  color: var(--ds-color-accent-text);
+  background: var(--ds-color-accent-subtle);
+  border: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-border-radius-circle);
+  background-size: cover;
+  background-position: center;
+}
+
+/* An "@" inside the username input's border. */
+.prefixed {
+  position: relative;
+}
+
+.prefix {
+  position: absolute;
+  inset-block: 0;
+  left: var(--ds-space-md);
+  display: grid;
+  place-items: center;
+  font-size: var(--ds-font-size-sm);
+  color: var(--ds-color-text-muted);
+  pointer-events: none;
+}
+
+.prefixed .prefixedInput {
+  padding-left: calc(var(--ds-space-md) + var(--ds-space-lg));
+}
+
+.hint {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ds-space-md);
+
+  /* The count keeps its place on the hint's line, right-aligned. */
+  & span:last-child {
+    flex: none;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.saveBar {
+  position: sticky;
+  bottom: var(--ds-space-lg);
+  z-index: var(--ds-z-sticky);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ds-space-md);
+  padding: var(--ds-space-md) var(--ds-space-md) var(--ds-space-md) var(--ds-space-lg);
+  background: var(--ds-color-surface);
+  border: var(--ds-border-width-sm) solid var(--ds-color-border);
+  border-radius: var(--ds-border-radius-xl);
+  box-shadow: var(--ds-shadow-lg);
+  animation: rise var(--ds-duration-normal) var(--ds-easing-emphasized);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--ds-space-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .saveBar {
+    animation: none;
+  }
+}
