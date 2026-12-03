@@ -170,6 +170,7 @@ export const nav: NavSection[] = [
         title: 'Content and app shells',
         items: [
           { title: 'Empty states', href: '/recipes/empty-states' },
+          { title: 'Not found', href: '/recipes/not-found' },
         ],
       },
     ],

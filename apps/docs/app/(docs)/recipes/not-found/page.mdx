@@ -1,0 +1,18 @@
+export const metadata = { title: 'Not found', description: 'A calm 404 page with a large typographic 404, a short apology, search, popular destinations as link cards and a broken-link report.' }
+
+# Not found
+
+A 404 page: a large typographic 404 with a compass in place of the zero, a short apology, a search `Input`, popular destinations as `Card` links in a responsive `Grid`, and a Report a broken link button that thanks you with a toast.
+
+<Example src="recipes/not-found.tsx" title="Page not found" />
+
+## How it works
+
+- The big numerals are `aria-hidden`; a visually hidden “Error 404” and the `h2` carry the meaning. The 404 grows from the `xxxxl` to the `xxxxxl` font size with a container query, so it fits a phone.
+- Typing in the search narrows the destinations as you go, and submitting searches everywhere. The form sits in a `<search>` landmark.
+- Each destination is a `Card` rendered as a link (`as="a"`), so the whole card is one target with one focus ring.
+- After a report the button stays in place and focusable but `aria-disabled`, so a second press does nothing and focus is never lost.
+
+## App-owned CSS
+
+<Source src="recipes/not-found.module.css" />
