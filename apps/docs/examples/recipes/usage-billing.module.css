@@ -75,11 +75,6 @@
   position: relative;
 }
 
-/* The system's header cells align left; numeric columns align right. */
-th.alignEnd {
-  text-align: right;
-}
-
 /*
  * On a narrow container each invoice becomes two lines: the date and amount,
  * then the invoice number, status and download link. The header row stays

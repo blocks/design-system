@@ -24,10 +24,10 @@ export default function Holdings() {
           <TableRow>
             <TableHead scope="col">Symbol</TableHead>
             <TableHead scope="col">Name</TableHead>
-            <TableHead scope="col">Shares</TableHead>
-            <TableHead scope="col">Price</TableHead>
-            <TableHead scope="col">Value</TableHead>
-            <TableHead scope="col">Today</TableHead>
+            <TableHead scope="col" textAlign="right">Shares</TableHead>
+            <TableHead scope="col" textAlign="right">Price</TableHead>
+            <TableHead scope="col" textAlign="right">Value</TableHead>
+            <TableHead scope="col" textAlign="right">Today</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>

@@ -211,7 +211,7 @@ export default function UsageBilling() {
                 <TableHead scope="col">Date</TableHead>
                 <TableHead scope="col">Invoice</TableHead>
                 <TableHead scope="col">Status</TableHead>
-                <TableHead scope="col" dangerouslySetClassName={styles.alignEnd}>
+                <TableHead scope="col" textAlign="right">
                   Amount
                 </TableHead>
                 <TableHead scope="col">

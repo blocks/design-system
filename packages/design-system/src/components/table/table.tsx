@@ -40,9 +40,14 @@ export function TableRow({ dangerouslySetClassName, ...props }: TableRowProps) {
   return <Box as="tr" {...props} dangerouslySetClassName={clsx(styles.row, dangerouslySetClassName)} />;
 }
 
-/** A header cell, a `<th>`. Set `scope="col"` or `scope="row"`. */
-export function TableHead({ dangerouslySetClassName, ...props }: TableHeadProps) {
-  return <Box as="th" {...props} dangerouslySetClassName={clsx(styles.head, dangerouslySetClassName)} />;
+/**
+ * A header cell, a `<th>`. Set `scope="col"` or `scope="row"`. Left-aligned
+ * by default; `textAlign="right"` lines a header up with numeric cells.
+ */
+export function TableHead({ textAlign = "left", dangerouslySetClassName, ...props }: TableHeadProps) {
+  return (
+    <Box as="th" textAlign={textAlign} {...props} dangerouslySetClassName={clsx(styles.head, dangerouslySetClassName)} />
+  );
 }
 
 /** A data cell, a `<td>`. */

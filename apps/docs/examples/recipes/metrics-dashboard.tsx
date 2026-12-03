@@ -210,7 +210,7 @@ export default function MetricsDashboard() {
                 <TableHeader>
                   <TableRow>
                     <TableHead scope="col">Day</TableHead>
-                    <TableHead scope="col" dangerouslySetClassName={styles.alignEnd}>
+                    <TableHead scope="col" textAlign="right">
                       Signups
                     </TableHead>
                   </TableRow>

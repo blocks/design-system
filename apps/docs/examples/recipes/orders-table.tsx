@@ -320,7 +320,7 @@ function SortableHead({ column, label, align, sort, onSort }: SortableHeadProps)
   const active = sort.key === column
   const Icon = !active ? ChevronsUpDown : sort.direction === 'ascending' ? ArrowUp : ArrowDown
   return (
-    <TableHead scope="col" aria-sort={active ? sort.direction : 'none'} dangerouslySetClassName={align === 'right' ? styles.alignEnd : undefined}>
+    <TableHead scope="col" aria-sort={active ? sort.direction : 'none'} textAlign={align}>
       <button type="button" className={styles.sortButton} data-align={align} onClick={() => onSort(column)}>
         {label}
         <Icon aria-hidden size={14} />

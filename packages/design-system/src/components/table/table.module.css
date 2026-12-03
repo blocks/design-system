@@ -45,7 +45,6 @@
   font-size: var(--ds-font-size-xs);
   font-weight: var(--ds-font-weight-semibold);
   color: var(--ds-color-text-muted);
-  text-align: left;
   white-space: nowrap;
 }
 

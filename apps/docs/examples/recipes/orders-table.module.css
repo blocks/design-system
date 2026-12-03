@@ -73,11 +73,6 @@
   }
 }
 
-/* The system's header cells align left; numeric columns align right. */
-th.alignEnd {
-  text-align: right;
-}
-
 .row[data-selected] {
   background-color: var(--ds-color-selected);
 }
@@ -123,7 +118,8 @@ th.alignEnd {
       padding: var(--ds-space-xs) 0;
     }
 
-    & > th.alignEnd {
+    /* The first right-aligned column's sort button goes to the end of the bar. */
+    & > th:has(> [data-align="right"]) {
       margin-left: auto;
     }
   }

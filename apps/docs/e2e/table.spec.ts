@@ -13,6 +13,10 @@ test('read a holdings table and open an equity', async ({ page }) => {
   const cells = row.getByRole('cell')
   await expect(cells.nth(headers.indexOf('Value') - 1)).toHaveText('$13,885.20')
 
+  // Numeric headers line up with their right-aligned cells; text headers stay left.
+  await expect(table.getByRole('columnheader', { name: 'Value' })).toHaveCSS('text-align', 'right')
+  await expect(table.getByRole('columnheader', { name: 'Symbol' })).toHaveCSS('text-align', 'left')
+
   // The equity link works from the keyboard.
   await table.getByRole('link', { name: 'VTI' }).focus()
   await pressTab(page)
