@@ -142,6 +142,12 @@ export const nav: NavSection[] = [
           { title: 'Deploy pipeline', href: '/recipes/deploy-pipeline' },
         ],
       },
+      {
+        title: 'Commerce',
+        items: [
+          { title: 'Pricing plans', href: '/recipes/pricing-plans' },
+        ],
+      },
     ],
   },
   {

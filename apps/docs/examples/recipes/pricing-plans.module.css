@@ -1,0 +1,91 @@
+/* The plans sit in one column until the example is wide enough for three. */
+.root {
+  container-type: inline-size;
+}
+
+.plans {
+  display: grid;
+  gap: var(--ds-space-lg);
+}
+
+@container (min-width: 36rem) {
+  .plans {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+  }
+}
+
+/* A RadioGroup drawn as a segmented control: each label is a segment and
+   the radio itself is visually hidden but still focusable. */
+.root .segmented {
+  flex-direction: row;
+  gap: var(--ds-space-xs);
+  padding: var(--ds-space-xs);
+  margin-top: var(--ds-space-md);
+  background-color: var(--ds-color-surface);
+  border-radius: var(--ds-border-radius-pill);
+}
+
+.root .segmented > label {
+  position: relative;
+  gap: var(--ds-space-sm);
+  padding: var(--ds-space-sm) var(--ds-space-lg);
+  font-weight: var(--ds-font-weight-medium);
+  color: var(--ds-color-text-muted);
+  border-radius: var(--ds-border-radius-pill);
+  transition: background-color var(--ds-duration-fast) var(--ds-easing-standard);
+}
+
+.root .segmented > label:has([data-checked]) {
+  color: var(--ds-color-text);
+  background-color: var(--ds-color-bg);
+  box-shadow: var(--ds-shadow-sm);
+}
+
+.root .segmented > label:has(:focus-visible) {
+  outline: var(--ds-border-width-md) solid var(--ds-color-focus-ring);
+  outline-offset: var(--ds-space-xxs);
+}
+
+.root .segmentInput {
+  position: absolute;
+  width: var(--ds-space-xxs);
+  height: var(--ds-space-xxs);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.amount {
+  font-variant-numeric: tabular-nums;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.features {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.check {
+  flex-shrink: 0;
+  width: var(--ds-icon-size-sm);
+  height: var(--ds-icon-size-sm);
+  margin-top: var(--ds-space-xs);
+  color: var(--ds-color-success-text);
+}
+
+/* A Button rendered as a link is content-box; keep it inside the card. */
+.cta {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root .segmented > label {
+    transition: none;
+  }
+}

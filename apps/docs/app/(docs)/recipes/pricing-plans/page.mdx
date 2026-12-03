@@ -1,0 +1,18 @@
+export const metadata = { title: 'Pricing plans', description: 'Three pricing tiers with a monthly or yearly toggle that updates every price, feature lists and trial buttons.' }
+
+# Pricing plans
+
+Three tiers for a field-notes app, each a `Card` with a `Heading`, a price, a feature list and a `Button`. A `RadioGroup` styled as a segmented control switches between monthly and yearly billing, with a `Badge` for the yearly saving, and the most popular tier carries an accent border.
+
+<Example src="recipes/pricing-plans.tsx" title="Fieldnote plans" />
+
+## How it works
+
+- The billing toggle is a real `RadioGroup` with two `Radio`s, so it is one tab stop and the arrow keys move between Monthly and Yearly. The app hides the radio dot visually but keeps it focusable, and draws the focus ring on the whole segment with `:has(:focus-visible)`.
+- One `billing` state drives every card: the price, the billing note under it and the trial toast. Enterprise has no list price, so its call to action is a link to the sales page rather than a button.
+- The popular tier is marked in text with a `Badge`, not only with the accent border. Each card is an `article` named by its plan heading, and each feature list has a label, so the tiers read well with a screen reader’s landmarks and lists.
+- A container query lays the tiers out in three columns when the example is at least 36rem wide and stacks them on a phone.
+
+## App-owned CSS
+
+<Source src="recipes/pricing-plans.module.css" />
