@@ -183,6 +183,7 @@ export const nav: NavSection[] = [
         title: 'Playful',
         items: [
           { title: 'Recipe card', href: '/recipes/recipe-card' },
+          { title: 'Nutrition label', href: '/recipes/nutrition-label' },
         ],
       },
     ],

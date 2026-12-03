@@ -1,0 +1,176 @@
+.product {
+  container-type: inline-size;
+}
+
+/* The blurb and panel stack in a narrow column and sit side by side in a wide one. */
+.layout {
+  --label-width: calc(var(--ds-space-xxxl) * 2.375);
+
+  display: grid;
+  gap: var(--ds-space-xl);
+}
+
+@container (min-width: 34rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) var(--label-width);
+  }
+}
+
+.blurb {
+  align-self: start;
+}
+
+.balance {
+  text-wrap: balance;
+}
+
+/* The panel: one ink (the text token) on the page background, rules of three weights. */
+.label {
+  --ink: var(--ds-color-text);
+  --rule-thin: var(--ds-border-width-sm);
+  --rule-medium: calc(var(--ds-border-width-lg) + var(--ds-border-width-sm));
+  --rule-heavy: calc(var(--ds-space-md) + var(--ds-space-xs));
+
+  container-type: inline-size;
+  justify-self: start;
+  width: 100%;
+  max-width: var(--label-width);
+  padding: var(--ds-space-sm) var(--ds-space-md);
+  font-family: var(--ds-font-body);
+  font-size: var(--ds-font-size-sm);
+  line-height: var(--ds-line-height-heading);
+  color: var(--ink);
+  background-color: var(--ds-color-bg);
+  border: var(--ds-border-width-sm) solid var(--ink);
+
+  & p {
+    margin: 0;
+  }
+}
+
+.title {
+  margin: 0;
+  font-size: var(--ds-font-size-xxl);
+  font-weight: var(--ds-font-weight-bold);
+  line-height: var(--ds-line-height-heading);
+  border-bottom: var(--rule-thin) solid var(--ink);
+  padding-bottom: var(--ds-space-xs);
+}
+
+.servings {
+  padding-top: var(--ds-space-xs);
+}
+
+.servingSize {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ds-space-md);
+  padding-bottom: var(--ds-space-sm);
+  font-size: var(--ds-font-size-md);
+  font-weight: var(--ds-font-weight-bold);
+  border-bottom: var(--rule-heavy) solid var(--ink);
+}
+
+.calories {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  padding-block: var(--ds-space-xs);
+  font-size: var(--ds-font-size-xl);
+  font-weight: var(--ds-font-weight-bold);
+  border-bottom: var(--rule-medium) solid var(--ink);
+}
+
+.perServing {
+  grid-column: 1 / -1;
+  font-size: var(--ds-font-size-xs);
+}
+
+.calorieCount {
+  font-size: var(--ds-font-size-xxl);
+  line-height: var(--ds-line-height-heading);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+
+  & th,
+  & td {
+    padding: var(--ds-space-xs) 0;
+    white-space: nowrap;
+    font-weight: var(--ds-font-weight-body);
+    text-align: left;
+    border-top: var(--rule-thin) solid var(--ink);
+  }
+
+  & td {
+    font-weight: var(--ds-font-weight-bold);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  & thead th {
+    border-top: none;
+    font-size: var(--ds-font-size-xs);
+    font-weight: var(--ds-font-weight-bold);
+    text-align: right;
+  }
+
+  & tr[data-indent="1"] th {
+    padding-left: var(--ds-space-lg);
+  }
+
+  & tr[data-indent="2"] th {
+    padding-left: calc(var(--ds-space-lg) + var(--ds-space-md));
+  }
+
+  /* Top-level nutrient names are bold; sub-nutrients are regular weight. */
+  & tr:not([data-indent]) .nutrient {
+    font-weight: var(--ds-font-weight-bold);
+  }
+
+  /* Total Sugars carries a short rule that stops at the indent, as on the printed label. */
+  & tr[data-indent="2"] > * {
+    border-top-color: transparent;
+    background-image: linear-gradient(var(--ink), var(--ink));
+    background-repeat: no-repeat;
+    background-size: 100% var(--rule-thin);
+  }
+
+  & tr[data-indent="2"] th {
+    background-position: calc(var(--ds-space-lg) + var(--ds-space-md)) 0;
+  }
+
+  & tbody:first-of-type tr:last-child > * {
+    border-bottom: var(--rule-heavy) solid var(--ink);
+  }
+}
+
+/* In a narrow column the rows step down a size so no line wraps. */
+@container (max-width: 18.75rem) {
+  .table {
+    font-size: var(--ds-font-size-xs);
+  }
+}
+
+.micros .nutrient {
+  font-weight: var(--ds-font-weight-body);
+}
+
+.footnote {
+  margin-top: var(--ds-space-xs);
+  padding-top: var(--ds-space-xs);
+  font-size: var(--ds-font-size-xs);
+  line-height: var(--ds-line-height-heading);
+  border-top: var(--rule-medium) solid var(--ink);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: var(--ds-space-xxs);
+  height: var(--ds-space-xxs);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

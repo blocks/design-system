@@ -1,0 +1,18 @@
+export const metadata = { title: 'Nutrition label', description: 'A nutrition facts panel in semantic markup and tokens, beside a short product blurb, rendered on the server.' }
+
+# Nutrition label
+
+A granola product page: a blurb built from `Heading`, `Badge`, `Body` and `Text`, beside a nutrition facts panel with the printed label’s heavy rules, bold hierarchy and % Daily Value column. It is a Server Component with no client JavaScript.
+
+<Example src="recipes/nutrition-label.tsx" title="Oat clusters, maple & sea salt" />
+
+## How it works
+
+- The panel is a section with its own heading, the serving summary as paragraphs, and the nutrients as a table: each row header holds the nutrient and its amount, and the column header names the % Daily Value. Hidden text gives the first column and the table a name for screen readers.
+- One ink does everything: `--ds-color-text` for type and rules on `--ds-color-bg`. Printed labels are black on white, so the panel sets `data-ds-theme="light"` and keeps the light tokens in a dark page. The three rule weights are custom properties computed from border and space tokens.
+- Indent levels are data (`indent: 1 | 2`) rendered as `data-indent`, which sets both the indent and the regular weight of sub-nutrients.
+- A container query puts the panel beside the blurb when the article is wide and under it when it isn’t. The panel is a container too: in a narrow column its rows step down a size so no line wraps.
+
+## App-owned CSS
+
+<Source src="recipes/nutrition-label.module.css" />
