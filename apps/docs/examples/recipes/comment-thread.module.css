@@ -1,0 +1,89 @@
+.root {
+  --avatar: var(--ds-control-height-md);
+}
+
+.thread {
+  display: grid;
+  gap: var(--ds-space-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Avatar in a narrow column, everything else beside it. */
+.comment {
+  display: grid;
+  grid-template-columns: var(--avatar) minmax(0, 1fr);
+  gap: var(--ds-space-md);
+}
+
+.avatar,
+.avatarAuthor {
+  display: grid;
+  place-items: center;
+  width: var(--avatar);
+  height: var(--avatar);
+  font-size: var(--ds-font-size-xs);
+  font-weight: var(--ds-font-weight-semibold);
+  color: var(--ds-color-text-muted);
+  background-color: var(--ds-color-surface);
+  border-radius: var(--ds-border-radius-circle);
+}
+
+.avatarAuthor {
+  color: var(--ds-color-accent-text);
+  background-color: var(--ds-color-accent-subtle);
+}
+
+.content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Replies sit one level in, on a rail under the parent's avatar. */
+.replies {
+  display: grid;
+  gap: var(--ds-space-sm);
+  justify-items: start;
+  margin-top: var(--ds-space-lg);
+  margin-left: calc(var(--avatar) / 2 - var(--ds-border-width-sm));
+  padding-left: calc(var(--avatar) / 2 + var(--ds-space-md) - var(--ds-border-width-sm));
+  border-left: var(--ds-border-width-md) solid var(--ds-color-border-subtle);
+}
+
+.reaction {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-sm);
+  min-height: var(--ds-control-height-sm);
+  padding: 0 var(--ds-space-md);
+  font: inherit;
+  font-size: var(--ds-font-size-xs);
+  font-weight: var(--ds-font-weight-medium);
+  font-variant-numeric: tabular-nums;
+  color: var(--ds-color-text-muted);
+  background-color: var(--ds-color-bg);
+  border: var(--ds-border-width-sm) solid var(--ds-color-border);
+  border-radius: var(--ds-border-radius-pill);
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--ds-color-surface-hover);
+  }
+
+  &[aria-pressed="true"] {
+    color: var(--ds-color-accent-text);
+    background-color: var(--ds-color-accent-subtle);
+    border-color: var(--ds-color-accent);
+  }
+
+  &:focus-visible {
+    outline: var(--ds-border-width-md) solid var(--ds-color-focus-ring);
+    outline-offset: var(--ds-space-xxs);
+  }
+}
+
+.composer {
+  padding-top: var(--ds-space-lg);
+  border-top: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+}

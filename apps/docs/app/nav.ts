@@ -155,6 +155,12 @@ export const nav: NavSection[] = [
           { title: 'Product reviews', href: '/recipes/product-reviews' },
         ],
       },
+      {
+        title: 'Communication',
+        items: [
+          { title: 'Comment thread', href: '/recipes/comment-thread' },
+        ],
+      },
     ],
   },
   {

@@ -1,0 +1,19 @@
+export const metadata = { title: 'Comment thread', description: 'A discussion under a design doc with avatars, an Author badge, inline code, reaction toggles, collapsible nested replies and a composer.' }
+
+# Comment thread
+
+A discussion under a design doc. Each comment has an initials avatar, the author’s name, an Author `Badge` for the doc’s writer, a timestamp, a body with inline `Code`, and reaction buttons. Replies nest one level on a rail, long reply chains collapse behind “Show 3 more replies”, and a `Textarea` composer appends your comment.
+
+<Example src="recipes/comment-thread.tsx" title="Discussion on RFC 014" />
+
+## How it works
+
+- Reactions are toggle buttons with `aria-pressed`, named by the reaction and its count (“Thumbs up, 4”) because the emoji alone reads differently across screen readers. Pressing one updates the count wherever the comment sits in the thread.
+- Replies are a nested ordered list labelled for the comment they answer. The collapse button sets `aria-expanded` and `aria-controls` on that list, and says how many replies it hides.
+- Comment bodies get just enough Markdown: text between backticks renders as `Code`, for seeded comments and new ones alike.
+- The Comment button is disabled until the draft has text, and ⌘ Enter or Ctrl Enter posts from the `Textarea`; the hint is linked to the field with `aria-describedby`. The new comment joins the end of the thread and the composer clears.
+- Each comment is an `article` named by its author and time, so a screen reader’s article navigation steps through the thread.
+
+## App-owned CSS
+
+<Source src="recipes/comment-thread.module.css" />
