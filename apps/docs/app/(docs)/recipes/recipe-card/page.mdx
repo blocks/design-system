@@ -1,0 +1,19 @@
+export const metadata = { title: 'Recipe card', description: 'A cooking recipe that rescales its ingredients, ticks them off, and walks the method step by step with timers.' }
+
+# Recipe card
+
+A recipe in the other sense: lemon ricotta pancakes with a servings stepper that rescales every quantity into kitchen fractions, an ingredient checklist, and a method you advance one step at a time, with a timer on the steps that need one. `Card`, `Heading`, `Badge`, `Button`, `Checkbox` and `toastInfo` compose it.
+
+<Example src="recipes/recipe-card.tsx" title="Lemon ricotta pancakes" />
+
+## How it works
+
+- Quantities are stored as numbers for four servings and formatted at render: scaled, snapped to the nearest measuring-cup fraction (½, ⅓, ¾…), pluralized, and rounded to whole eggs. Too little salt to measure reads “A pinch of”.
+- The stepper is a labelled group of two icon buttons around an `<output>` that announces the new serving count. The buttons disable at 1 and 12.
+- Checking an ingredient strikes it through with `:has([data-checked])` on the Checkbox’s label, and the count above the list keeps the same fact in text.
+- The current step carries `aria-current="step"` as well as its highlight. One timer runs at a time; it is a `role="timer"` (so it doesn’t announce every second) and a toast says when it finishes.
+- The layout splits into two columns with a container query, so it reads as a card on a phone and a spread on a wide column.
+
+## App-owned CSS
+
+<Source src="recipes/recipe-card.module.css" />

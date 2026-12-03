@@ -179,6 +179,12 @@ export const nav: NavSection[] = [
           { title: 'Settings shell', href: '/recipes/settings-shell' },
         ],
       },
+      {
+        title: 'Playful',
+        items: [
+          { title: 'Recipe card', href: '/recipes/recipe-card' },
+        ],
+      },
     ],
   },
   {
