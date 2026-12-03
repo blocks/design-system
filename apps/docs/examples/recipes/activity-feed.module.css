@@ -1,0 +1,113 @@
+/* The rail: each event draws the line down to the next marker. */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.event {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--ds-space-xl) minmax(0, 1fr);
+  gap: var(--ds-space-md);
+
+  &:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: var(--ds-space-xl);
+    bottom: calc(var(--ds-space-lg) * -1);
+    left: calc(var(--ds-space-lg) - var(--ds-border-width-sm) / 2);
+    width: var(--ds-border-width-sm);
+    background-color: var(--ds-color-border-subtle);
+  }
+}
+
+.marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ds-space-xl);
+  height: var(--ds-space-xl);
+  border: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-border-radius-circle);
+  background-color: var(--ds-color-bg-subtle);
+  color: var(--ds-color-text-muted);
+
+  &[data-kind="merge"],
+  &[data-kind="release"] {
+    border-color: transparent;
+    background-color: var(--ds-color-accent-subtle);
+    color: var(--ds-color-accent-text);
+  }
+
+  &[data-kind="deploy"] {
+    border-color: transparent;
+    background-color: var(--ds-color-success-subtle);
+    color: var(--ds-color-success-text);
+  }
+}
+
+.body {
+  min-width: 0;
+  padding-top: var(--ds-space-xs);
+}
+
+.avatar {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--ds-space-lg) + var(--ds-space-md));
+  height: calc(var(--ds-space-lg) + var(--ds-space-md));
+  border-radius: var(--ds-border-radius-circle);
+  background-color: var(--ds-color-surface-active);
+  color: var(--ds-color-text);
+  font-size: var(--ds-font-size-xxs);
+  font-weight: var(--ds-font-weight-semibold);
+}
+
+.diff {
+  overflow: hidden;
+  border: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  border-radius: var(--ds-border-radius-md);
+}
+
+.diffFile {
+  display: block;
+  padding: var(--ds-space-sm) var(--ds-space-md);
+  border-bottom: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  background-color: var(--ds-color-bg-subtle);
+  color: var(--ds-color-text-muted);
+}
+
+.diffBody {
+  padding: var(--ds-space-sm) 0;
+  font-family: var(--ds-font-monospace);
+  font-size: var(--ds-font-size-xs);
+  line-height: var(--ds-line-height-body);
+
+  & code {
+    display: block;
+  }
+}
+
+/* The +/- sign stays in the text, so the tint is never the only signal. */
+/* Long lines wrap with a hanging indent, so nothing is cut off on a phone. */
+.line {
+  display: block;
+  padding-inline: calc(var(--ds-space-md) + 1ch) var(--ds-space-md);
+  text-indent: -1ch;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+
+  &[data-change="added"] {
+    background-color: var(--ds-color-success-subtle);
+  }
+
+  &[data-change="removed"] {
+    background-color: var(--ds-color-danger-subtle);
+  }
+}

@@ -1,0 +1,20 @@
+export const metadata = { title: 'Activity feed', description: 'A project activity timeline grouped by day, with event icons, avatars, relative times, a comment, a diff snippet and a load-more button.' }
+
+# Activity feed
+
+A project’s recent activity as a timeline: days as `Heading`s, each event on a vertical rail with an icon for its kind, an initials avatar, the actor, the action and a `Link` to what changed. A comment quotes into a `Card`, a push shows its diff in a `Pre`, and a `Button` loads the earlier day.
+
+<Example src="recipes/activity-feed.tsx" title="Tidewater activity" />
+
+## How it works
+
+- **Structure first.** Each day is a section labelled by its heading, and each day’s events are an ordered list. Every time is a `<time dateTime>` element, so “47 minutes ago” keeps its exact moment for machines and assistive technology.
+- **Icons don’t carry meaning alone.** The event-kind icon and the avatar are hidden from screen readers; a visually hidden prefix (“Merged pull request:”) states the kind, and the sentence names the actor.
+- **The diff is legible without color.** Added and removed lines keep their `+` and `-` signs, and the tints only reinforce them. The snippet scrolls sideways inside itself on a phone.
+- **Loading moves focus.** “Load earlier activity” disappears once everything is shown, so focus moves to the new day’s heading rather than falling back to the top of the page.
+
+## App-owned CSS
+
+The rail, the event markers, the avatars and the diff block.
+
+<Source src="recipes/activity-feed.module.css" />
