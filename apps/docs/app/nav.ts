@@ -146,6 +146,7 @@ export const nav: NavSection[] = [
         title: 'Commerce',
         items: [
           { title: 'Pricing plans', href: '/recipes/pricing-plans' },
+          { title: 'Product page', href: '/recipes/product-page' },
         ],
       },
     ],

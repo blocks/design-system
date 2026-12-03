@@ -1,0 +1,287 @@
+.root {
+  container-type: inline-size;
+}
+
+/* Gallery beside the options once the example is wide enough. */
+.layout {
+  display: grid;
+  gap: var(--ds-space-xl);
+}
+
+@container (min-width: 34rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+/* Gallery */
+.stage {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: var(--ds-space-xl);
+  background-color: var(--ds-color-bg-subtle);
+  border-radius: var(--ds-border-radius-xl);
+}
+
+.thumbnails {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--ds-space-sm);
+}
+
+.thumbnail {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: var(--ds-space-sm);
+  background-color: var(--ds-color-bg-subtle);
+  border: var(--ds-border-width-md) solid transparent;
+  border-radius: var(--ds-border-radius-md);
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--ds-color-border);
+  }
+
+  &[aria-pressed="true"] {
+    border-color: var(--ds-color-accent);
+  }
+
+  &:focus-visible {
+    outline: var(--ds-border-width-md) solid var(--ds-color-focus-ring);
+    outline-offset: var(--ds-space-xs);
+  }
+}
+
+/* Product art. Colors come from the fixed palette, so the jacket is the
+   same color in light and dark themes. */
+.art {
+  width: 100%;
+  height: auto;
+  fill: currentColor;
+}
+
+.spruce {
+  color: var(--ds-green-11);
+}
+
+.ochre {
+  color: var(--ds-amber-11);
+}
+
+.glacier {
+  color: var(--ds-blue-11);
+}
+
+.basalt {
+  color: var(--ds-slate-12);
+}
+
+.shade {
+  fill: color-mix(in srgb, currentColor 70%, var(--ds-slate-12));
+}
+
+.seam {
+  fill: none;
+  stroke: color-mix(in srgb, currentColor 65%, var(--ds-slate-12));
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.zip,
+.cord {
+  fill: none;
+  stroke: var(--ds-slate-3);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.teeth {
+  fill: none;
+  stroke: var(--ds-slate-3);
+  stroke-width: 8;
+  stroke-dasharray: 3 3;
+}
+
+.pull {
+  fill: var(--ds-slate-3);
+}
+
+/* Rating */
+.stars {
+  display: inline-flex;
+  gap: var(--ds-space-xxs);
+}
+
+.star,
+.starFilled {
+  width: var(--ds-icon-size-sm);
+  height: var(--ds-icon-size-sm);
+  color: var(--ds-color-warning);
+}
+
+.starFilled {
+  fill: currentColor;
+}
+
+.star {
+  color: var(--ds-color-border-strong);
+}
+
+/* Color swatches: native radios, visually hidden, with the chip as the target. */
+.fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+
+.legend {
+  padding: 0;
+  margin-bottom: var(--ds-space-sm);
+  font-size: var(--ds-font-size-sm);
+  font-weight: var(--ds-font-weight-semibold);
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ds-space-md);
+}
+
+.swatch {
+  position: relative;
+  display: inline-flex;
+  padding: var(--ds-space-xs);
+  border: var(--ds-border-width-md) solid transparent;
+  border-radius: var(--ds-border-radius-circle);
+  cursor: pointer;
+
+  &:has(:checked) {
+    border-color: var(--ds-color-text);
+  }
+
+  &:has(:focus-visible) {
+    outline: var(--ds-border-width-md) solid var(--ds-color-focus-ring);
+    outline-offset: var(--ds-space-xs);
+  }
+}
+
+.chip {
+  width: var(--ds-control-height-sm);
+  height: var(--ds-control-height-sm);
+  background-color: currentColor;
+  /* A visible ring keeps dark swatches distinct on a dark page. */
+  border: var(--ds-border-width-sm) solid var(--ds-color-border-strong);
+  border-radius: var(--ds-border-radius-circle);
+}
+
+/* Sizes: a RadioGroup drawn as tiles in one row, the radio dot visually hidden. */
+.root .sizes {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--ds-space-sm);
+}
+
+.root .sizes > label {
+  position: relative;
+  justify-content: center;
+  min-height: var(--ds-control-height-lg);
+  font-weight: var(--ds-font-weight-medium);
+  border: var(--ds-border-width-sm) solid var(--ds-color-border);
+  border-radius: var(--ds-border-radius-md);
+
+  &:hover:not(:has([data-disabled])) {
+    border-color: var(--ds-color-border-strong);
+  }
+
+  &:has([data-checked]) {
+    color: var(--ds-color-accent-text);
+    background-color: var(--ds-color-accent-subtle);
+    border-color: var(--ds-color-accent);
+  }
+
+  &:has([data-disabled]) {
+    text-decoration: line-through;
+    background-color: var(--ds-color-bg-subtle);
+  }
+
+  &:has(:focus-visible) {
+    outline: var(--ds-border-width-md) solid var(--ds-color-focus-ring);
+    outline-offset: var(--ds-space-xs);
+  }
+}
+
+.visuallyHidden,
+.root .sizeInput {
+  position: absolute;
+  width: var(--ds-space-xxs);
+  height: var(--ds-space-xxs);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.addToBag {
+  flex: 1;
+}
+
+.icon {
+  width: var(--ds-icon-size-sm);
+  height: var(--ds-icon-size-sm);
+}
+
+/* Shipping, returns and care */
+.details {
+  border-top: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+
+  & details {
+    padding-block: var(--ds-space-md);
+    border-bottom: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  }
+
+  /* The default disclosure triangle gives way to a chevron on the right. */
+  & summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ds-space-md);
+    font-size: var(--ds-font-size-sm);
+    font-weight: var(--ds-font-weight-semibold);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  & summary::-webkit-details-marker {
+    display: none;
+  }
+
+  & summary:focus-visible {
+    outline: var(--ds-border-width-md) solid var(--ds-color-focus-ring);
+    outline-offset: var(--ds-space-xs);
+  }
+
+  & details[open] summary {
+    margin-bottom: var(--ds-space-sm);
+  }
+}
+
+.chevron {
+  flex-shrink: 0;
+  width: var(--ds-icon-size-sm);
+  height: var(--ds-icon-size-sm);
+  color: var(--ds-color-text-muted);
+  transition: rotate var(--ds-duration-normal) var(--ds-easing-standard);
+
+  details[open] & {
+    rotate: 180deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    transition: none;
+  }
+}
