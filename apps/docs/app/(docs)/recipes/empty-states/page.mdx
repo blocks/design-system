@@ -1,0 +1,17 @@
+export const metadata = { title: 'Empty states', description: 'Three empty states: a first run with an illustration, a search with no results and suggestions, and a load error that retries.' }
+
+# Empty states
+
+Three empty states in `Card`s, each saying why the space is empty and what to do next: a first run with an illustration drawn in SVG, a search with no results that echoes the query and offers suggestions, and a load error whose retry shows a `Spinner` and then recovers.
+
+<Example src="recipes/empty-states.tsx" title="First run, no results and error" />
+
+## How it works
+
+- The illustration is inline SVG painted by classes in the module, so its fills and strokes are tokens and it follows the theme. It is `aria-hidden`; the heading says what matters.
+- The search is live: change the query, or press a suggestion, and the results come back. The no-results message is a `role="status"` region, so it is announced when it appears.
+- Retry keeps its place and its focus while it works (`aria-disabled`, a `Spinner` and “Retrying…”). The timer lives in an effect that clears itself, and when the invoices load, focus moves to their heading because the button that had it is gone.
+
+## App-owned CSS
+
+<Source src="recipes/empty-states.module.css" />

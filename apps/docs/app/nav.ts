@@ -166,6 +166,12 @@ export const nav: NavSection[] = [
           { title: 'Notification center', href: '/recipes/notification-center' },
         ],
       },
+      {
+        title: 'Content and app shells',
+        items: [
+          { title: 'Empty states', href: '/recipes/empty-states' },
+        ],
+      },
     ],
   },
   {
