@@ -1,0 +1,17 @@
+export const metadata = { title: 'Site footer', description: 'A marketing footer with a newsletter signup, four link columns that fold into disclosures on a phone, legal links, a language Select and social links.' }
+
+# Site footer
+
+A large marketing footer: the brand with a short line and a newsletter signup that validates, four link columns, and a bottom bar with the copyright, legal links, a language `Select` and icon links to the company elsewhere. On a phone the columns fold into disclosures.
+
+<Example src="recipes/site-footer.tsx" title="Harbor footer" />
+
+## How it works
+
+- Each column heading holds a disclosure button (`aria-expanded`, `aria-controls`) and the same title as plain text. A container query shows one or the other: below 30rem the button shows and opens its list, and wider, the plain title shows and every list is open. Whichever is hidden is `display: none`, so a screen reader meets the title once.
+- The newsletter form validates on submit with `Field`’s `invalid` and `Field.Error`, and a confirmation that takes focus replaces it when the address is good.
+- The social links are icons only, so each has an `aria-label` naming where it goes. The language `Select` is labelled “Language” and the globe beside it is decoration.
+
+## App-owned CSS
+
+<Source src="recipes/site-footer.module.css" />
