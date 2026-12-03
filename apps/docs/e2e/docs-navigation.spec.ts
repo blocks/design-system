@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { pages } from '../app/nav'
+import { nav, pages } from '../app/nav'
 import { enterDocs } from './docs-nav'
 
 test('a reader finds an example, reads its source and returns', async ({ page }) => {
@@ -32,14 +32,26 @@ test('a reader finds an example, reads its source and returns', async ({ page })
   await expect(page.getByRole('heading', { level: 1, name: 'Writing docs pages' })).toBeVisible()
 })
 
-test('every nav entry opens a page with the same heading', async ({ page }) => {
-  for (const { title, href } of pages) {
-    const response = await page.goto(href)
-    expect(response?.status(), href).toBe(200)
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(title)
-    await expect(page).toHaveTitle(`${title} · Blocks Design System`)
-  }
+// One test per section (and group), so a long section runs alongside the others.
+const sections = nav.flatMap((section) => [
+  ...(section.items ? [{ title: section.title, items: section.items }] : []),
+  ...(section.groups ?? []).map((group) => ({ title: `${section.title}: ${group.title}`, items: group.items })),
+])
+
+test('the sections cover every nav entry', () => {
+  expect(sections.flatMap((section) => section.items)).toEqual(pages)
 })
+
+for (const section of sections) {
+  test(`every ${section.title} entry opens a page with the same heading`, async ({ page }) => {
+    for (const { title, href } of section.items) {
+      const response = await page.goto(href)
+      expect(response?.status(), href).toBe(200)
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(title)
+      await expect(page).toHaveTitle(`${title} · Blocks Design System`)
+    }
+  })
+}
 
 test.describe('on a phone', () => {
   test.use({ viewport: { width: 390, height: 844 } })
