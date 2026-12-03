@@ -1,0 +1,64 @@
+/* The product mark, the password reveal button and the "or" rule. */
+
+.mark {
+  display: inline-grid;
+  place-items: center;
+  width: var(--ds-control-height-lg);
+  height: var(--ds-control-height-lg);
+  margin-bottom: var(--ds-space-md);
+  font: var(--ds-font-weight-bold) var(--ds-font-size-lg) / 1 var(--ds-font-heading);
+  color: var(--ds-color-accent-fg);
+  background: var(--ds-color-accent);
+  border-radius: var(--ds-border-radius-md);
+}
+
+.password {
+  position: relative;
+}
+
+/* Room for the reveal button inside the input's border. */
+.password .passwordInput {
+  padding-right: calc(var(--ds-control-height-lg) + var(--ds-space-xs));
+}
+
+.reveal {
+  position: absolute;
+  top: var(--ds-space-xs);
+  right: var(--ds-space-xs);
+  display: grid;
+  place-items: center;
+  width: calc(var(--ds-control-height-lg) - var(--ds-space-xs) * 2);
+  height: calc(var(--ds-control-height-lg) - var(--ds-space-xs) * 2);
+  padding: 0;
+  color: var(--ds-color-text-muted);
+  background: transparent;
+  border: 0;
+  border-radius: var(--ds-border-radius-sm);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--ds-color-text);
+    background: var(--ds-color-surface-hover);
+  }
+
+  &:focus-visible {
+    outline: var(--ds-border-width-md) solid var(--ds-color-focus-ring);
+  }
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-md);
+  font-size: var(--ds-font-size-xs);
+  color: var(--ds-color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+
+  &::before,
+  &::after {
+    content: "";
+    flex: 1;
+    border-top: var(--ds-border-width-sm) solid var(--ds-color-border-subtle);
+  }
+}

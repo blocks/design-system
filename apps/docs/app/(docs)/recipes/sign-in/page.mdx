@@ -1,0 +1,20 @@
+export const metadata = { title: 'Sign in', description: 'A product sign-in card with validated email and password fields, a show-password toggle, a remember-me checkbox and passkey and SSO options.' }
+
+# Sign in
+
+A sign-in card for a fictional product: `Field` wraps a large `Input` for the email and password, a `Checkbox` keeps the session, and a primary `Button` submits. A rule labelled “or” separates two more `Button`s for passkey and SSO, and `Link`s point to password recovery and sign-up. A `toast` confirms the sign-in.
+
+<Example src="recipes/sign-in.tsx" title="Sign in to Ledger" />
+
+## How it works
+
+- **The form validates itself.** `noValidate` turns off the browser’s bubbles, so every message is a `Field.Error` tied to its control. Errors appear on the first submit, then clear field by field as they’re fixed, and focus moves to the first field that needs attention.
+- **The reveal button is a real toggle.** It’s a `<button>` with `aria-pressed` and a fixed label, “Show password”, and it sits inside the input’s border without covering the text.
+- **Pending keeps focus.** While the request runs the submit button is `aria-disabled` rather than `disabled`, so keyboard focus stays on it. The stand-in request is a timer the effect clears if the card unmounts.
+- **App-owned vs. system.** Sizes, spacing, color and focus rings come from the package; the product mark, the reveal button’s position and the “or” rule are the app’s.
+
+## App-owned CSS
+
+The product mark, the password reveal button and the “or” rule.
+
+<Source src="recipes/sign-in.module.css" />
