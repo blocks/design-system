@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Docs
+
+- The package README shows the Blocks hero, describes the package, and covers installing it and importing the stylesheet, with links to the full documentation, the changelog and the source.
+
 ## 0.0.2
 
 ### Fixes
