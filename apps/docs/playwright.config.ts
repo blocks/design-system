@@ -11,6 +11,7 @@ const crossBrowser = [
   'modal.spec.ts',
   'icon-button.spec.ts',
   'input-group.spec.ts',
+  'modal-size.spec.ts',
   'popover.spec.ts',
   'tooltip.spec.ts',
   'menu.spec.ts',
