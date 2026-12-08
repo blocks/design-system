@@ -1,6 +1,6 @@
 'use client'
 
-import { Badge, Body, BodySmall, Button, Checkbox, Heading, Input, Label, Radio, RadioGroup, Select, Stack, Text } from '@blocks/design-system'
+import { Badge, Body, BodySmall, Button, Checkbox, Heading, Input, Label, Link, Radio, RadioGroup, Select, Stack, Text } from '@blocks/design-system'
 import { Search, SlidersHorizontal, Star, X } from 'lucide-react'
 import { Fragment, useId, useState } from 'react'
 import styles from './search-results.module.css'
@@ -259,9 +259,9 @@ export default function SearchResults() {
                   <Stack gap="xs">
                     <Stack direction="row" gap="sm" align="center" wrap="wrap">
                       <Heading as="h3" fontSize="md">
-                        <a href={`#extension-${item.slug}`} className={styles.resultLink}>
+                        <Link href={`#extension-${item.slug}`} decoration="hover" dangerouslySetClassName={styles.resultLink}>
                           <Highlight text={item.name} terms={terms} />
-                        </a>
+                        </Link>
                       </Heading>
                       <Badge>{item.price === 0 ? 'Free' : `$${item.price}/mo`}</Badge>
                     </Stack>

@@ -1,0 +1,17 @@
+/*
+ * Opt-in decoration. The default ("underline") sets no class, so a Link
+ * keeps the browser's underline and whatever the page's own CSS does to
+ * links. The hover rules outrank a page-wide `a:hover`.
+ */
+.decoration-hover {
+  text-decoration-line: none;
+
+  &:hover {
+    text-decoration-line: underline;
+  }
+}
+
+.decoration-none,
+.decoration-none:hover {
+  text-decoration-line: none;
+}

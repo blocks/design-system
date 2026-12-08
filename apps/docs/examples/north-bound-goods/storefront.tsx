@@ -33,7 +33,7 @@ export default function Storefront() {
           <Heading as="h2" id="winter-edit" fontSize="xxl" fontWeight="body" margin="none">
             The winter edit
           </Heading>
-          <Link href="#all-goods" color="text" fontSize="sm" fontWeight="medium">
+          <Link href="#all-goods" color="text" fontSize="sm" fontWeight="medium" decoration="none">
             Browse all goods
           </Link>
         </Stack>

@@ -1,6 +1,6 @@
 'use client'
 
-import { Badge, Body, Button, Card, Grid, Heading, Stack, Text } from '@blocks/design-system'
+import { Badge, Body, Button, Card, Grid, Heading, Link, Stack, Text } from '@blocks/design-system'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useState } from 'react'
 import styles from './article-index.module.css'
@@ -102,9 +102,9 @@ export default function ArticleIndex() {
               <Badge>{featured.tag}</Badge>
             </Stack>
             <Heading as="h3" id="article-index-featured" fontSize="xl">
-              <a href={`#${featured.slug}`} className={styles.titleLink}>
+              <Link href={`#${featured.slug}`} color="text" decoration="hover" dangerouslySetClassName={styles.titleLink}>
                 {featured.title}
-              </a>
+              </Link>
             </Heading>
             <Body fontSize="sm" color="text-muted" margin="none">
               {featured.excerpt}
@@ -145,9 +145,9 @@ export default function ArticleIndex() {
                     <Badge>{article.tag}</Badge>
                   </div>
                   <Heading as="h3" id={`article-index-${article.slug}`} fontSize="md">
-                    <a href={`#${article.slug}`} className={styles.titleLink}>
+                    <Link href={`#${article.slug}`} color="text" decoration="hover" dangerouslySetClassName={styles.titleLink}>
                       {article.title}
-                    </a>
+                    </Link>
                   </Heading>
                   <Body fontSize="sm" color="text-muted" margin="none" dangerouslySetClassName={styles.excerpt}>
                     {article.excerpt}

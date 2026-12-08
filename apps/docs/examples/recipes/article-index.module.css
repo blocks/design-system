@@ -73,17 +73,10 @@
 
 /* The title link stretches over its card, so the whole card is one target */
 .titleLink {
-  color: inherit;
-  text-decoration: none;
-
   &::after {
     content: '';
     position: absolute;
     inset: 0;
-  }
-
-  &:hover {
-    text-decoration: underline;
   }
 
   &:focus-visible {

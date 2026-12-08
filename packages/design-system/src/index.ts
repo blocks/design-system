@@ -198,7 +198,7 @@ export type {
 
 // Navigation
 export { Link } from "./components/link/link.js";
-export type { LinkProps } from "./components/link/link.js";
+export type { LinkDecoration, LinkProps } from "./components/link/link.js";
 export { Breadcrumb, BreadcrumbItem, BreadcrumbRoot } from "./components/navigation/breadcrumb.js";
 export type { BreadcrumbItemProps, BreadcrumbRootProps } from "./components/navigation/breadcrumb.js";
 export { Sidebar, SidebarDivider, SidebarItem, SidebarRoot, SidebarSection } from "./components/navigation/sidebar.js";

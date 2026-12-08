@@ -34,7 +34,7 @@ export default function MakerStory() {
               Every piece comes from a workshop within a day’s drive of our door: leather from Ark Colour Design, enamel
               from Fieldhouse, wax from Hollow Pine’s own hives.
             </Body>
-            <Link href="#about" color="text" fontWeight="medium">
+            <Link href="#about" color="text" fontWeight="medium" decoration="none">
               Meet North Bound Goods →
             </Link>
           </Stack>

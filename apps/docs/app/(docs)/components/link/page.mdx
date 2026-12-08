@@ -12,6 +12,12 @@ import { Link } from '@blocks/design-system'
 
 <Example src="link/inline.tsx" title="Links in a sentence" />
 
+## Decoration
+
+Links in running text keep the browser’s underline, so they stand out from the words around them without relying on color. Navigation, footers and actions such as “Browse all goods” are links by their placement; `decoration="none"` keeps them free of underlines, even on hover. `decoration="hover"` underlines only under the pointer.
+
+<Example src="link/decoration.tsx" title="Underlined and quiet links" />
+
 ## Router links
 
 Pass your router’s link component as `as` to keep client-side navigation and prefetching with the same styles. The package never imports a router: here `next/link` comes from the app.
