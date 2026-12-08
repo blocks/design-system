@@ -92,3 +92,68 @@ test('inspect a setting in a themed panel', async ({ page }) => {
   await page.keyboard.press('Escape')
   await expect(inspector.getByRole('button', { name: 'About size' })).toBeFocused()
 })
+
+test('choose a view and a color, then add the Ridgeline jacket to the bag', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await enterDocs(page)
+  await followDocsLink(page, 'Product page')
+  const product = page.getByRole('article', { name: 'Ridgeline insulated jacket' })
+  const view = product.getByRole('img', { name: /^Ridgeline insulated jacket in/ })
+  await expect(view).toHaveAccessibleName('Ridgeline insulated jacket in Spruce, front')
+
+  // The large view and every thumbnail are square frames; the art sits inside
+  // the large frame's padding.
+  const stage = await view.locator('..').boundingBox()
+  const art = await view.boundingBox()
+  expect(stage?.height).toBeCloseTo(stage?.width ?? 0, 0)
+  expect((art?.x ?? 0) - (stage?.x ?? 0)).toBeGreaterThanOrEqual(24)
+  expect((stage?.y ?? 0) + (stage?.height ?? 0) - (art?.y ?? 0) - (art?.height ?? 0)).toBeGreaterThanOrEqual(24)
+  const thumbnails = product.getByRole('button', { name: /^(Front|Back|Zip detail|Packed in its pocket)$/ })
+  await expect(thumbnails).toHaveCount(4)
+  for (const thumbnail of await thumbnails.all()) {
+    const size = await thumbnail.boundingBox()
+    expect(size?.height).toBeCloseTo(size?.width ?? 0, 0)
+  }
+
+  // Switch views with the pointer and the keyboard.
+  const front = product.getByRole('button', { name: 'Front' })
+  const detail = product.getByRole('button', { name: 'Zip detail' })
+  await expect(front).toHaveAttribute('aria-pressed', 'true')
+  await detail.click()
+  await expect(detail).toHaveAttribute('aria-pressed', 'true')
+  await expect(front).toHaveAttribute('aria-pressed', 'false')
+  await expect(view).toHaveAccessibleName('Ridgeline insulated jacket in Spruce, zip detail')
+  // The selected view is outlined as well as announced.
+  await expect(front).toHaveCSS('border-top-color', 'rgba(0, 0, 0, 0)')
+  await expect(detail).not.toHaveCSS('border-top-color', 'rgba(0, 0, 0, 0)')
+  await product.getByRole('button', { name: 'Back' }).focus()
+  await page.keyboard.press('Enter')
+  await expect(view).toHaveAccessibleName('Ridgeline insulated jacket in Spruce, back')
+
+  // A new color redraws the view and names it in the legend.
+  // The swatches are native radios under their chips: arrow keys move along them.
+  await product.getByRole('radio', { name: 'Spruce' }).focus()
+  await page.keyboard.press('ArrowRight')
+  await page.keyboard.press('ArrowRight')
+  await expect(product.getByRole('radio', { name: 'Glacier' })).toBeChecked()
+  await expect(view).toHaveAccessibleName('Ridgeline insulated jacket in Glacier, back')
+  await expect(product.getByRole('group', { name: 'Color: Glacier' })).toBeVisible()
+
+  // Add to bag needs a size first; XL is sold out.
+  const add = product.getByRole('button', { name: 'Add to bag' })
+  await add.click()
+  await expect(product.getByRole('alert')).toHaveText('Choose a size to add the jacket to your bag.')
+  await expect(product.getByRole('radio', { name: /^XL\b.*sold out/ })).toBeDisabled()
+  await product.getByRole('radiogroup', { name: 'Size' }).getByText('M', { exact: true }).click()
+  await expect(product.getByRole('radio', { name: 'M', exact: true })).toBeChecked()
+  await expect(product.getByRole('alert')).toBeHidden()
+  await product.getByRole('combobox', { name: 'Quantity' }).selectOption('2')
+  await add.click()
+  const toast = page.getByRole('region', { name: 'Notifications' })
+  await expect(toast).toContainText('Added to your bag')
+  await expect(toast).toContainText('2 × Ridgeline insulated jacket, Glacier, size M')
+
+  // Shipping, returns and care open in place.
+  await product.getByText('Returns', { exact: true }).click()
+  await expect(product.getByText(/Return unworn gear within 60 days/)).toBeVisible()
+})

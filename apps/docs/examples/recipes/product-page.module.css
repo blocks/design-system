@@ -15,30 +15,9 @@
   }
 }
 
-/* Gallery */
-.stage {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  padding: var(--ds-space-xl);
-  background-color: var(--ds-color-bg-subtle);
-  border-radius: var(--ds-border-radius-xl);
-}
-
-.thumbnails {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--ds-space-sm);
-}
-
+/* Gallery: Media frames the art. A thumbnail adds the selection border. */
 .thumbnail {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-  padding: var(--ds-space-sm);
-  background-color: var(--ds-color-bg-subtle);
   border: var(--ds-border-width-md) solid transparent;
-  border-radius: var(--ds-border-radius-md);
   cursor: pointer;
 
   &:hover {

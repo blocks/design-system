@@ -3,11 +3,13 @@
 import {
   BodySmall,
   Button,
+  Grid,
   Heading,
   InputLabel,
   InputSelect,
   Label,
   Link,
+  Media,
   Radio,
   RadioGroup,
   Stack,
@@ -57,7 +59,8 @@ const policies = [
 const rating = 4.6
 
 // A product detail page: a drawn gallery, color and size choices, quantity
-// and an Add to bag that confirms with a toast. The art is app-owned SVG.
+// and an Add to bag that confirms with a toast. The art is app-owned SVG;
+// Media frames it, in the large view and in each thumbnail button.
 export default function ProductPage() {
   const [view, setView] = useState<View>('front')
   const [color, setColor] = useState<Color>('spruce')
@@ -82,23 +85,28 @@ export default function ProductPage() {
     <article aria-labelledby={`${id}-name`} className={styles.root}>
       <div className={styles.layout}>
         <Stack gap="sm">
-          <div className={styles.stage}>
+          <Media aspectRatio={1} padding="xl" borderRadius="xl" backgroundColor="bg-subtle">
             <JacketArt view={view} color={color} label={`Ridgeline insulated jacket in ${colorLabel}, ${viewLabel?.toLowerCase()}`} />
-          </div>
-          <div className={styles.thumbnails}>
+          </Media>
+          <Grid columns={4} gap="sm">
             {views.map((option) => (
-              <button
+              <Media
                 key={option.value}
+                as="button"
                 type="button"
                 aria-label={option.label}
                 aria-pressed={view === option.value}
                 onClick={() => setView(option.value)}
-                className={styles.thumbnail}
+                aspectRatio={1}
+                padding="sm"
+                borderRadius="md"
+                backgroundColor="bg-subtle"
+                dangerouslySetClassName={styles.thumbnail}
               >
                 <JacketArt view={option.value} color={color} />
-              </button>
+              </Media>
             ))}
-          </div>
+          </Grid>
         </Stack>
 
         <Stack as="form" gap="lg" onSubmit={addToBag} aria-label="Choose options">

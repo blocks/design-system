@@ -2,13 +2,14 @@ export const metadata = { title: 'Product page', description: 'A product detail 
 
 # Product page
 
-A product detail for an insulated jacket: a gallery with thumbnail buttons, the name in a `Heading`, a star rating and review `Link`, color swatches, a size `RadioGroup` with one size sold out, a quantity `InputSelect` and an Add to bag `Button` that confirms with a toast. Shipping, returns and care sit in native disclosures with a chevron that turns when they open.
+A product detail for an insulated jacket: a gallery of `Media` frames with thumbnail buttons, the name in a `Heading`, a star rating and review `Link`, color swatches, a size `RadioGroup` with one size sold out, a quantity `InputSelect` and an Add to bag `Button` that confirms with a toast. Shipping, returns and care sit in native disclosures with a chevron that turns when they open.
 
 <Example src="recipes/product-page.tsx" title="Ridgeline insulated jacket" />
 
 ## How it works
 
-- The gallery is app-owned SVG. The large view is an image with a label that names the color and the view; the thumbnails are buttons with `aria-pressed`, so the current view is announced as well as outlined.
+- The gallery is app-owned SVG in [`Media`](/components/media) frames. The large view is a square `Media` whose padding and subtle background frame the art; the SVG is an image with a label that names the color and the view. Each thumbnail is a `Media` rendered `as="button"` with `aria-pressed`, so the current view is announced as well as outlined; the recipe adds only the selection border and focus ring. A four-column `Grid` lays out the thumbnails.
+- The art keeps its own styling: the color classes and the seams, zip and cord strokes in the recipe CSS. Changing the color redraws the large view and every thumbnail.
 - Color swatches are native radios in a `fieldset`. The radio is visually hidden but keeps focus and arrow keys, each swatch has the color name as hidden text, and the legend shows the chosen color in words, so color is never the only cue.
 - Sizes are a `RadioGroup` drawn as tiles. XL is a disabled `Radio` whose name ends in “sold out” for screen readers, struck through on screen, and explained in the description under the group.
 - Add to bag submits the form. With no size chosen it shows an alert under the sizes instead of a toast; with one, `toastSuccess` confirms the quantity, color and size.
