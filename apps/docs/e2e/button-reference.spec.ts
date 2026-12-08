@@ -27,3 +27,22 @@ test('a reader learns Button from its reference page', async ({ page }) => {
   await expect(disabled.getByRole('button', { name: 'Publish' })).toBeDisabled()
   await expect(page.getByRole('table', { name: 'Button props' }).getByRole('rowheader', { name: 'variant' })).toBeVisible()
 })
+
+test('a reader compares the plain variant with link and ghost', async ({ page }) => {
+  await page.goto('/components/button')
+  const variants = page.getByRole('figure', { name: 'Example: Variants' })
+  const plain = variants.getByRole('button', { name: 'Skip for now' })
+  const link = variants.getByRole('button', { name: 'View history' })
+  await expect(plain).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+  await expect(plain).toHaveCSS('border-top-color', 'rgba(0, 0, 0, 0)')
+  // Unlike link, plain keeps the size's height and padding.
+  await expect(plain).toHaveCSS('min-height', '32px')
+  await expect(link).toHaveCSS('min-height', '0px')
+  await plain.hover()
+  await expect(plain).toHaveCSS('text-decoration-line', 'none')
+  await link.hover()
+  await expect(link).toHaveCSS('text-decoration-line', 'underline')
+
+  await expect(page.getByRole('table').filter({ has: page.getByRole('cell', { name: 'Plain text, never underlined' }) })).toBeVisible()
+  await expect(page.getByRole('figure', { name: 'Example: Disabled' }).getByRole('button', { name: 'Reset filters' })).toBeDisabled()
+})

@@ -9,6 +9,9 @@ export default function Disabled() {
       <Button as="a" aria-disabled="true" variant="ghost">
         Export (unavailable)
       </Button>
+      <Button type="reset" variant="plain" disabled>
+        Reset filters
+      </Button>
     </Stack>
   )
 }
