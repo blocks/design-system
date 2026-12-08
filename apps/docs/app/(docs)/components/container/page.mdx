@@ -8,12 +8,47 @@ Centers page content at a maximum width with inline gutters, so a hero’s copy 
 import { Container } from '@blocks/design-system'
 ```
 
+## Usage
+
+Put a Container inside each full-width band (a header, a hero, a footer) rather than around the page, so backgrounds and photographs can run edge to edge while the content shares one column. Container is `width: 100%` up to its cap, centered, with a gutter on each side. It renders a `<div>` unless you pass `as`, so it can be the `<main>` or `<section>` itself.
+
+<Example src="container/page-sections.tsx" title="Page sections" />
+
+## Width and gutters
+
+Two layout tokens size every Container:
+
+| Token | Default | |
+| --- | --- | --- |
+| `--ds-container-width` | `80rem` | The cap, gutters included. |
+| `--ds-container-gutter` | `16px` | The inline padding on each side. |
+
+Redefine them in your theme, on `:root` or on any element above the Containers, like any other token. The gutter can be fluid:
+
+```css
+.storefront {
+  --ds-container-width: 1600px;
+  --ds-container-gutter: clamp(20px, 5vw, 80px);
+}
+```
+
+Container sets its own width and inline margin and padding, so it doesn’t take `width`, `maxWidth`, `padding`, `paddingX`, `paddingLeft`, `paddingRight`, `margin`, `marginX`, `marginLeft` or `marginRight`. Vertical spacing, colors and flex props work as on Box.
+
 ## A storefront
 
-North Bound Goods caps its pages at 1600px with gutters that grow from 20px to 80px. The photograph runs edge to edge, while the hero copy and the winter shelf share the Container’s column. [Open the storefront at full width](/demos/north-bound-goods).
+North Bound Goods caps its pages at 1600px with gutters that grow from 20px to 80px. The photograph runs edge to edge, while the hero copy and the winter shelf share the Container’s column. Its theme measures the gutter in `cqi`, the width of the storefront’s own container, so the example keeps the same proportions in this column as at full width. [Open the storefront at full width](/demos/north-bound-goods).
 
 <Example src="north-bound-goods/storefront.tsx" title="North Bound Goods storefront" />
+
+## Container or Measure
+
+Container is the width of the page; [Measure](/components/measure) is the width of a paragraph. Use Container for page structure and Measure, inside it, for running text and long forms. A Measure with `marginX="none"` starts at the Container’s edge instead of centering.
 
 ## Props
 
 <PropsTable of="Container" />
+
+## Accessibility
+
+- Container adds no semantics. Pass `as="main"`, `as="section"` with `aria-labelledby`, or `as="nav"` when the column is also a landmark.
+- The cap is a maximum and the gutters are padding, so content reflows with zoom, and very large text never runs into the window edge.
