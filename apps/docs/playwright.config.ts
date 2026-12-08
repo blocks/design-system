@@ -9,6 +9,7 @@ const crossBrowser = [
   // Keyboard and overlays
   'tabs.spec.ts',
   'modal.spec.ts',
+  'icon-button.spec.ts',
   'popover.spec.ts',
   'tooltip.spec.ts',
   'menu.spec.ts',
