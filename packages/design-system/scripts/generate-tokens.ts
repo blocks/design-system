@@ -92,9 +92,14 @@ function validate(files: Record<string, string>) {
       .map((file) => [file, readFileSync(`${srcDir}${file}`, "utf8")] as const),
   ];
   const media = new Set(Object.keys(tokens.breakpoints).flatMap((bp) => [`--ds-${bp}`, `--ds-below-${bp}`]));
+  // Custom properties a component sets inline from a responsive prop (see
+  // responsiveCustomProperties), once per breakpoint. They aren't tokens.
+  const runtime = new Set(
+    ["--ds-media-aspect-ratio"].flatMap((name) => [name, ...Object.keys(tokens.breakpoints).map((bp) => `${name}-${bp}`)]),
+  );
   for (const [file, code] of sources) {
     for (const [, name] of code.matchAll(/var\(\s*(--ds-[a-z0-9-]+)/g)) {
-      if (name && !defined.has(name)) fail(`${file} references undefined ${name}`);
+      if (name && !defined.has(name) && !runtime.has(name)) fail(`${file} references undefined ${name}`);
     }
     for (const [, name] of code.matchAll(/@media[^{]*\((--ds-[a-z0-9-]+)\)/g)) {
       if (name && !media.has(name)) fail(`${file} uses undefined custom media ${name}`);

@@ -31,6 +31,16 @@ export { Button } from "./components/button/button.js";
 export type { BaseButtonProps, ButtonProps, ButtonSize, ButtonVariant } from "./components/button/button.js";
 export { Card } from "./components/card/card.js";
 export type { CardProps } from "./components/card/card.js";
+export { Media, MediaImage, MediaOverlay } from "./components/media/media.js";
+export type {
+  BaseMediaImageProps,
+  MediaAspectRatio,
+  MediaFit,
+  MediaImageProps,
+  MediaOverlayPlacement,
+  MediaOverlayProps,
+  MediaProps,
+} from "./components/media/media.js";
 export { Badge } from "./components/status/badge.js";
 export type { BadgeProps, BadgeTone } from "./components/status/badge.js";
 export { Spinner } from "./components/status/spinner.js";

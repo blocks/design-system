@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Components
+
+- Media frames images and artwork at an aspect ratio. `Media` reserves the space (responsive `aspectRatio`) and clips to its radius; `Media.Image` (`MediaImage`) fills it with `fit="cover" | "contain"` and a `focalPoint`, keeping every native image attribute, and takes `as` for a framework image; other children such as an `<svg>` or a `<picture>` are centered. `Media.Overlay` (`MediaOverlay`) layers copy or a corner action over the image with `placement`; an empty decorative layer never blocks the links and buttons under it. Server-safe.
+
 ## 0.0.3
 
 ### Docs

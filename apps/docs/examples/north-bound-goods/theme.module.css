@@ -1,0 +1,42 @@
+/*
+ * North Bound Goods' site theme: Blocks tokens redefined for the brand, the
+ * way any site themes the system. Every brand value lives here; the
+ * examples' own CSS Modules hold only what the components don't do.
+ */
+.theme {
+  --ds-font-heading: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --ds-color-text: #1d2420;
+  --ds-color-text-muted: #5c645e;
+  --ds-color-bg: #fbf8f2;
+  --ds-color-bg-subtle: #f1ece2;
+  --ds-color-border: #d9d2c4;
+  --ds-color-accent: #24352c;
+  --ds-color-accent-hover: #34493d;
+  --ds-color-accent-fg: #fbf8f2;
+  --ds-color-accent-text: #24352c;
+  --ds-color-surface: #fbf8f2;
+  --ds-color-surface-hover: #efe9dd;
+  --ds-color-surface-active: #e6dfd0;
+  --ds-color-focus-ring: #24352c;
+
+  color: var(--ds-color-text);
+  background-color: var(--ds-color-bg);
+}
+
+/* Copy and actions set over photography: light text, a light primary action. */
+.onPhoto {
+  --ds-color-text: #ffffff;
+  --ds-color-text-muted: rgb(255 255 255 / 0.82);
+  --ds-color-accent: #f6f1e7;
+  --ds-color-accent-hover: #ffffff;
+  --ds-color-accent-fg: #1d2420;
+  --ds-color-focus-ring: #ffffff;
+
+  color: var(--ds-color-text);
+}
+
+/* The brand's small-caps label above a headline. */
+.eyebrow {
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}

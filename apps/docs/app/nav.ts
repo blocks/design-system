@@ -68,6 +68,7 @@ export const nav: NavSection[] = [
           { title: 'Typography', href: '/components/typography' },
           { title: 'Prose, Code and Pre', href: '/components/prose' },
           { title: 'Link', href: '/components/link' },
+          { title: 'Media', href: '/components/media' },
           { title: 'Card', href: '/components/card' },
           { title: 'Badge and Spinner', href: '/components/status' },
           { title: 'Table', href: '/components/table' },
