@@ -19,6 +19,7 @@ const crossBrowser = [
   'stack.spec.ts',
   'grid.spec.ts',
   'measure.spec.ts',
+  'media.spec.ts',
   'table.spec.ts',
   'app-layout.spec.ts',
   'recipe-gallery.spec.ts',
