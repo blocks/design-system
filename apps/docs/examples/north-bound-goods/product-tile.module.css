@@ -1,16 +1,4 @@
-/* A round, square Save button: Button has no icon-only shape yet. */
-.save {
-  width: var(--ds-control-height-lg);
-  min-height: var(--ds-control-height-lg);
-  padding: 0;
-}
-
-.heart {
-  width: var(--ds-icon-size-md);
-  height: var(--ds-icon-size-md);
-}
-
 /* Brand: a saved item's heart is filled. */
-.save[aria-pressed="true"] .heart {
+[aria-pressed="true"] > .heart {
   fill: currentColor;
 }

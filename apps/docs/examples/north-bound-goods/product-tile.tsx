@@ -33,11 +33,12 @@ export function ProductTile({ product, saved, onSavedChange }: ProductTileProps)
         <Media.Overlay placement="top-end" padding="md">
           {/* The name stays the same; aria-pressed says whether it's saved. */}
           <Button
+            iconOnly
+            size="lg"
+            borderRadius="circle"
             aria-label={`Save ${product.name}`}
             aria-pressed={saved}
             onClick={() => onSavedChange(!saved)}
-            borderRadius="circle"
-            dangerouslySetClassName={styles.save}
           >
             <Heart aria-hidden className={styles.heart} />
           </Button>

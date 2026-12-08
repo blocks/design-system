@@ -90,11 +90,9 @@
   border-radius: var(--ds-border-radius-circle);
 }
 
+/* The bell anchors its unread count. */
 .bell {
   position: relative;
-  inline-size: var(--ds-control-height-lg);
-  min-block-size: var(--ds-control-height-lg);
-  padding: 0;
 }
 
 /* The count sits on the button's corner, clear of the bell, ringed in the bar's color */

@@ -77,6 +77,7 @@ export function ModalClose({
         <Button
           variant="ghost"
           size="sm"
+          iconOnly
           borderRadius="circle"
           dangerouslySetClassName={className}
           dangerouslySetStyle={style}

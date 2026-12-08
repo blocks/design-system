@@ -42,6 +42,12 @@ export interface BaseButtonProps
   /** `sm`, `md` or `lg`. Defaults to `"md"`. */
   size?: ButtonSize;
   /**
+   * A square button holding only an icon: as wide as it is tall at its
+   * `size`, with the glyph centered at the icon size. Give it an
+   * `aria-label`, and mark the icon `aria-hidden`.
+   */
+  iconOnly?: boolean;
+  /**
    * `base`, `primary`, `ghost`, `link` or `plain`. `plain` is text with no
    * border, fill or underline at the button's size, for secondary actions
    * such as "Reset filters". Defaults to `"base"`.
@@ -54,12 +60,16 @@ export type ButtonProps<T extends ElementType = "button"> = PolymorphicProps<
   BaseButtonProps
 >;
 
-/** A button in one of five variants. Pass `as` to render a link that looks like a button. */
+/**
+ * A button in one of five variants, or a square icon button with `iconOnly`.
+ * Pass `as` to render a link that looks like a button.
+ */
 export const Button = <T extends ElementType = "button">({
   as,
   children,
   size = "md",
   variant = "base",
+  iconOnly = false,
   fontWeight = "semibold",
   borderRadius = "button",
   dangerouslySetClassName,
@@ -75,6 +85,7 @@ export const Button = <T extends ElementType = "button">({
 
   const className = clsx(
     buttonVariants({ size, variant }),
+    iconOnly && buttonStyles["icon-only"],
     marginClass,
     fontWeightClass,
     borderRadiusClass,

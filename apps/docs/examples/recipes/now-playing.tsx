@@ -106,19 +106,19 @@ export default function NowPlaying() {
           </div>
 
           <Stack direction="row" align="center" justify="space-between" gap="xs">
-            <Button variant="ghost" aria-label="Shuffle" aria-pressed={shuffle} onClick={() => setShuffle(!shuffle)} dangerouslySetClassName={styles.transport}>
+            <Button variant="ghost" size="lg" iconOnly aria-label="Shuffle" aria-pressed={shuffle} onClick={() => setShuffle(!shuffle)} dangerouslySetClassName={styles.transport}>
               <Shuffle aria-hidden size={18} />
             </Button>
-            <Button variant="ghost" aria-label="Previous track" onClick={() => skip(-1)} dangerouslySetClassName={styles.transport}>
+            <Button variant="ghost" size="lg" iconOnly aria-label="Previous track" onClick={() => skip(-1)} dangerouslySetClassName={styles.transport}>
               <SkipBack aria-hidden size={20} />
             </Button>
             <Button variant="primary" borderRadius="circle" aria-label={playing ? 'Pause' : 'Play'} onClick={() => setPlaying(!playing)} dangerouslySetClassName={styles.play}>
               {playing ? <Pause aria-hidden size={22} /> : <Play aria-hidden size={22} />}
             </Button>
-            <Button variant="ghost" aria-label="Next track" onClick={() => skip(1)} dangerouslySetClassName={styles.transport}>
+            <Button variant="ghost" size="lg" iconOnly aria-label="Next track" onClick={() => skip(1)} dangerouslySetClassName={styles.transport}>
               <SkipForward aria-hidden size={20} />
             </Button>
-            <Button variant="ghost" aria-label="Repeat track" aria-pressed={repeat} onClick={() => setRepeat(!repeat)} dangerouslySetClassName={styles.transport}>
+            <Button variant="ghost" size="lg" iconOnly aria-label="Repeat track" aria-pressed={repeat} onClick={() => setRepeat(!repeat)} dangerouslySetClassName={styles.transport}>
               <Repeat aria-hidden size={18} />
             </Button>
           </Stack>

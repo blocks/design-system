@@ -246,18 +246,6 @@
   field-sizing: content;
 }
 
-.send {
-  flex-shrink: 0;
-  width: var(--ds-control-height-lg);
-  height: var(--ds-control-height-lg);
-  padding: 0;
-
-  & svg {
-    width: var(--ds-icon-size-md);
-    height: var(--ds-icon-size-md);
-  }
-}
-
 .visuallyHidden {
   position: absolute;
   width: var(--ds-space-xxs);

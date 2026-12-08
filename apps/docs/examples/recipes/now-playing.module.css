@@ -108,10 +108,6 @@
 
 /* Borderless icon buttons of one size around the filled play button. */
 .transport {
-  width: 2.5rem;
-  height: 2.5rem;
-  padding: 0;
-  justify-content: center;
   border-color: transparent;
   color: var(--ds-color-text-muted);
 }

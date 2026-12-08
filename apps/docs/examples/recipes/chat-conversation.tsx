@@ -201,7 +201,7 @@ export default function ChatConversation() {
           onKeyDown={sendOnEnter}
           dangerouslySetClassName={styles.input}
         />
-        <Button type="submit" variant="primary" aria-label="Send" disabled={!draft.trim()} dangerouslySetClassName={styles.send}>
+        <Button type="submit" variant="primary" size="lg" iconOnly aria-label="Send" disabled={!draft.trim()}>
           <SendHorizontal aria-hidden />
         </Button>
         <span id={`${id}-hint`} className={styles.visuallyHidden}>

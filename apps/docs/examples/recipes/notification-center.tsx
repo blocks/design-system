@@ -63,7 +63,7 @@ export default function NotificationCenter() {
       </nav>
       <Popover>
         <Popover.Trigger
-          render={<Button type="button" variant="ghost" borderRadius="circle" dangerouslySetClassName={styles.bell} />}
+          render={<Button type="button" variant="ghost" size="lg" iconOnly borderRadius="circle" dangerouslySetClassName={styles.bell} />}
           aria-label={unread > 0 ? `Notifications, ${unread} unread` : 'Notifications'}
         >
           <Bell aria-hidden size={18} />

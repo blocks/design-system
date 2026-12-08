@@ -78,11 +78,6 @@
   position: absolute;
   top: var(--ds-space-md);
   right: var(--ds-space-md);
-
-  & svg {
-    width: var(--ds-icon-size-sm);
-    height: var(--ds-icon-size-sm);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

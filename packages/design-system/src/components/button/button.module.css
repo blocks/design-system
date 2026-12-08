@@ -112,6 +112,46 @@
   }
 }
 
+/*
+ * Icon only: square at the size's control height, the glyph centered at
+ * the icon size. Two classes, so it outranks a variant's padding and
+ * link's zero min-height. The glyph rule has no specificity of its own,
+ * so a class on the icon can still size it.
+ */
+.icon-only {
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.icon-only.size-sm {
+  inline-size: var(--ds-control-height-sm);
+  block-size: var(--ds-control-height-sm);
+  min-height: var(--ds-control-height-sm);
+}
+
+.icon-only.size-md {
+  inline-size: var(--ds-control-height-md);
+  block-size: var(--ds-control-height-md);
+  min-height: var(--ds-control-height-md);
+}
+
+.icon-only.size-lg {
+  inline-size: var(--ds-control-height-lg);
+  block-size: var(--ds-control-height-lg);
+  min-height: var(--ds-control-height-lg);
+}
+
+:where(.icon-only) > :where(svg) {
+  flex-shrink: 0;
+  inline-size: var(--ds-icon-size-sm);
+  block-size: var(--ds-icon-size-sm);
+}
+
+:where(.icon-only.size-lg) > :where(svg) {
+  inline-size: var(--ds-icon-size-md);
+  block-size: var(--ds-icon-size-md);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .button {
     transition: none;
