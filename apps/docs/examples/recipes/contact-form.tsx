@@ -7,6 +7,7 @@ import {
   Card,
   Checkbox,
   Field,
+  Grid,
   Heading,
   Link,
   Select,
@@ -102,131 +103,129 @@ export default function ContactForm() {
   const firstName = inquiry.name.trim().split(/\s+/)[0]
 
   return (
-    <div className={styles.layout}>
-      <div className={styles.layoutInner}>
-        <section className={styles.pitch} aria-labelledby={pitchId}>
-          <Stack gap="sm">
-            <Text fontSize="xs" fontWeight="semibold" color="accent-text" dangerouslySetClassName={styles.eyebrow}>
-              Ledger for teams
-            </Text>
-            <Heading as="h3" id={pitchId} fontSize="xl" margin="none">
-              Talk to sales
+    <Grid columns={{ base: 1, lg: 'minmax(0, 1fr) minmax(0, 1.15fr)' }} gap="xl" alignItems="start" dangerouslySetClassName={styles.layout}>
+      <section className={styles.pitch} aria-labelledby={pitchId}>
+        <Stack gap="sm">
+          <Text fontSize="xs" fontWeight="semibold" color="accent-text" dangerouslySetClassName={styles.eyebrow}>
+            Ledger for teams
+          </Text>
+          <Heading as="h3" id={pitchId} fontSize="xl" margin="none">
+            Talk to sales
+          </Heading>
+          <Body color="text-muted" margin="none">
+            Rolling Ledger out across a company? We’ll walk you through pricing, security and getting everyone moved
+            in.
+          </Body>
+        </Stack>
+
+        <ul className={styles.reasons}>
+          {reasons.map(({ icon: Icon, title, text }) => (
+            <li key={title}>
+              <span className={styles.reasonIcon}>
+                <Icon aria-hidden size={18} />
+              </span>
+              <Stack gap="xxs">
+                <Text fontWeight="semibold" fontSize="sm">
+                  {title}
+                </Text>
+                <BodySmall color="text-muted" margin="none">
+                  {text}
+                </BodySmall>
+              </Stack>
+            </li>
+          ))}
+        </ul>
+
+        <address className={styles.contact}>
+          <span>
+            <Mail aria-hidden size={16} />
+            <Link href="mailto:sales@ledger.example">sales@ledger.example</Link>
+          </span>
+          <span>
+            <Phone aria-hidden size={16} />
+            <Link href="tel:+15550104477">+1 (555) 010-4477</Link>
+          </span>
+          <span>
+            <Clock aria-hidden size={16} />
+            Weekdays, 8 am to 6 pm Mountain
+          </span>
+        </address>
+      </section>
+
+      <Card padding="lg" borderRadius="xl" dangerouslySetClassName={styles.formCard}>
+        {sent ? (
+          <Stack gap="md" align="start">
+            <CircleCheck aria-hidden size={32} className={styles.success} />
+            <Heading as="h4" ref={confirmation} tabIndex={-1} fontSize="lg" margin="none">
+              Thanks, {firstName}. We’ll be in touch.
             </Heading>
             <Body color="text-muted" margin="none">
-              Rolling Ledger out across a company? We’ll walk you through pricing, security and getting everyone moved
-              in.
+              A specialist will reply to {inquiry.email} within one business day, usually sooner.
             </Body>
+            <Button type="button" onClick={startOver}>
+              Send another message
+            </Button>
           </Stack>
-
-          <ul className={styles.reasons}>
-            {reasons.map(({ icon: Icon, title, text }) => (
-              <li key={title}>
-                <span className={styles.reasonIcon}>
-                  <Icon aria-hidden size={18} />
-                </span>
-                <Stack gap="xxs">
-                  <Text fontWeight="semibold" fontSize="sm">
-                    {title}
-                  </Text>
-                  <BodySmall color="text-muted" margin="none">
-                    {text}
-                  </BodySmall>
-                </Stack>
-              </li>
-            ))}
-          </ul>
-
-          <address className={styles.contact}>
-            <span>
-              <Mail aria-hidden size={16} />
-              <Link href="mailto:sales@ledger.example">sales@ledger.example</Link>
-            </span>
-            <span>
-              <Phone aria-hidden size={16} />
-              <Link href="tel:+15550104477">+1 (555) 010-4477</Link>
-            </span>
-            <span>
-              <Clock aria-hidden size={16} />
-              Weekdays, 8 am to 6 pm Mountain
-            </span>
-          </address>
-        </section>
-
-        <Card padding="lg" borderRadius="xl" dangerouslySetClassName={styles.formCard}>
-          {sent ? (
-            <Stack gap="md" align="start">
-              <CircleCheck aria-hidden size={32} className={styles.success} />
-              <Heading as="h4" ref={confirmation} tabIndex={-1} fontSize="lg" margin="none">
-                Thanks, {firstName}. We’ll be in touch.
-              </Heading>
-              <Body color="text-muted" margin="none">
-                A specialist will reply to {inquiry.email} within one business day, usually sooner.
-              </Body>
-              <Button type="button" onClick={startOver}>
-                Send another message
-              </Button>
-            </Stack>
-          ) : (
-            <Stack as="form" ref={formRef} gap="lg" noValidate onSubmit={send} aria-labelledby={formTitleId}>
-              <Heading as="h4" id={formTitleId} fontSize="md" margin="none">
-                Send us a note
-              </Heading>
-              <Field name="name" invalid={Boolean(errors.name)}>
-                <Field.Label>Full name</Field.Label>
-                <Field.Control
-                  autoComplete="name"
-                  value={inquiry.name}
-                  onValueChange={(value) => update('name', value)}
-                />
-                {errors.name && <Field.Error match>{errors.name}</Field.Error>}
-              </Field>
-              <Field name="email" invalid={Boolean(errors.email)}>
-                <Field.Label>Work email</Field.Label>
-                <Field.Control
-                  type="email"
-                  autoComplete="email"
-                  value={inquiry.email}
-                  onValueChange={(value) => update('email', value.trim())}
-                />
-                {errors.email && <Field.Error match>{errors.email}</Field.Error>}
-              </Field>
-              <Field name="size" invalid={Boolean(errors.size)}>
-                <Select items={companySizes} value={inquiry.size} onValueChange={(value) => update('size', value)}>
-                  <Select.Label>Company size</Select.Label>
-                  <Select.Trigger placeholder="Choose a size" />
-                  <Select.Content>
-                    {companySizes.map((option) => (
-                      <Select.Item key={option.value} value={option.value}>
-                        {option.label}
-                      </Select.Item>
-                    ))}
-                  </Select.Content>
-                </Select>
-                {errors.size && <Field.Error match>{errors.size}</Field.Error>}
-              </Field>
-              <Field name="message" invalid={Boolean(errors.message)}>
-                <Field.Label>How can we help?</Field.Label>
-                <Field.Control
-                  render={<Textarea rows={4} />}
-                  placeholder="Team size, tools you use today, timeline…"
-                  value={inquiry.message}
-                  onValueChange={(value) => update('message', value)}
-                />
-                {errors.message && <Field.Error match>{errors.message}</Field.Error>}
-              </Field>
-              <Field name="consent" invalid={Boolean(errors.consent)}>
-                <Checkbox checked={inquiry.consent} onCheckedChange={(checked) => update('consent', checked)}>
-                  Ledger may reply to me by email.
-                </Checkbox>
-                {errors.consent && <Field.Error match>{errors.consent}</Field.Error>}
-              </Field>
-              <Button type="submit" variant="primary">
-                Send message
-              </Button>
-            </Stack>
-          )}
-        </Card>
-      </div>
-    </div>
+        ) : (
+          <Stack as="form" ref={formRef} gap="lg" noValidate onSubmit={send} aria-labelledby={formTitleId}>
+            <Heading as="h4" id={formTitleId} fontSize="md" margin="none">
+              Send us a note
+            </Heading>
+            <Field name="name" invalid={Boolean(errors.name)}>
+              <Field.Label>Full name</Field.Label>
+              <Field.Control
+                autoComplete="name"
+                value={inquiry.name}
+                onValueChange={(value) => update('name', value)}
+              />
+              {errors.name && <Field.Error match>{errors.name}</Field.Error>}
+            </Field>
+            <Field name="email" invalid={Boolean(errors.email)}>
+              <Field.Label>Work email</Field.Label>
+              <Field.Control
+                type="email"
+                autoComplete="email"
+                value={inquiry.email}
+                onValueChange={(value) => update('email', value.trim())}
+              />
+              {errors.email && <Field.Error match>{errors.email}</Field.Error>}
+            </Field>
+            <Field name="size" invalid={Boolean(errors.size)}>
+              <Select items={companySizes} value={inquiry.size} onValueChange={(value) => update('size', value)}>
+                <Select.Label>Company size</Select.Label>
+                <Select.Trigger placeholder="Choose a size" />
+                <Select.Content>
+                  {companySizes.map((option) => (
+                    <Select.Item key={option.value} value={option.value}>
+                      {option.label}
+                    </Select.Item>
+                  ))}
+                </Select.Content>
+              </Select>
+              {errors.size && <Field.Error match>{errors.size}</Field.Error>}
+            </Field>
+            <Field name="message" invalid={Boolean(errors.message)}>
+              <Field.Label>How can we help?</Field.Label>
+              <Field.Control
+                render={<Textarea rows={4} />}
+                placeholder="Team size, tools you use today, timeline…"
+                value={inquiry.message}
+                onValueChange={(value) => update('message', value)}
+              />
+              {errors.message && <Field.Error match>{errors.message}</Field.Error>}
+            </Field>
+            <Field name="consent" invalid={Boolean(errors.consent)}>
+              <Checkbox checked={inquiry.consent} onCheckedChange={(checked) => update('consent', checked)}>
+                Ledger may reply to me by email.
+              </Checkbox>
+              {errors.consent && <Field.Error match>{errors.consent}</Field.Error>}
+            </Field>
+            <Button type="submit" variant="primary">
+              Send message
+            </Button>
+          </Stack>
+        )}
+      </Card>
+    </Grid>
   )
 }

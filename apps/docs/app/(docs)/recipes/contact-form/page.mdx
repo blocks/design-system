@@ -10,7 +10,7 @@ A “Talk to sales” section: the pitch on the left with three reasons and cont
 
 - **Errors follow the fields.** Nothing is flagged until the first submit. After that the errors are derived from the current values, so each one clears as soon as its field is fixed, and focus moves to the first invalid control. The `Select` and `Checkbox` join their `Field`, so they show the same invalid state as the text inputs.
 - **Success takes the form’s place.** The confirmation heading receives focus when it appears, so keyboard and screen reader users land on it instead of the top of the page. “Send another message” resets the form.
-- **The layout follows its container.** A container query puts the pitch and the form side by side when the section is about 38rem wide, and stacks them on a phone. Contact details are an `<address>` with `mailto:` and `tel:` links.
+- **The layout is a responsive Grid.** `columns={{ base: 1, lg: 'minmax(0, 1fr) minmax(0, 1.15fr)' }}` stacks the pitch and the form on a phone and puts them side by side from `lg`, with the form a little wider. A count and a template mix in one breakpoint object, so the recipe needs no media or container query. Contact details are an `<address>` with `mailto:` and `tel:` links.
 
 ## App-owned CSS
 

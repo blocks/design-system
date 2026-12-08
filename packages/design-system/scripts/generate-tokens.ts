@@ -95,7 +95,7 @@ function validate(files: Record<string, string>) {
   // Custom properties a component sets inline from a responsive prop (see
   // responsiveCustomProperties), once per breakpoint. They aren't tokens.
   const runtime = new Set(
-    ["--ds-media-aspect-ratio"].flatMap((name) => [name, ...Object.keys(tokens.breakpoints).map((bp) => `${name}-${bp}`)]),
+    ["--ds-media-aspect-ratio", "--ds-grid-template-columns"].flatMap((name) => [name, ...Object.keys(tokens.breakpoints).map((bp) => `${name}-${bp}`)]),
   );
   for (const [file, code] of sources) {
     for (const [, name] of code.matchAll(/var\(\s*(--ds-[a-z0-9-]+)/g)) {

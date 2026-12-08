@@ -22,9 +22,15 @@ Pass a breakpoint object to change the count with the screen width. The station 
 
 ## Custom templates
 
-A string becomes `grid-template-columns`. Custom templates are not responsive; reach for a count when the layout should change with the width.
+A string becomes `grid-template-columns`.
 
 <Example src="grid/custom-template.tsx" title="Sidebar and results" />
+
+## Mixing counts and templates
+
+A breakpoint object can hold counts and templates together. North Bound Goods’ maker story is one column on a phone and a photograph a little wider than the story from `md`: `columns={{ base: 1, md: 'minmax(0, 1.15fr) minmax(0, 1fr)' }}`.
+
+<Example src="north-bound-goods/maker-story.tsx" title="Meet North Bound Goods" />
 
 ## Props
 

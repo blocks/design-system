@@ -1,20 +1,6 @@
-/* Pitch beside the form when the container is wide enough, stacked otherwise. */
-
+/* Grid puts the pitch beside the form from lg and stacks them below it. */
 .layout {
-  container-type: inline-size;
   text-wrap: pretty;
-}
-
-.layoutInner {
-  display: grid;
-  gap: var(--ds-space-xl);
-  align-items: start;
-}
-
-@container (min-width: 38rem) {
-  .layoutInner {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  }
 }
 
 .pitch {

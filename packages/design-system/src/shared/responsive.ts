@@ -25,6 +25,22 @@ export function isResponsiveObject<T>(
 }
 
 /**
+ * A (possibly responsive) value as `[breakpoint, value]` pairs, base first
+ * and then each breakpoint from small to large, skipping unset ones.
+ */
+export function responsiveEntries<T>(
+  value: ResponsiveValue<T> | undefined,
+): Array<["base" | BreakpointToken, T]> {
+  if (value === undefined || value === null) return [];
+  if (!isResponsiveObject(value)) return [["base", value as T]];
+  const entries: Array<["base" | BreakpointToken, T | undefined]> = [
+    ["base", value.base],
+    ...breakpoints.map((bp): [BreakpointToken, T | undefined] => [bp, value[bp]]),
+  ];
+  return entries.filter((entry): entry is ["base" | BreakpointToken, T] => entry[1] !== undefined);
+}
+
+/**
  * Maps a (possibly responsive) prop value to utility classes: `prefix-value`
  * for the base value and `bp:prefix-value` for each breakpoint. Values with
  * no matching class in `styles` are skipped.
@@ -34,17 +50,7 @@ export function responsiveClasses<T extends string | number>(
   prefix: string,
   value: ResponsiveValue<T> | undefined,
 ): string[] {
-  if (value === undefined || value === null) return [];
-
-  const byBreakpoint: Array<[string, T | undefined]> = isResponsiveObject(value)
-    ? [
-        ["base", value.base],
-        ...breakpoints.map((bp): [string, T | undefined] => [bp, value[bp]]),
-      ]
-    : [["base", value]];
-
-  return byBreakpoint.flatMap(([breakpoint, breakpointValue]) => {
-    if (breakpointValue === undefined) return [];
+  return responsiveEntries(value).flatMap(([breakpoint, breakpointValue]) => {
     const name =
       breakpoint === "base"
         ? `${prefix}-${breakpointValue}`
@@ -55,39 +61,26 @@ export function responsiveClasses<T extends string | number>(
 }
 
 /**
- * Maps a (possibly responsive) free-form value, such as an aspect ratio or a
- * column template, to classes and custom properties: `prefix` with
- * `--<variable>` for the base value and `prefix-<bp>` with `--<variable>-<bp>`
- * for each breakpoint. The CSS Module defines each class, inside
- * `@media (--ds-<bp>)` for a breakpoint, to read its property.
+ * Maps a (possibly responsive) free-form value, such as an aspect ratio, to
+ * classes and custom properties: `prefix` with `--<variable>` for the base
+ * value and `prefix-<bp>` with `--<variable>-<bp>` for each breakpoint. The
+ * CSS Module defines each class, inside `@media (--ds-<bp>)` for a
+ * breakpoint, to read its property.
  */
 export function responsiveCustomProperties<T extends string | number>(
   styles: Record<string, string>,
   prefix: string,
   variable: string,
   value: ResponsiveValue<T> | undefined,
-  toCss: (value: T) => string | undefined = String,
 ): { classNames: string[]; style: Record<string, string> } {
   const classNames: string[] = [];
   const style: Record<string, string> = {};
-  if (value === undefined || value === null) return { classNames, style };
-
-  const byBreakpoint: Array<[string, T | undefined]> = isResponsiveObject(value)
-    ? [
-        ["base", value.base],
-        ...breakpoints.map((bp): [string, T | undefined] => [bp, value[bp]]),
-      ]
-    : [["base", value]];
-
-  for (const [breakpoint, breakpointValue] of byBreakpoint) {
-    if (breakpointValue === undefined) continue;
-    const css = toCss(breakpointValue);
-    if (css === undefined) continue;
+  for (const [breakpoint, breakpointValue] of responsiveEntries(value)) {
     const suffix = breakpoint === "base" ? "" : `-${breakpoint}`;
     const className = styles[`${prefix}${suffix}`];
     if (!className) continue;
     classNames.push(className);
-    style[`--${variable}${suffix}`] = css;
+    style[`--${variable}${suffix}`] = String(breakpointValue);
   }
   return { classNames, style };
 }

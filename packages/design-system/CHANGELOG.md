@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changes
+
+- Grid's `columns` takes a breakpoint object that mixes counts and templates, e.g. `{ base: 1, md: "minmax(0, 1.15fr) minmax(0, 1fr)" }`, in either order. Templates were not responsive before. Counts, responsive counts and a single template string work as they did; a template now reaches the grid through a generated class and the `--ds-grid-template-columns` custom property instead of an inline `grid-template-columns`.
+
 ### Components
 
 - Container centers page content at a maximum width with inline gutters, so a hero's copy and the sections below it line up. The cap and gutter are the new `--ds-container-width` (80rem, gutters included) and `--ds-container-gutter` (16px) layout tokens; a theme can redefine them, including a fluid `clamp()` gutter. Container takes the other Box props and `as`. Measure stays the tool for reading width.

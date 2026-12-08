@@ -4,13 +4,14 @@ import { Container, Grid, Heading, Link, Stack } from '@blocks/design-system'
 import { useState } from 'react'
 import CabinSeason from './cabin-season'
 import { products } from './catalog'
+import MakerStory from './maker-story'
 import { ProductTile } from './product-tile'
 import styles from './storefront.module.css'
 import theme from './theme.module.css'
 
-// The top of the North Bound Goods storefront: the hero, then the winter
-// shelf. The photograph runs edge to edge; the hero copy and the shelf share
-// one Container, so they line up at every width.
+// The top of the North Bound Goods storefront: the hero, the winter shelf and
+// the maker story. The photograph runs edge to edge; the hero copy and the
+// sections below share one Container column, so they line up at every width.
 export default function Storefront() {
   // The storefront owns saved items; a real one would persist them.
   const [saved, setSaved] = useState<ReadonlySet<string>>(new Set())
@@ -48,6 +49,7 @@ export default function Storefront() {
           ))}
         </Grid>
       </Container>
+      <MakerStory />
     </div>
   )
 }
