@@ -14,9 +14,29 @@ import { Link } from '@blocks/design-system'
 
 ## Decoration
 
-Links in running text keep the browser’s underline, so they stand out from the words around them without relying on color. Navigation, footers and actions such as “Browse all goods” are links by their placement; `decoration="none"` keeps them free of underlines, even on hover. `decoration="hover"` underlines only under the pointer.
+`decoration` decides when a Link is underlined:
+
+| Value | Underline | Use it for |
+| --- | --- | --- |
+| `underline` (default) | Always, the browser’s own | Links in running text |
+| `hover` | Only under the pointer | Titles in a list or a card, where the whole row is plainly a link |
+| `none` | Never, even on hover | Navigation, footers and actions such as “Browse all goods” |
+
+Links in running text keep the underline so they stand out from the words around them without relying on color. Elsewhere, placement already says “link”: a navigation bar, a footer column, a “Browse all goods” beside a shelf. There, `decoration="none"` keeps them quiet in every state.
 
 <Example src="link/decoration.tsx" title="Underlined and quiet links" />
+
+`decoration="hover"` suits lists of titles: the underline appears under the pointer and confirms the target.
+
+<Example src="link/headline-list.tsx" title="Journal titles" />
+
+`decoration` only changes the underline. Color, size, a router link passed as `as` and the focus ring work the same with every value:
+
+```tsx
+<Link as={NextLink} href="/shop" color="text" decoration="none">
+  Browse all goods
+</Link>
+```
 
 ## Router links
 
@@ -39,4 +59,5 @@ import NextLink from 'next/link'
 
 - Link text should make sense out of context, since screen readers can list a page’s links. Avoid “click here”.
 - The browser’s focus ring shows on keyboard focus; the optional reset draws it in the focus-ring color.
-- Don’t rely on color alone inside body text: the default underline keeps links distinguishable.
+- Don’t rely on color alone inside body text: the default underline keeps links distinguishable. Use `decoration="hover"` or `"none"` only where the placement identifies the links, as in navigation, and never for a link inside a sentence.
+- Quiet links keep the focus ring, so keyboard users see where they are without the underline.
