@@ -51,3 +51,53 @@ test('a link takes the size of the text around it', async ({ page }) => {
   // A standalone link sets its own size: "Forgot password?" is `fontSize="sm"` beside a label.
   await expect(page.getByRole('link', { name: 'Forgot password?' })).toHaveCSS('font-size', '14px')
 })
+
+const decoration = (link: Locator) => link.evaluate((element) => getComputedStyle(element).textDecorationLine)
+
+test('prose links stay underlined while quiet links never are, even on hover', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto('/components/link')
+  const example = page.getByRole('figure', { name: 'Example: Underlined and quiet links' })
+
+  const prose = example.getByRole('link', { name: 'vegetable-tanned leather' })
+  expect(await decoration(prose)).toBe('underline')
+  await prose.hover()
+  expect(await decoration(prose)).toBe('underline')
+
+  for (const name of ['Winter edit', 'Browse all goods']) {
+    const quiet = example.getByRole('link', { name })
+    expect(await decoration(quiet)).toBe('none')
+    await quiet.hover()
+    expect(await decoration(quiet)).toBe('none')
+    // Keyboard focus is still visible without the underline.
+    await tabTo(page, quiet)
+    expect(await outline(quiet)).not.toBe('none')
+  }
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(/#all-goods$/)
+})
+
+test('the storefront’s shelf and story links stay quiet', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto('/demos/north-bound-goods')
+  for (const name of ['Browse all goods', 'Meet North Bound Goods →']) {
+    const link = page.getByRole('link', { name })
+    await link.hover()
+    expect(await decoration(link)).toBe('none')
+  }
+  // The product names under the photos are ordinary underlined links.
+  expect(await decoration(page.getByRole('link', { name: 'Cat Leather Bookmark' }))).toBe('underline')
+  await page.getByRole('link', { name: 'Meet North Bound Goods →' }).click()
+  await expect(page).toHaveURL(/#about$/)
+})
+
+test('search result titles underline only under the pointer', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto('/recipes/search-results')
+  const title = page.getByRole('heading', { level: 3 }).getByRole('link').first()
+  expect(await decoration(title)).toBe('none')
+  await title.hover()
+  expect(await decoration(title)).toBe('underline')
+  await page.mouse.move(0, 0)
+  expect(await decoration(title)).toBe('none')
+})
