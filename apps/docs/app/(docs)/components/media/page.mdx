@@ -2,23 +2,70 @@ export const metadata = { title: 'Media' }
 
 # Media
 
-A frame that crops images and artwork to an aspect ratio, with layers on top for copy and actions. Media renders on the server.
+A frame that crops images and artwork to an aspect ratio, with layers on top for copy and actions. Media reserves its space before the image loads, so the page doesn’t jump, and it renders on the server.
 
 ```tsx
 import { Media, MediaImage, MediaOverlay } from '@blocks/design-system'
 ```
 
+Compose it from three parts. Client code can use the dot API (`Media.Image`, `Media.Overlay`); a Server Component can use either, since none of the parts need the client.
+
+- `Media`: the frame. It sets the aspect ratio and the radius, and clips what’s inside.
+- `Media.Image` (`MediaImage`): an `<img>` that fills the frame, with `fit` and `focalPoint`.
+- `Media.Overlay` (`MediaOverlay`): a layer over the image, placed with `placement`.
+
 ## A hero
 
-North Bound Goods’ “Cabin season.” slide: the photograph fills the frame, a decorative gradient darkens its left side, and the copy sits on top.
+North Bound Goods’ “Cabin season.” slide. The photograph fills the frame, a decorative overlay darkens its left side, and a second overlay holds the label, headline, body and link. The frame is 4:5 on a phone, 4:3 from `sm` and 2:1 from `lg`, and the focal point keeps the lit cabin in view at each crop. The gradient, type and colors are the storefront’s, from its own CSS Modules.
 
 <Example src="north-bound-goods/cabin-season.tsx" title="Cabin season" />
 
+<Source src="north-bound-goods/cabin-season.module.css" />
+
+The brand’s tokens live in one theme module, which every North Bound Goods example uses:
+
+<Source src="north-bound-goods/theme.module.css" />
+
 ## A product tile
 
-A product photograph cropped to the tile’s portrait shape, with a Save toggle in the corner.
+A product photograph cropped to the tile’s nearly square portrait shape, with a Save toggle in the top corner. The toggle and the product link are separate controls: saving never navigates. The example owns the saved state; `ProductTile` only reports changes.
 
 <Example src="north-bound-goods/product-tile.tsx" title="Cat Leather Bookmark" />
+
+## Aspect ratio
+
+`aspectRatio` takes a number (`1.5`) or a ratio string (`"16 / 9"`, `"1 / 1.07"`), and a breakpoint object to change it with the screen width, like the hero’s `{ base: '4 / 5', sm: '4 / 3', lg: '2 / 1' }`. The ratio is a minimum: if an overlay’s content needs more height, for example when text is enlarged, the frame grows instead of cutting it off. Without an `aspectRatio`, the frame is as tall as its in-flow content, so give a frame that holds only a `Media.Image` a ratio.
+
+## Fit and focal point
+
+`fit="cover"` (the default) fills the frame and crops what doesn’t fit; `fit="contain"` shows the whole image inside the frame. `focalPoint` is the image’s CSS `object-position`: with `"70% 77%"`, the point 70% across and 77% down the image stays in view however the frame crops it.
+
+<Example src="media/fit-and-focal-point.tsx" title="Fit and focal point" />
+
+## Pictures, framework images and artwork
+
+`Media.Image` passes every image attribute through (`alt`, `width`, `height`, `srcSet`, `sizes`, `loading`, `decoding`), so responsive images work as usual. Inside a `<picture>`, use `Media.Image` as its `<img>`: the sources still choose the file and the frame still crops it. Other children, like inline SVG artwork, are centered in the frame’s padding.
+
+<Example src="media/picture-and-artwork.tsx" title="A picture and drawn artwork" />
+
+Pass a framework’s image component as `as`. It receives the class that fills the frame, and keeps its own loading behavior:
+
+```tsx
+import { Media } from '@blocks/design-system'
+import NextImage from 'next/image'
+
+<Media aspectRatio="1 / 1.07">
+  <Media.Image as={NextImage} src={product.image} alt={product.alt} sizes="(min-width: 64rem) 20rem, 50vw" />
+</Media>
+```
+
+## Overlays
+
+Overlays stack in source order above the image. `placement="fill"` (the default) covers the frame; lay out its content with Box props, as the hero does with `display="flex"` and padding. A side or corner placement (`top-start`, `top-end`, `bottom-start`, `bottom-end`, `top`, `bottom`, `start`, `end`, `center`) sizes the layer to its content.
+
+<Example src="media/overlay-placements.tsx" title="Overlay placements" />
+
+An overlay lets clicks through and its children take them back, so an empty decorative layer, like the hero’s gradient, never blocks a link or button. Keep gradients, scrims and type in your own CSS.
 
 ## Props
 
@@ -27,3 +74,11 @@ A product photograph cropped to the tile’s portrait shape, with a Save toggle 
 <PropsTable of="MediaImage" />
 
 <PropsTable of="MediaOverlay" />
+
+## Accessibility
+
+- Give `Media.Image` an `alt` that describes the image, or `alt=""` when it is purely decorative. Mark decorative overlays `aria-hidden`.
+- Name a frame that holds a heading after it, like the hero’s `as="section"` with `aria-labelledby`, so it is a landmark readers can find.
+- Media changes nothing about reading or tab order: overlay content follows the image in source order. Put interactive controls (a Save toggle, a link) in their own overlays or below the frame, each with a stable accessible name; state such as `aria-pressed` belongs to the caller.
+- The frame clips at its edges, focus rings included. Give overlays with controls padding (the tile uses `md`) so the focus ring stays inside the frame.
+- Check text contrast over the image at every crop. The hero darkens the photo behind its copy for that reason.
