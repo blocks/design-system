@@ -39,15 +39,36 @@ The dot names and the named exports are the same components; Input isn’t a cli
 
 ## Input groups
 
-`Input.Group` draws one field around an Input and what sits beside it: a decorative icon or a prefix in `Input.Addon`, a button at either end. The group has the border, the background and a single focus ring; the Input inside gives up its own. Set `size` on the group.
+`Input.Group` draws one field around an Input and what sits beside it. The group has the border, the background and a single focus ring; the Input inside gives up its own and fills the rest of the row.
+
+```tsx
+<Input.Group size="lg">
+  <Input.Addon>
+    <Search aria-hidden />
+  </Input.Addon>
+  <Input id="q" type="search" name="q" />
+  <Button type="submit" variant="plain">Search</Button>
+</Input.Group>
+```
+
+- Set `size` on the group, not on the Input: it sets the height, padding and text size of the whole field.
+- Put icons and text, such as a currency or a protocol, in `Input.Addon`. Icons are sized for you.
+- Put buttons in the group directly, one size smaller than the group (an `md` button in an `lg` group), so they sit inside the border. A `plain` Button reads as part of the field.
+- States follow the Input: `variant="error"` turns the group’s border red, `disabled` greys the whole field, and focusing the Input rings the group.
 
 North Bound Goods’ catalog search is a native GET form rendered on the server, with a visible label and a decorative leading icon:
 
 <Example src="north-bound-goods/catalog-search.tsx" title="Catalog search" />
 
-Its header search opens a dialog with the icon, the field and a plain “Search” submit button in one border. The form is native, so Enter or the button submits it:
+Its header search opens a dialog with the icon, the field and a plain “Search” submit button in one border. Focus starts in the field; the form is native, so Enter or the button submits it, and an empty search is stopped by `required`:
 
 <Example src="north-bound-goods/search-dialog.tsx" title="Search dialog" />
+
+Text adornments, an error and a disabled field:
+
+<Example src="inputs/group-states.tsx" title="Group states" />
+
+`Input.Wrap` is unrelated: it is still the spacing below a label and its control, and can hold a label and a group.
 
 ## Other native controls
 
@@ -78,3 +99,5 @@ Its header search opens a dialog with the icon, the field and a plain “Search�
 - Every control needs a label. A placeholder is not a label: it disappears as soon as someone types.
 - Mark errors with `variant="error"` and a visible message linked by `aria-describedby`; don’t rely on the red border alone.
 - `disabled` controls are skipped by Tab and left out of the submission. Use `readOnly` for values people should be able to read and submit.
+- In a group, label the Input, not the group. Its name comes from the label alone, so an adornment that changes the meaning, like a currency, belongs in the label too (“Gift card amount (USD)”). Mark decorative icons `aria-hidden`.
+- A group changes nothing about tab order: the Input and any buttons are reached in source order, and each button keeps its own focus ring.
