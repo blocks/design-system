@@ -31,3 +31,23 @@ test('a reader learns Modal from its reference page', async ({ page }) => {
     await expect(page.getByRole('region', { name: `${part} props`, exact: true })).toBeAttached()
   }
 })
+
+test('a reader picks a Modal size from the reference page', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/components/modal')
+  await expect(page.getByRole('heading', { level: 2, name: 'Sizes' })).toBeVisible()
+  const table = page.getByRole('table').filter({ has: page.getByRole('cell', { name: 'Photos, previews and tables' }) })
+  await expect(table.getByRole('row')).toHaveCount(5)
+  await expect(page.getByRole('table', { name: 'ModalContent props', exact: true }).getByRole('rowheader', { name: 'size' })).toBeVisible()
+
+  // The xl viewer's popup reaches 64rem; the close button stays in its corner.
+  await page.getByRole('button', { name: 'View the photo of the Waxed Canvas Pouch' }).click()
+  const viewer = page.getByRole('dialog', { name: 'Waxed Canvas Pouch' })
+  await expect(viewer).toHaveCSS('max-width', '1024px')
+  const close = await viewer.getByRole('button', { name: 'Close' }).boundingBox()
+  const popup = await viewer.boundingBox()
+  if (!close || !popup) throw new Error('not rendered')
+  expect(popup.x + popup.width - (close.x + close.width)).toBeLessThan(40)
+  await page.keyboard.press('Escape')
+  await expect(viewer).toBeHidden()
+})

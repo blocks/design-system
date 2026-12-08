@@ -33,13 +33,35 @@ Own `open` with `onOpenChange` when the page reacts to the result. Focus the fie
 
 ## Sizes
 
-`size` on `Modal.Content` sets the popup’s maximum width. Most dialogs keep the default, `md`, like North Bound Goods’ search:
+`size` on `Modal.Content` sets the popup’s maximum width. It sizes the outer popup, the box with the border and shadow, so the header, body and footer stay inside it and the close button stays in its corner.
+
+| `size` | Maximum width | Use it for |
+| --- | --- | --- |
+| `sm` | 26rem | Short confirmations |
+| `md` (default) | 38rem | Forms and most dialogs |
+| `lg` | 46rem | Wider forms, two columns |
+| `xl` | 64rem | Photos, previews and tables |
+
+The popup is never wider than the screen: below the `sm` breakpoint every size takes the phone width less a margin. Its height is capped at 85% of the screen, and longer content scrolls inside it.
+
+Most dialogs keep the default, like North Bound Goods’ search:
 
 <Example src="north-bound-goods/search-dialog.tsx" title="Search dialog" />
 
-Its photo viewer uses `size="xl"` and shows the whole photograph with Media’s `fit="contain"`. Each thumbnail opens its own dialog, so Escape returns focus to the thumbnail you chose:
+Its photo viewer uses `size="xl"` and shows the whole photograph with Media’s `fit="contain"`, in a frame that is portrait on a phone and 16:9 from `md`, so it fits the screen’s height as well as its width. Each thumbnail opens its own dialog, so Escape returns focus to the thumbnail you chose:
 
 <Example src="north-bound-goods/photo-viewer.tsx" title="Photo viewer" />
+
+```tsx
+<Modal.Content size="xl">
+  <Modal.Header>{product.name}</Modal.Header>
+  <Modal.Body>
+    <Media aspectRatio={{ base: '1 / 1.07', md: '16 / 9' }}>
+      <Media.Image {...product.image} fit="contain" />
+    </Media>
+  </Modal.Body>
+</Modal.Content>
+```
 
 ## Themes and portals
 
@@ -68,3 +90,5 @@ ModalContent renders at the end of `document.body`. Inside a subtree with its ow
 - Always render `ModalHeader`; it names the dialog.
 - Put the primary action last in the footer and make Cancel a `ModalClose`.
 - Use a modal for a focused task. Information that people need next to the page belongs in a Popover or on the page.
+- Give each image in a viewer an `alt` that describes it; the thumbnail that opens it needs a name of its own, such as “View the photo of the Beeswax Pillar Candle”.
+- With one dialog per trigger, closing returns focus to the trigger that opened it. A single shared dialog needs `finalFocus` for that.
