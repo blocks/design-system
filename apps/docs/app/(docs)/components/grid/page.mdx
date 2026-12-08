@@ -22,15 +22,27 @@ Pass a breakpoint object to change the count with the screen width. The station 
 
 ## Custom templates
 
-A string becomes `grid-template-columns`.
+Any other string becomes `grid-template-columns`, for columns that aren’t equal: a fixed sidebar beside flexible results, or `fr` shares.
 
 <Example src="grid/custom-template.tsx" title="Sidebar and results" />
 
 ## Mixing counts and templates
 
-A breakpoint object can hold counts and templates together. North Bound Goods’ maker story is one column on a phone and a photograph a little wider than the story from `md`: `columns={{ base: 1, md: 'minmax(0, 1.15fr) minmax(0, 1fr)' }}`.
+A breakpoint object can hold counts and templates together, so one Grid covers a layout that changes shape, without a media query of your own. Each value applies from its breakpoint up, as with every responsive prop, whichever kind it is.
+
+North Bound Goods’ maker story is one column on a phone, then a photograph a little wider than the story from `md`:
+
+```tsx
+<Grid columns={{ base: 1, md: 'minmax(0, 1.15fr) minmax(0, 1fr)' }} gap="xl">
+```
 
 <Example src="north-bound-goods/maker-story.tsx" title="Meet North Bound Goods" />
+
+It works the other way too. This gallery fits as many 7rem columns as it can, then settles on exactly four from `lg`:
+
+<Example src="grid/gallery-columns.tsx" title="Gallery columns" />
+
+The breakpoints are the screen’s, like every responsive prop. When a component should respond to the width of its own container instead, as many recipes do in this narrow docs column, keep a CSS container query in your stylesheet.
 
 ## Props
 
@@ -39,4 +51,5 @@ A breakpoint object can hold counts and templates together. North Bound Goods’
 ## Accessibility
 
 - Render lists of cards `as="ul"` with `as="li"` children so screen readers announce the count.
+- Changing the columns at a breakpoint changes only the layout: the reading and tab order stay the source order at every width.
 - A grid places items in source order, row by row. Keep that order meaningful rather than positioning items out of order.
