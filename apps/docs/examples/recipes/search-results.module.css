@@ -2,24 +2,6 @@
   container-type: inline-size;
 }
 
-.queryField {
-  position: relative;
-}
-
-.queryIcon {
-  position: absolute;
-  top: 50%;
-  left: var(--ds-space-md);
-  color: var(--ds-color-text-muted);
-  transform: translateY(-50%);
-  pointer-events: none;
-}
-
-.queryInput {
-  width: 100%;
-  padding-left: calc(var(--ds-space-xl) + var(--ds-space-xs));
-}
-
 /* Facets beside the results when there is room; above them on a phone. */
 .layout {
   display: grid;

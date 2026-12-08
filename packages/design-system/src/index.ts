@@ -51,10 +51,12 @@ export type { SpinnerProps } from "./components/status/spinner.js";
 // Native form controls
 export { Label } from "./components/input/label.js";
 export type { LabelProps } from "./components/input/label.js";
-export { Input, InputLabel, InputSelect, InputWrap, useControlClassName } from "./components/input/input.js";
+export { Input, InputAddon, InputGroup, InputLabel, InputSelect, InputWrap, useControlClassName } from "./components/input/input.js";
 export type {
   ControlSize,
   FieldStyleProps,
+  InputAddonProps,
+  InputGroupProps,
   InputLabelProps,
   InputProps,
   InputVariant,

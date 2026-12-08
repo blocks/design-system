@@ -25,6 +25,8 @@ Associate each label with its control: give the control an `id` and the `Label` 
 | `Input.Select` (`InputSelect`) | `<select>` | A native select in the Input style. |
 | `Textarea` | `<textarea>` | Multi-line text. |
 | `Input.Wrap` (`InputWrap`) | `<div>` | Spacing below a label and control. |
+| `Input.Group` (`InputGroup`) | `<div>` | One field drawn around an Input and its adornments. |
+| `Input.Addon` (`InputAddon`) | `<span>` | An icon or text beside the Input inside a group. |
 | `Input.Label` (`InputLabel`) | `<span>` | Presentational label text. It labels nothing unless you pass `as="label"` and `htmlFor`. |
 
 The dot names and the named exports are the same components; Input isn’t a client module, so both work in Server Components.
@@ -34,6 +36,18 @@ The dot names and the named exports are the same components; Input isn’t a cli
 `variant="error"` draws the danger border and sets `aria-invalid`. Point `aria-describedby` at the message that explains the error. `size` follows the control-height tokens: `sm`, `md` (the default) and `lg`.
 
 <Example src="inputs/states.tsx" title="Error and sizes" />
+
+## Input groups
+
+`Input.Group` draws one field around an Input and what sits beside it: a decorative icon or a prefix in `Input.Addon`, a button at either end. The group has the border, the background and a single focus ring; the Input inside gives up its own. Set `size` on the group.
+
+North Bound Goods’ catalog search is a native GET form rendered on the server, with a visible label and a decorative leading icon:
+
+<Example src="north-bound-goods/catalog-search.tsx" title="Catalog search" />
+
+Its header search opens a dialog with the icon, the field and a plain “Search” submit button in one border. The form is native, so Enter or the button submits it:
+
+<Example src="north-bound-goods/search-dialog.tsx" title="Search dialog" />
 
 ## Other native controls
 
@@ -50,6 +64,10 @@ The dot names and the named exports are the same components; Input isn’t a cli
 <PropsTable of="InputSelect" />
 
 <PropsTable of="InputWrap" />
+
+<PropsTable of="InputGroup" />
+
+<PropsTable of="InputAddon" />
 
 <PropsTable of="InputLabel" />
 

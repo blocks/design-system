@@ -121,18 +121,18 @@ export default function SearchResults() {
           <Label htmlFor={`${id}-query`} dangerouslySetClassName="visually-hidden">
             Search extensions
           </Label>
-          <div className={styles.queryField}>
-            <Search aria-hidden size={16} className={styles.queryIcon} />
+          <Input.Group size="lg">
+            <Input.Addon>
+              <Search aria-hidden />
+            </Input.Addon>
             <Input
               id={`${id}-query`}
               type="search"
-              size="lg"
               value={query}
               placeholder="Search extensions"
               onChange={(event) => setQuery(event.target.value)}
-              dangerouslySetClassName={styles.queryInput}
             />
-          </div>
+          </Input.Group>
         </Stack>
       </Stack>
 

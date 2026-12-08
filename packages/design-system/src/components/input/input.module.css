@@ -51,3 +51,102 @@
   padding: 0 var(--ds-space-lg);
   font-size: var(--ds-font-size-md);
 }
+
+/*
+ * Input.Group: the field is drawn once around the input and its adornments.
+ * The group takes the input's border, background, hover, focus ring, error
+ * and disabled states (through :has), and the input inside gives up its own.
+ * Two classes, so the inner rules outrank the input's size and border
+ * classes.
+ */
+.group {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  font-family: var(--ds-font-body);
+  line-height: var(--ds-line-height-body);
+  color: var(--ds-color-text);
+  background-color: var(--ds-color-bg);
+  transition: border-color var(--ds-duration-fast) var(--ds-easing-standard);
+
+  &:hover:not(:has(.input:disabled), :has(.input:focus-visible)) {
+    border-color: var(--ds-color-border-strong);
+  }
+
+  &:has(.input:focus-visible) {
+    outline: var(--ds-border-width-md) solid var(--ds-color-focus-ring);
+    outline-offset: calc(var(--ds-border-width-sm) * -1);
+  }
+
+  &:has(.input[aria-invalid="true"], .input[data-invalid]) {
+    border-color: var(--ds-color-danger);
+  }
+
+  &:has(.input:disabled) {
+    cursor: not-allowed;
+    color: var(--ds-color-text-muted);
+    background-color: var(--ds-color-bg-subtle);
+  }
+
+  /* A button at either end sits closer to the edge: it has its own padding. */
+  &:has(> :is(button, a):last-child) {
+    padding-inline-end: var(--ds-space-xxs);
+  }
+
+  &:has(> :is(button, a):first-child) {
+    padding-inline-start: var(--ds-space-xxs);
+  }
+}
+
+.group-size-sm {
+  min-height: var(--ds-control-height-sm);
+  padding-inline: var(--ds-space-md);
+  column-gap: var(--ds-space-sm);
+  font-size: var(--ds-font-size-sm);
+}
+
+.group-size-md {
+  min-height: var(--ds-control-height-md);
+  padding-inline: var(--ds-space-md);
+  column-gap: var(--ds-space-sm);
+  font-size: var(--ds-font-size-sm);
+}
+
+.group-size-lg {
+  min-height: var(--ds-control-height-lg);
+  padding-inline: var(--ds-space-lg);
+  column-gap: var(--ds-space-md);
+  font-size: var(--ds-font-size-md);
+}
+
+.group .input {
+  flex: 1;
+  align-self: stretch;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  font-size: inherit;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  outline: none;
+
+  &:disabled {
+    background-color: transparent;
+  }
+}
+
+.addon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--ds-space-xs);
+  color: var(--ds-color-text-muted);
+  white-space: nowrap;
+
+  & > svg {
+    inline-size: var(--ds-icon-size-sm);
+    block-size: var(--ds-icon-size-sm);
+  }
+}
