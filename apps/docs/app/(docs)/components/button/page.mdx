@@ -40,9 +40,19 @@ North Bound Goods’ “Reset filters” is a native `type="reset"` button. It s
 
 ## Icon-only buttons
 
-`iconOnly` makes a square button that holds only an icon, at any size and radius. Name it with `aria-label`.
+`iconOnly` makes a square button that holds only an icon. It keeps the size’s height and becomes as wide as it is tall, with the glyph centered. It works with every variant and `borderRadius`; `borderRadius="circle"` makes it round.
+
+| `size` | Button | Icon |
+| --- | --- | --- |
+| `sm` | 28 × 28px | 16px |
+| `md` (default) | 32 × 32px | 16px |
+| `lg` | 40 × 40px | 20px |
+
+The icon is sized for you; pass it a class to size it otherwise. Name the button with `aria-label` and mark the icon `aria-hidden`. A toggle, like the bookmark below, reports its state with `aria-pressed`, which the caller owns: the label stays the same and only the pressed state changes.
 
 <Example src="button/icon-only.tsx" title="Icon-only buttons" />
+
+North Bound Goods’ product tile uses one for its Save toggle (see [Media](/components/media#a-product-tile)), and Modal’s default close button is a small ghost `iconOnly` circle.
 
 ## Sizes
 
@@ -66,7 +76,8 @@ North Bound Goods’ “Reset filters” is a native `type="reset"` button. It s
 
 ## Accessibility
 
-- A button’s text is its name. An icon-only button needs an `aria-label`.
+- A button’s text is its name. An `iconOnly` button has no text, so it needs an `aria-label` that says what it does (“Save Cat Leather Bookmark”, not “Heart”). Keep the label the same when a toggle’s `aria-pressed` changes.
+- At `sm` an icon-only button is 28px square. Prefer `md` or `lg` where it’s the main way to do something on a touch screen.
 - The focus ring is drawn by Button itself, so it stays visible without the global reset.
 - Don’t disable a submit button to show that a form is incomplete; let it submit and explain the error next to the field.
 - A plain button has no border or fill, so its label carries it: use a verb (“Reset filters”), and place it next to what it acts on. Its focus ring is the same as every variant’s.

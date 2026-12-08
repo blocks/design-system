@@ -46,3 +46,23 @@ test('a reader compares the plain variant with link and ghost', async ({ page })
   await expect(page.getByRole('table').filter({ has: page.getByRole('cell', { name: 'Plain text, never underlined' }) })).toBeVisible()
   await expect(page.getByRole('figure', { name: 'Example: Disabled' }).getByRole('button', { name: 'Reset filters' })).toBeDisabled()
 })
+
+test('a reader sizes icon-only buttons from the reference page', async ({ page }) => {
+  await page.goto('/components/button')
+  await expect(page.getByRole('heading', { level: 2, name: 'Icon-only buttons' })).toBeVisible()
+  const table = page.getByRole('table').filter({ has: page.getByRole('cell', { name: '40 × 40px' }) })
+  await expect(table.getByRole('row')).toHaveCount(4)
+  const example = page.getByRole('figure', { name: 'Example: Icon-only buttons' })
+  const sides = await example.getByRole('button').evaluateAll((buttons) => buttons.map((button) => [(button as HTMLElement).offsetWidth, (button as HTMLElement).offsetHeight]))
+  expect(sides).toEqual([
+    [28, 28],
+    [32, 32],
+    [40, 40],
+    [40, 40],
+  ])
+  await expect(page.getByRole('table', { name: 'Button props' }).getByRole('rowheader', { name: 'iconOnly' })).toBeVisible()
+
+  await page.getByRole('link', { name: 'Media' }).filter({ hasText: /^Media$/ }).last().click()
+  await expect(page).toHaveURL('/components/media#a-product-tile')
+  await expect(page.getByRole('heading', { level: 2, name: 'A product tile' })).toBeInViewport()
+})
