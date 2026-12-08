@@ -20,9 +20,15 @@ Give every button that shouldn’t submit an explicit `type="button"`, like this
 
 ## Variants
 
-`primary` for the main action, `base` (the default) for the rest, `ghost` for low emphasis and `link` for an action that reads like text.
+`primary` for the main action, `base` (the default) for the rest, `ghost` for low emphasis, `link` for an action that reads like a link and `plain` for a quiet text action.
 
 <Example src="button/variants.tsx" title="Variants" />
+
+## Plain text actions
+
+`variant="plain"` is a text action with no border, fill or underline, at the size’s height and padding. Use it for secondary actions that sit beside other controls, like North Bound Goods’ “Reset filters”, a native `type="reset"` button that stays disabled until a filter changes.
+
+<Example src="north-bound-goods/catalog-filters.tsx" title="Catalog filters" />
 
 ## Sizes
 

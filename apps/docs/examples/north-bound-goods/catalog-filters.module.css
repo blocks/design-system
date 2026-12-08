@@ -1,0 +1,7 @@
+/* A native checkbox beside its label: native, so the form's reset clears it. */
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-sm);
+  font-size: var(--ds-font-size-sm);
+}

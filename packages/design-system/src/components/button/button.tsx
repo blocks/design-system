@@ -12,7 +12,7 @@ import { type BorderRadiusProps, useBorderRadius } from "../../shared/useBorderR
 import { cva } from "../../shared/cva.js";
 
 export type ButtonSize = "sm" | "md" | "lg";
-export type ButtonVariant = "link" | "base" | "primary" | "ghost";
+export type ButtonVariant = "link" | "base" | "primary" | "ghost" | "plain";
 
 const buttonVariants = cva({
   base: buttonStyles.button,
@@ -27,6 +27,7 @@ const buttonVariants = cva({
       base: buttonStyles["variant-base"],
       primary: buttonStyles["variant-primary"],
       ghost: buttonStyles["variant-ghost"],
+      plain: buttonStyles["variant-plain"],
     },
   },
   defaultVariants: {
@@ -40,7 +41,11 @@ export interface BaseButtonProps
   children?: ReactNode;
   /** `sm`, `md` or `lg`. Defaults to `"md"`. */
   size?: ButtonSize;
-  /** `base`, `primary`, `ghost` or `link`. Defaults to `"base"`. */
+  /**
+   * `base`, `primary`, `ghost`, `link` or `plain`. `plain` is text with no
+   * border, fill or underline at the button's size, for secondary actions
+   * such as "Reset filters". Defaults to `"base"`.
+   */
   variant?: ButtonVariant;
 }
 
@@ -49,7 +54,7 @@ export type ButtonProps<T extends ElementType = "button"> = PolymorphicProps<
   BaseButtonProps
 >;
 
-/** A button in one of four variants. Pass `as` to render a link that looks like a button. */
+/** A button in one of five variants. Pass `as` to render a link that looks like a button. */
 export const Button = <T extends ElementType = "button">({
   as,
   children,

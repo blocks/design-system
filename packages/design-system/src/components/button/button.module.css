@@ -102,6 +102,16 @@
   }
 }
 
+/* Text only: no border, fill or underline, at the size's height and padding. */
+.variant-plain {
+  color: var(--ds-color-text);
+  background-color: transparent;
+
+  &:hover:not(:disabled, [aria-disabled="true"]) {
+    color: var(--ds-color-accent-text);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .button {
     transition: none;

@@ -13,6 +13,9 @@ export default function Variants() {
       <Button type="button" variant="link">
         View history
       </Button>
+      <Button type="button" variant="plain">
+        Skip for now
+      </Button>
     </Stack>
   )
 }

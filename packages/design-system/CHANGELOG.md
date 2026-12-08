@@ -4,6 +4,7 @@
 
 ### Changes
 
+- Button has a `plain` variant: text with no border, fill or hover underline, at the size's height and padding, for secondary actions like "Reset filters" and a submit button inside a search field. Hover takes the accent text color; focus and disabled look like the other variants. The existing variants are unchanged.
 - Link takes `decoration`: `"underline"` (the default, unchanged), `"hover"` to underline only under the pointer, or `"none"` to never underline, even on hover, for navigation, footers and shelf actions. Prose links, `as` router links, inherited sizing and the focus ring are unaffected.
 - Grid's `columns` takes a breakpoint object that mixes counts and templates, e.g. `{ base: 1, md: "minmax(0, 1.15fr) minmax(0, 1fr)" }`, in either order. Templates were not responsive before. Counts, responsive counts and a single template string work as they did; a template now reaches the grid through a generated class and the `--ds-grid-template-columns` custom property instead of an inline `grid-template-columns`.
 
