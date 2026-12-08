@@ -4,6 +4,7 @@
 
 ### Components
 
+- Container centers page content at a maximum width with inline gutters, so a hero's copy and the sections below it line up. The cap and gutter are the new `--ds-container-width` (80rem, gutters included) and `--ds-container-gutter` (16px) layout tokens; a theme can redefine them, including a fluid `clamp()` gutter. Container takes the other Box props and `as`. Measure stays the tool for reading width.
 - Media frames images and artwork at an aspect ratio. `Media` reserves the space (responsive `aspectRatio`) and clips to its radius; `Media.Image` (`MediaImage`) fills it with `fit="cover" | "contain"` and a `focalPoint`, keeping every native image attribute, and takes `as` for a framework image; other children such as an `<svg>` or a `<picture>` are centered. `Media.Overlay` (`MediaOverlay`) layers copy or a corner action over the image with `placement`; an empty decorative layer never blocks the links and buttons under it. Server-safe.
 
 ## 0.0.3

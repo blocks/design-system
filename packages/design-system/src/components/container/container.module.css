@@ -1,0 +1,8 @@
+/* The page's content column: full width up to the cap, centered, with gutters. */
+.container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--ds-container-width);
+  margin-inline: auto;
+  padding-inline: var(--ds-container-gutter);
+}

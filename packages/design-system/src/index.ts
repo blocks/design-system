@@ -8,6 +8,8 @@ export { Stack } from "./components/stack/stack.js";
 export type { StackProps } from "./components/stack/stack.js";
 export { Grid } from "./components/grid/grid.js";
 export type { GridColumns, GridProps } from "./components/grid/grid.js";
+export { Container } from "./components/container/container.js";
+export type { ContainerProps } from "./components/container/container.js";
 export { Measure } from "./components/measure/measure.js";
 export type { MeasureProps } from "./components/measure/measure.js";
 

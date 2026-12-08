@@ -1,0 +1,4 @@
+/* The shelf is a list for screen readers, without bullets. */
+.shelf {
+  list-style: none;
+}

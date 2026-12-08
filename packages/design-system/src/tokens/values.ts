@@ -148,9 +148,15 @@ export const iconSizes = {
   md: "20px",
 } as const;
 
-/** Fixed dimensions of layout chrome. */
+/**
+ * Fixed dimensions of layout chrome. Container reads `container-width` (its
+ * cap, gutters included) and `container-gutter` (its inline padding); a site
+ * theme can redefine either, e.g. a fluid `clamp()` gutter.
+ */
 export const layout = {
   "sidebar-width": "280px",
+  "container-width": "80rem",
+  "container-gutter": "16px",
 } as const;
 
 /** Token categories that render as one `--ds-<prefix>-<key>` var per key. */

@@ -1,4 +1,4 @@
-import { Body, Button, Heading, Media, MediaImage, MediaOverlay, Stack, Text } from '@blocks/design-system'
+import { Body, Button, Container, Heading, Media, MediaImage, MediaOverlay, Stack, Text } from '@blocks/design-system'
 import { winterSlide } from './catalog'
 import styles from './cabin-season.module.css'
 import theme from './theme.module.css'
@@ -26,8 +26,10 @@ export default function CabinSeason() {
       />
       {/* Decorative: darkens the left of the photograph behind the copy. */}
       <MediaOverlay aria-hidden dangerouslySetClassName={styles.scrim} />
-      <MediaOverlay display="flex" alignItems="center" paddingX={{ base: 'lg', md: 'xl' }} paddingY="xl" dangerouslySetClassName={theme.onPhoto}>
-        <Stack gap="lg" align="start" dangerouslySetClassName={styles.copy}>
+      <MediaOverlay display="flex" alignItems="center" paddingY="xl" dangerouslySetClassName={theme.onPhoto}>
+        {/* The copy shares the page's gutter; the photograph bleeds past it. */}
+        <Container>
+          <Stack gap="lg" align="start" dangerouslySetClassName={styles.copy}>
           <Text as="p" fontSize="xs" fontWeight="semibold" margin="none" dangerouslySetClassName={theme.eyebrow}>
             {label}
           </Text>
@@ -40,7 +42,8 @@ export default function CabinSeason() {
           <Button as="a" href="#winter-edit" variant="primary" size="lg">
             Shop the winter edit
           </Button>
-        </Stack>
+          </Stack>
+        </Container>
       </MediaOverlay>
     </Media>
   )

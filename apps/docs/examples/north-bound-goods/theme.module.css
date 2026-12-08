@@ -4,6 +4,11 @@
  * examples' own CSS Modules hold only what the components don't do.
  */
 .theme {
+  /* Page width: a 1600px cap, gutters from 20px to 80px with the storefront's width. */
+  --ds-container-width: 1600px;
+  --ds-container-gutter: clamp(20px, 5cqi, 80px);
+
+  --ds-font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   --ds-font-heading: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --ds-color-text: #1d2420;
   --ds-color-text-muted: #5c645e;
@@ -19,7 +24,9 @@
   --ds-color-surface-active: #e6dfd0;
   --ds-color-focus-ring: #24352c;
 
+  container-type: inline-size;
   color: var(--ds-color-text);
+  font-family: var(--ds-font-body);
   background-color: var(--ds-color-bg);
 }
 
