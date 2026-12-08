@@ -94,8 +94,17 @@ export function ModalClose({
   );
 }
 
+/** The popup's maximum width. Below the `sm` breakpoint every size fills the screen's width less a margin. */
+export type ModalSize = "sm" | "md" | "lg" | "xl";
+
 export type ModalContentProps = BoxProps<"div"> & {
   children: ReactNode;
+  /**
+   * The popup's maximum width: `sm` (26rem), `md` (38rem), `lg` (46rem) or
+   * `xl` (64rem). On a phone the popup fills the width less a margin at any
+   * size. Defaults to `"md"`.
+   */
+  size?: ModalSize;
   /** Shows a close button in the corner. Defaults to `true`. */
   showCloseButton?: boolean;
   /** The element to focus when the modal opens. Defaults to the first focusable element. */
@@ -110,12 +119,14 @@ export type ModalContentProps = BoxProps<"div"> & {
 }
 
 /**
- * The modal's backdrop and popup, rendered in a portal. `ref` and the escape
- * hatches apply to the popup; the Box props lay out its contents.
+ * The modal's backdrop and popup, rendered in a portal. `size` sets the
+ * popup's maximum width; `ref` and the escape hatches apply to the popup; the
+ * Box props lay out its contents.
  */
 export function ModalContent({
   children,
   showCloseButton = true,
+  size = "md",
   initialFocus,
   finalFocus,
   container,
@@ -129,7 +140,7 @@ export function ModalContent({
       <Dialog.Backdrop className={modalStyles.overlay} />
       <Dialog.Popup
         ref={ref}
-        className={clsx(modalStyles.content, dangerouslySetClassName)}
+        className={clsx(modalStyles.content, size !== "md" && modalStyles[`size-${size}`], dangerouslySetClassName)}
         style={dangerouslySetStyle}
         initialFocus={initialFocus}
         finalFocus={finalFocus}

@@ -4,6 +4,7 @@
 
 ### Changes
 
+- `ModalContent` takes `size` for the popup's maximum width: `sm` (26rem), `md` (38rem, the default and the previous width), `lg` (46rem) or `xl` (64rem). Below the `sm` breakpoint every size keeps the phone width. `ModalSize` is exported.
 - Button takes `iconOnly` for a square icon button at any size (28, 32 or 40px), the glyph centered at the icon size (16px, 20px at `lg`), with every variant and `borderRadius`. It is still a `<button>`: give it an `aria-label`; `disabled` and a caller-controlled `aria-pressed` work as on any Button.
 - Modal's default close button is an `iconOnly` ghost Button, a 28px circle, instead of a padded pill; its own icon sizing rule is gone.
 - Button has a `plain` variant: text with no border, fill or hover underline, at the size's height and padding, for secondary actions like "Reset filters" and a submit button inside a search field. Hover takes the accent text color; focus and disabled look like the other variants. The existing variants are unchanged.

@@ -116,6 +116,7 @@ export type {
   ModalFooterProps,
   ModalHeaderProps,
   ModalProps,
+  ModalSize,
   ModalTriggerProps,
 } from "./components/modal/modal.js";
 

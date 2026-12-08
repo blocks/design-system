@@ -31,6 +31,16 @@ Own `open` with `onOpenChange` when the page reacts to the result. Focus the fie
 
 <Example src="modal/rename-item.tsx" title="Rename an item" />
 
+## Sizes
+
+`size` on `Modal.Content` sets the popup’s maximum width. Most dialogs keep the default, `md`, like North Bound Goods’ search:
+
+<Example src="north-bound-goods/search-dialog.tsx" title="Search dialog" />
+
+Its photo viewer uses `size="xl"` and shows the whole photograph with Media’s `fit="contain"`. Each thumbnail opens its own dialog, so Escape returns focus to the thumbnail you chose:
+
+<Example src="north-bound-goods/photo-viewer.tsx" title="Photo viewer" />
+
 ## Themes and portals
 
 ModalContent renders at the end of `document.body`. Inside a subtree with its own `data-ds-theme`, pass `container` with an element in that subtree so the dialog inherits the theme.

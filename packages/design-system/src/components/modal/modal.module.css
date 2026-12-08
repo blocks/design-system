@@ -46,6 +46,24 @@
   }
 }
 
+/* Wider or narrower popups. Below sm they all keep the phone width above. */
+.size-sm {
+  max-width: var(--ds-measure-sm);
+
+  /* The only cap narrower than the phone width: lift it there. */
+  @media (--ds-below-sm) {
+    max-width: none;
+  }
+}
+
+.size-lg {
+  max-width: var(--ds-measure-lg);
+}
+
+.size-xl {
+  max-width: var(--ds-breakpoint-lg);
+}
+
 .layout {
   display: flex;
   flex-direction: column;

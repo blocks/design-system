@@ -1,0 +1,20 @@
+.grid {
+  list-style: none;
+}
+
+/* Brand: a thumbnail is a bare photograph; hover and focus lift it. */
+.thumbnail {
+  cursor: zoom-in;
+  border: none;
+  padding: 0;
+  transition: filter var(--ds-duration-fast) var(--ds-easing-standard);
+
+  &:hover {
+    filter: brightness(0.96);
+  }
+
+  &:focus-visible {
+    outline: var(--ds-border-width-md) solid var(--ds-color-focus-ring);
+    outline-offset: var(--ds-border-width-md);
+  }
+}
